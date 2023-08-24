@@ -48,3 +48,6 @@ Thumbs.db
 *.mov
 *.wmv
 
+db.sqlite3
+__pycache__
+*/__pycache__
