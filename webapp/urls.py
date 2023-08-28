@@ -3,11 +3,13 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, re_path
 from django.conf.urls.i18n import i18n_patterns
+from django.views.generic.base import RedirectView
 
 from main import views
 
 
 urlpatterns = i18n_patterns(
+    path('', RedirectView.as_view(url='/apps/', permanent=True)),
     path('sblpadmin/', admin.site.urls),
     path('apps/', views.app_list, name='app_list'),
     prefix_default_language=False
