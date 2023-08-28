@@ -10,3 +10,5 @@ class App(TimeStampedModel):
     title = models.CharField(max_length=255, null=False, blank=False, default='')
     logo = models.ImageField(upload_to='static/img/app_logos/', null=False, blank=True)
     short_description = models.TextField()
+    is_sync_source = models.BooleanField(null=False, default=False)
+    is_sync_target = models.BooleanField(null=False, default=False)

@@ -11,5 +11,17 @@ def app_list(request):
     return render(request, 'app_list.html', {'apps': apps})
 
 def app_detail(request, slug):
-    app_instance = get_object_or_404(App, slug=slug)
-    return render(request, 'app_detail.html', {'app': app_instance})
+    current_app = get_object_or_404(App, slug=slug)
+
+    # Initialize the query to exclude the current app
+    apps_query = App.objects.exclude(slug=slug)
+
+    # Apply conditions based on current app's is_sync_target and is_sync_source values
+    if current_app.is_sync_target:
+        apps_query = apps_query.filter(is_sync_source=True)
+    if current_app.is_sync_source:
+        apps_query = apps_query.filter(is_sync_target=True)
+
+    related_apps = apps_query.all()
+
+    return render(request, 'app_detail.html', {'app': current_app, 'related_apps': related_apps})
