@@ -9,7 +9,24 @@
     <!-- Add any other details you want to display here -->
 
     <br/>
-    <h2>Related Apps</h2>
+    <h2>App use cases</h2>
+    <div class="row">
+        {% for app_use_case in app.app_use_cases.all %}
+            <div class="col-md-4">  <!-- Change the grid size as per your requirement -->
+                <div class="card mb-4">  <!-- mb-4 adds a margin-bottom for spacing between cards -->
+                    <div class="card-header">
+                        {{ app_use_case.use_case.title }}
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">{{ app_use_case.description }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <br/>
+    <h2>Syncable Apps</h2>
     <div class="row">
         {% for related_app in related_apps %}
         <div class="col-lg-4 col-md-6 mb-4">
@@ -25,5 +42,6 @@
         </div>
         {% endfor %}
     </div>
+
 </div>
 {% endblock %}

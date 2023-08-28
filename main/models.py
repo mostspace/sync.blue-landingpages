@@ -13,3 +13,23 @@ class App(TimeStampedModel):
     long_description = models.TextField(default='')
     is_sync_source = models.BooleanField(null=False, default=False)
     is_sync_target = models.BooleanField(null=False, default=False)
+
+    def __str__(self):
+        return self.title
+
+class UseCase(TimeStampedModel):
+    title = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.title
+    
+class AppUseCase(models.Model):
+    app = models.ForeignKey('App', on_delete=models.CASCADE, related_name="app_use_cases")
+    use_case = models.ForeignKey(UseCase, on_delete=models.CASCADE)
+    description = models.TextField(blank=True, default='')
+
+    class Meta:
+        unique_together = ('app', 'use_case')
+
+    def __str__(self):
+        return f"{self.app.title} - {self.use_case.title}"

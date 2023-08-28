@@ -3,7 +3,7 @@
     - About this app = Auto AI long description with SEO focus "sync contacts" per language
     - About sync.blue = Auto AI long description related to this app
     - Most popuplar integrations
-    - Use cases
+    - App use cases
     - Related blog articles
     - Related help center articles
     - Related sb news articles
@@ -15,7 +15,7 @@
         - /alternative
 
 - /sync/slug1/slug2/
-    - Use cases
+    - AppApp Use cases
     - Technical features
 
 - General
