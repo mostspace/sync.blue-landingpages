@@ -18,9 +18,12 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, re_path
 
+from main import views
+
 
 urlpatterns = [
     path('sblpadmin/', admin.site.urls),
+    path('apps/', views.app_list, name='app_list'),
 ]
 
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
