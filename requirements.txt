@@ -3,3 +3,5 @@ django-extensions
 django-modeltranslation
 psycopg2
 Pillow
+requests
+openai
