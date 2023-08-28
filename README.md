@@ -1,9 +1,8 @@
 # Ideas
 - /app/<slug>/
-    - About this app = Auto AI long description with SEO focus "sync contacts" per language
+    - NEXT: About this app = Auto AI long description with SEO focus "sync contacts" per language
     - About sync.blue = Auto AI long description related to this app
     - Most popuplar integrations
-    - App use cases
     - Related blog articles
     - Related help center articles
     - Related sb news articles

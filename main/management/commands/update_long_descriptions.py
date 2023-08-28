@@ -19,7 +19,7 @@ class Command(BaseCommand):
         prompt_content = f"Write a {language} SEO-focused description for an app that syncs {app_title} contacts using sync.blue®. Do not talk directly to the reader, use passive speech."
 
         response = openai.ChatCompletion.create(
-            model="gpt-4", 
+            model=settings.OPENAI_GPT_MODEL,
             messages=[{"role": "user", "content": prompt_content}]
         )
 
