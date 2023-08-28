@@ -12,6 +12,7 @@ urlpatterns = i18n_patterns(
     path('', RedirectView.as_view(url='/apps/', permanent=True)),
     path('sblpadmin/', admin.site.urls),
     path('apps/', views.app_list, name='app_list'),
+    path('app/<slug:slug>/', views.app_detail, name='app_detail'),
     prefix_default_language=False
 )
 
