@@ -1,3 +1,7 @@
 from django.contrib import admin
+from .models import App
 
-# Register your models here.
+@admin.register(App)
+class AppAdmin(admin.ModelAdmin):
+    list_display = ['title']
+    exclude = ['short_description']

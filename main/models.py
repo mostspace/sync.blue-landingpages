@@ -1,3 +1,10 @@
 from django.db import models
 
-# Create your models here.
+from django_extensions.db.models import TimeStampedModel
+from django_extensions.db.fields import CreationDateTimeField
+
+
+class App(TimeStampedModel):
+    created = CreationDateTimeField()
+    title = models.CharField(max_length=255, null=False, blank=False, default='')
+    short_description = models.TextField()
