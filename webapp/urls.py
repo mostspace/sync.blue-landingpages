@@ -13,6 +13,7 @@ urlpatterns = i18n_patterns(
     path('sblpadmin/', admin.site.urls),
     path('apps/', views.app_list, name='app_list'),
     path('app/<slug:slug>/', views.app_detail, name='app_detail'),
+    path('sync/<slug:slug1>/<slug:slug2>/', views.sync_apps_detail, name='sync_apps_detail'),
     prefix_default_language=False
 )
 

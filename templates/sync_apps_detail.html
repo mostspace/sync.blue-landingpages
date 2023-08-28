@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- App 1 Details -->
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100">
+                <img src="{{ app1.logo.url }}" class="card-img-top" alt="{{ app1.title }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ app1.title }}</h5>
+                    <p class="card-text">{{ app1.short_description }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- App 2 Details -->
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100">
+                <img src="{{ app2.logo.url }}" class="card-img-top" alt="{{ app2.title }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ app2.title }}</h5>
+                    <p class="card-text">{{ app2.short_description }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -25,3 +25,9 @@ def app_detail(request, slug):
     related_apps = apps_query.all()
 
     return render(request, 'app_detail.html', {'app': current_app, 'related_apps': related_apps})
+
+def sync_apps_detail(request, slug1, slug2):
+    app1 = get_object_or_404(App, slug=slug1)
+    app2 = get_object_or_404(App, slug=slug2)
+    
+    return render(request, 'sync_apps_detail.html', {'app1': app1, 'app2': app2})

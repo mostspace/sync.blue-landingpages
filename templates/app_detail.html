@@ -13,7 +13,9 @@
         {% for related_app in related_apps %}
         <div class="col-lg-4 col-md-6 mb-4">
             <div class="card h-100">
-                <img src="{{ related_app.logo.url }}" class="card-img-top" alt="{{ related_app.title }}">
+                <a href="../../sync/{{ app.slug }}/{{ related_app.slug }}/">
+                    <img src="{{ related_app.logo.url }}" class="card-img-top" alt="{{ related_app.title }}">
+                </a>
                 <div class="card-body">
                     <h5 class="card-title">{{ related_app.title }}</h5>
                     <p class="card-text">{{ related_app.short_description }}</p>
