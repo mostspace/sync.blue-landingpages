@@ -66,22 +66,18 @@
 
     <div class="page-container">
        
-        <nav class="navbar navbar-expand-lg navbar-light bg-light d-flex align-items-center justify-content-between">
+        <nav class="navbar navbar-expand-lg navbar-light d-flex align-items-center justify-content-between">
             <div class="container-fluid">
 
-                <!-- Toggler/collapsibe Button -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-        
                 <!-- Navbar links -->
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav d-flex align-items-center me-auto flex-grow-1">
-                        <li class="nav-item flex-grow-1">
-                            <a href="/">
-                                <img src="/static/img/sync-blue-logo.webp" height="35px"/>
-                            </a>
-                        </li>
+                <div class="order-0">
+                    <a href="/">
+                        <img src="/static/img/sync-blue-logo.webp" height="35px"/>
+                    </a>
+                </div>
+
+                <div class="collapse navbar-collapse order-1" id="navbarNav">
+                    <ul class="navbar-nav d-flex align-items-center me-auto flex-grow-1 text-center">
                         <li class="nav-item flex-grow-1">
                             <a class="nav-link" href="/">Kompatible Apps</a>
                         </li>
@@ -95,10 +91,16 @@
                             <a class="nav-link" href="https://app.sync.blue/auth/login/">Login</a>
                         </li>
                     </ul>
+
                     <div class="d-flex align-items-center">
                         <a class="btn-highlight" href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023">Free trial</a>
                     </div>
                 </div>
+
+                <!-- Toggler/collapsibe Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
             </div>
         </nav>    
