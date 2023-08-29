@@ -12,8 +12,8 @@
     - Must haves:
         - Page title
         - Meta tags
-        - Sitemap (all languages)
         - About sync.blue = Auto AI long description related to this app
+        - Design
 
     - Nice to haves:
         - Most popuplar integrations
