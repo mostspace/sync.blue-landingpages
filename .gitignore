@@ -53,3 +53,4 @@ __pycache__
 */__pycache__
 static/img/app_logos/*
 venv
+*.mo

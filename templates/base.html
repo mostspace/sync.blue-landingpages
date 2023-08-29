@@ -1,3 +1,5 @@
+{% load i18n %}
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -79,21 +81,21 @@
                 <div class="collapse navbar-collapse order-1" id="navbarNav">
                     <ul class="navbar-nav d-flex align-items-center me-auto flex-grow-1 text-center">
                         <li class="nav-item flex-grow-1">
-                            <a class="nav-link" href="/">Kompatible Apps</a>
+                            <a class="nav-link" href="/">{% trans "Compatible apps" %}</a>
                         </li>
                         <li class="nav-item flex-grow-1">
-                            <a class="nav-link" href="https://www.sync.blue/preise/">Preise</a>
+                            <a class="nav-link" href="https://www.sync.blue/preise/">{% trans "Price" %}</a>
                         </li>
                         <li class="nav-item flex-grow-1">
-                            <a class="nav-link" href="https://help.sync.blue/hc/">Help</a>
+                            <a class="nav-link" href="https://help.sync.blue/hc/">{% trans "Help" %}</a>
                         </li>
                         <li class="nav-item flex-grow-1">
-                            <a class="nav-link" href="https://app.sync.blue/auth/login/">Login</a>
+                            <a class="nav-link" href="https://app.sync.blue/auth/login/">{% trans "Login" %}</a>
                         </li>
                     </ul>
 
                     <div class="d-flex align-items-center">
-                        <a class="btn-highlight" href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023">Free trial</a>
+                        <a class="btn-highlight" href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023">{% trans "Try for free" %}</a>
                     </div>
                 </div>
 
