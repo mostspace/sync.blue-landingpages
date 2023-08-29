@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-29 08:55+0000\n"
+"POT-Creation-Date: 2023-08-29 09:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,61 +32,83 @@ msgstr ""
 "sync.blue® Cloud-Plattform hilft dir dabei, dies mit nur wenigen Klicks zu "
 "erledigen. Keine Softwareinstallation erforderlich."
 
-#: templates/base.html:13
-msgid "Sync contacts with these apps and devices"
-msgstr "Kontakte synchronisieren mit diesen Apps und Geräten"
-
-#: templates/base.html:107
-msgid "Compatible apps"
-msgstr "Kompatible Apps"
-
-#: templates/base.html:110
-msgid "Price"
-msgstr "Preise"
-
-#: templates/base.html:113 templates/base.html:163
-msgid "Help"
-msgstr "Hilfe"
-
-#: templates/base.html:116
-msgid "Login"
-msgstr ""
-
-#: templates/base.html:121 templates/base.html:159
-msgid "Try for free"
-msgstr "Kostenlos testen"
-
-#: templates/base.html:141
-msgid "About sync.blue®"
-msgstr "Über sync.blue®"
-
-#: templates/base.html:142
+#: templates/base.html:11 templates/base.html:147
 msgid ""
 "Synchronize your contacts seamlessly across multiple platforms and devices "
 "with sync.blue®."
-msgstr "Kontakte nahtlos zwischen allen Apps und Geräten synchronisieren mit sync.blue®."
+msgstr ""
+"Synchronisiere Kontakte nahtlos zwischen allen Apps und Geräten mit sync."
+"blue®."
+
+#: templates/base.html:11
+msgid "Try for free."
+msgstr "Jetzt kostenlos testen."
+
+#: templates/base.html:12
+msgid "synchronize"
+msgstr "synchronisieren"
+
+#: templates/base.html:12
+msgid "contacts"
+msgstr "Kontakte"
+
+#: templates/base.html:12
+msgid "devices"
+msgstr "Geräte"
+
+#: templates/base.html:18
+msgid "Sync contacts with these apps and devices"
+msgstr "Kontakte synchronisieren mit diesen Apps und Geräten"
+
+#: templates/base.html:112
+msgid "Compatible apps"
+msgstr "Kompatible Apps"
+
+#: templates/base.html:115
+msgid "Price"
+msgstr "Preise"
+
+#: templates/base.html:118 templates/base.html:179
+msgid "Help"
+msgstr "Hilfe"
+
+#: templates/base.html:121
+msgid "Login"
+msgstr ""
+
+#: templates/base.html:126 templates/base.html:175
+msgid "Try for free"
+msgstr "Kostenlos testen"
 
 #: templates/base.html:146
+msgid "About sync.blue®"
+msgstr "Über sync.blue®"
+
+#: templates/base.html:151
+msgid "Use cases"
+msgstr "Nutzen"
+
+#: templates/base.html:162
 msgid "Compatible apps and devices"
 msgstr "Kompatible Apps und Geräte"
 
-#: templates/base.html:157
+#: templates/base.html:173
 msgid "Useful links"
 msgstr "Nützliche Links"
 
-#: templates/base.html:160
+#: templates/base.html:176
 msgid "Imprint"
 msgstr "Impressum"
 
-#: templates/base.html:161
+#: templates/base.html:177
 msgid "Terms of Service"
 msgstr "AVB"
 
-#: templates/base.html:162
+#: templates/base.html:178
 msgid "Privacy Policy"
 msgstr "Datenschutz"
 
-#: templates/base.html:170
+#: templates/base.html:186
 msgid "All Rights Reserved."
 msgstr "Alle Rechte vorbehalten."
 

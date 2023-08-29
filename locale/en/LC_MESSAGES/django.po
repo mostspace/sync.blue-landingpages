@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-29 08:55+0000\n"
+"POT-Creation-Date: 2023-08-29 09:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,61 +29,81 @@ msgid ""
 "software installation required."
 msgstr ""
 
-#: templates/base.html:13
-msgid "Sync contacts with these apps and devices"
-msgstr ""
-
-#: templates/base.html:107
-msgid "Compatible apps"
-msgstr ""
-
-#: templates/base.html:110
-msgid "Price"
-msgstr ""
-
-#: templates/base.html:113 templates/base.html:163
-msgid "Help"
-msgstr ""
-
-#: templates/base.html:116
-msgid "Login"
-msgstr ""
-
-#: templates/base.html:121 templates/base.html:159
-msgid "Try for free"
-msgstr ""
-
-#: templates/base.html:141
-msgid "About sync.blue®"
-msgstr ""
-
-#: templates/base.html:142
+#: templates/base.html:11 templates/base.html:147
 msgid ""
 "Synchronize your contacts seamlessly across multiple platforms and devices "
 "with sync.blue®."
 msgstr ""
 
+#: templates/base.html:11
+msgid "Try for free."
+msgstr ""
+
+#: templates/base.html:12
+msgid "synchronize"
+msgstr ""
+
+#: templates/base.html:12
+msgid "contacts"
+msgstr ""
+
+#: templates/base.html:12
+msgid "devices"
+msgstr ""
+
+#: templates/base.html:18
+msgid "Sync contacts with these apps and devices"
+msgstr ""
+
+#: templates/base.html:112
+msgid "Compatible apps"
+msgstr ""
+
+#: templates/base.html:115
+msgid "Price"
+msgstr ""
+
+#: templates/base.html:118 templates/base.html:179
+msgid "Help"
+msgstr ""
+
+#: templates/base.html:121
+msgid "Login"
+msgstr ""
+
+#: templates/base.html:126 templates/base.html:175
+msgid "Try for free"
+msgstr ""
+
 #: templates/base.html:146
-msgid "Compatible apps and devices"
+msgid "About sync.blue®"
 msgstr ""
 
-#: templates/base.html:157
-msgid "Useful links"
-msgstr ""
-
-#: templates/base.html:160
-msgid "Imprint"
-msgstr ""
-
-#: templates/base.html:161
-msgid "Terms of Service"
+#: templates/base.html:151
+msgid "Use cases"
 msgstr ""
 
 #: templates/base.html:162
+msgid "Compatible apps and devices"
+msgstr ""
+
+#: templates/base.html:173
+msgid "Useful links"
+msgstr ""
+
+#: templates/base.html:176
+msgid "Imprint"
+msgstr ""
+
+#: templates/base.html:177
+msgid "Terms of Service"
+msgstr ""
+
+#: templates/base.html:178
 msgid "Privacy Policy"
 msgstr ""
 
-#: templates/base.html:170
+#: templates/base.html:186
 msgid "All Rights Reserved."
 msgstr ""
 
