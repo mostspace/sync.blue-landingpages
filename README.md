@@ -1,7 +1,7 @@
 # Ideas
 - /apps/
-    - Sitemap
-    - Filter by: 
+    - Nice to haves:
+        - Filter by: 
         - app category
         - sync source
         - sync target
@@ -9,26 +9,29 @@
         - dev status
 
 - /app/<slug>/
-    - About sync.blue = Auto AI long description related to this app
-    - Most popuplar integrations
-    - Page title
-    - Meta tags
-    - Sitemap
-    - Sitemap (all languages)
-    - Related blog articles
-    - Related help center articles
-    - Related sb news articles
-    - Related external listings
-    - Related extenral news
-    - Related Google reviews
-    - Special /app keyword slugs:
-        - /login
-        - /help
-        - /support
-        - /contact
-        - /addressbook
-        - /alternative
-        - /compare/<app1>/<app2>/
+    - Must haves:
+        - Page title
+        - Meta tags
+        - Sitemap (all languages)
+        - About sync.blue = Auto AI long description related to this app
+
+    - Nice to haves:
+        - Most popuplar integrations
+        - Related content:
+            - Blog articles
+            - Help center articles
+            - sb news articles
+            - External listings
+            - Extenral news
+            - Google reviews
+        - Special /app keyword slugs:
+            - /login
+            - /help
+            - /support
+            - /contact
+            - /addressbook
+            - /alternative
+            - /compare/<app1>/<app2>/
 
 - /sync/slug1/slug2/
     - AppApp Use cases
@@ -38,4 +41,5 @@
     - Sitemap
 
 - General addons
-    - Glossary
+    - Nice to haves:
+        - Glossary

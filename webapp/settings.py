@@ -40,7 +40,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'main',
-    'modeltranslation'
+    'modeltranslation',
+    'django.contrib.sites',
+    'django.contrib.sitemaps'
 ]
 
 MIDDLEWARE = [
@@ -154,3 +156,5 @@ LOCALE_PATHS = [
 ]
 
 OPENAI_GPT_MODEL = "gpt-4"
+
+SITE_ID = 1

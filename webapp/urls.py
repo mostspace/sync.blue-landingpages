@@ -4,9 +4,14 @@ from django.contrib import admin
 from django.urls import path, re_path
 from django.conf.urls.i18n import i18n_patterns
 from django.views.generic.base import RedirectView
+from django.contrib.sitemaps.views import sitemap
 
 from main import views
+from main.sitemaps import StaticViewSitemap
 
+sitemaps = {
+    'static': StaticViewSitemap
+}
 
 urlpatterns = i18n_patterns(
     path('', RedirectView.as_view(url='/apps/', permanent=True)),
@@ -14,6 +19,7 @@ urlpatterns = i18n_patterns(
     path('apps/', views.app_list, name='app_list'),
     path('app/<slug:slug>/', views.app_detail, name='app_detail'),
     path('sync/<slug:slug1>/<slug:slug2>/', views.sync_apps_detail, name='sync_apps_detail'),
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     prefix_default_language=False
 )
 
