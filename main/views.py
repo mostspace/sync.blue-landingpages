@@ -1,14 +1,15 @@
 from django.shortcuts import render, get_object_or_404
 from django.utils import translation
 
-from .models import App
+from .models import App, UseCase
 
 
 def app_list(request):
     current_language = translation.get_language()
     
     apps = App.objects.all()
-    return render(request, 'app_list.html', {'apps': apps})
+    use_cases = UseCase.objects.all()
+    return render(request, 'app_list.html', {'apps': apps, 'use_cases': use_cases})
 
 def app_detail(request, slug):
     current_app = get_object_or_404(App, slug=slug)

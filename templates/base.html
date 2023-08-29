@@ -15,6 +15,14 @@
         body {
             font-family: 'Titillium Web', sans-serif;
             color: #00026a;
+
+            background-color: #fff;
+            background-image: url(/static/img/bg_splash.webp);
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: top 200px left 0px;
+            padding-left: 10%;
+            padding-right: 10%;
         }
 
         .card {
@@ -126,12 +134,23 @@
 
     </div>
 
-    <footer class="mt-5 pt-4 pb-3 bg-light footer-text">
+    <footer class="mt-5 pt-4 pb-3 footer-text">
         <div class="container">
             <div class="row">
                 <div class="col-md-3">
                     <h6>{% trans "About sync.blue®" %}</h6>
                     <p>{% trans "Synchronize your contacts seamlessly across multiple platforms and devices with sync.blue®." %}</p>
+                </div>
+
+                <div class="col-md-3">
+                    <h6>{% trans "Use cases" %}</h6>
+                    <ul>
+                        {% for use_case in use_cases %}
+                            <li>
+                                {{ use_case.title }}
+                            </li>
+                        {% endfor %}
+                    </ul>
                 </div>
 
                 <div class="col-md-3">
