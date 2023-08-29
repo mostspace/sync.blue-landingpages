@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-29 07:50+0000\n"
+"POT-Creation-Date: 2023-08-29 08:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,23 +17,35 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-#: templates/base.html:82
+
+#: templates/app_list.html:6
+msgid "Synchronize contacts easily & securely"
+msgstr "Kontakte einfach & sicher synchronisieren"
+
+#: templates/app_list.html:9
+msgid ""
+"Sync all your contacts across these apps and devices. The secure sync.blue® "
+"cloud platform helps you to get this done with just a few clicks. No "
+"software installation required."
+msgstr "Synchronisiere alle Kontakte zwischen diesen Apps und Geräten. Die sichere sync.blue® Cloud-Plattform hilft dir dabei, dies mit nur wenigen Klicks zu erledigen. Keine Softwareinstallation erforderlich."
+
+#: templates/base.html:89
 msgid "Compatible apps"
 msgstr "Kompatible Apps"
 
-#: templates/base.html:85
+#: templates/base.html:92
 msgid "Price"
 msgstr "Preise"
 
-#: templates/base.html:88
+#: templates/base.html:95
 msgid "Help"
 msgstr "Hilfe"
 
-#: templates/base.html:91
+#: templates/base.html:98
 msgid "Login"
 msgstr ""
 
-#: templates/base.html:96
+#: templates/base.html:103
 msgid "Try for free"
 msgstr "Kostenlos testen"
 
