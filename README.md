@@ -32,6 +32,7 @@
 
 - General
     - NEXT: Header navigation
+    - Page language
     - META tags
     - Page title
     - Footer
