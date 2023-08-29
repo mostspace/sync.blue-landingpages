@@ -1,5 +1,6 @@
 # Ideas
 - /apps/
+    - Sitemap
     - Filter by: 
         - app category
         - sync source
@@ -10,6 +11,9 @@
 - /app/<slug>/
     - About sync.blue = Auto AI long description related to this app
     - Most popuplar integrations
+    - Page title
+    - Meta tags
+    - Sitemap
     - Sitemap (all languages)
     - Related blog articles
     - Related help center articles
@@ -29,14 +33,9 @@
 - /sync/slug1/slug2/
     - AppApp Use cases
     - Technical features
-
-- General
-    - NEXT: Header navigation
-    - Page language
-    - META tags
     - Page title
-    - Footer
-    - Design
+    - Meta tags
+    - Sitemap
 
 - General addons
     - Glossary
