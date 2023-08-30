@@ -16,8 +16,19 @@
         - Design
 
     - Nice to haves:
+        - Technical features:
+            - Directions
+            - Intervall
+            - Supported entities
+            - Availability (24x7)
         - Most popuplar integrations
+        - Most popular for these audiences:
+                - Construction
+                - Logistics
+                - Architects
+                - IT consultants
         - Related content:
+            - Similar apps
             - Blog articles
             - Help center articles
             - sb news articles
