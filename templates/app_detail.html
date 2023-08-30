@@ -1,9 +1,33 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
+{% block title %}
+{% blocktrans with app_title=app.title %}Sync {{ app_title }} contacts easily & securely{% endblocktrans %}
+{% endblock %}
+
+{% block meta-description %}
+{% blocktrans with app_title=app.title %}Sync {{ app_title }} contacts easily & securely with countless apps and devices.{% endblocktrans %} {% trans "Try for free now." %}
+{% endblock %}
+
+{% block extra_css %}
+{% endblock %}
+
 {% block content %}
 <div class="container mt-5">
-    <h1>{{ app.title }}</h1>
     <img src="{{ app.logo.url }}" alt="{{ app.title }}">
+
+    <h1 class="mt-5 text-center">
+        {% blocktrans with app_title=app.title %}Sync {{ app_title }} contacts easily & securely{% endblocktrans %}
+    </h1>
+
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+        {% trans "Sync all your contacts across countless apps and devices. The secure sync.blue® cloud platform helps you to get this done with just a few clicks. No software installation required." %}
+        </p>
+    </div>
+
+    
     <p>{{ app.short_description }}</p>
     <p>{{ app.long_description }}</p>
     <!-- Add any other details you want to display here -->

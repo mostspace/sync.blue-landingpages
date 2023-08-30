@@ -8,14 +8,14 @@
 
     <!-- TODO -->
     <!-- <link rel=“canonical“ href=““/> -->
-    <meta name="description" content="{% trans "Synchronize your contacts seamlessly across multiple platforms and devices with sync.blue®." %} {% trans "Try for free." %}">
+    <meta name="description" content="{% block meta-description %}{% trans "Synchronize your contacts seamlessly across countless apps and devices with sync.blue®." %} {% trans "Try for free now." %}{% endblock %}">
     <meta name="keywords" content="sync, {% trans "synchronize" %}, {% trans "contacts" %}, tool, {% trans "devices" %}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap">
 
-    <title>{% trans "Sync contacts with these apps and devices" %}</title>
+    <title>{% block title %}{% trans "Sync contacts with countless apps and devices" %}{% endblock %}</title>
     <style>
         body {
             font-family: 'Titillium Web', sans-serif;

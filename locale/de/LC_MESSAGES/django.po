@@ -1,48 +1,56 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-29 09:22+0000\n"
+"POT-Creation-Date: 2023-08-30 06:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#  python-format
+#: templates/app_detail.html:6 templates/app_detail.html:21
+#, python-format
+msgid "Sync %(app_title)s contacts easily & securely"
+msgstr "%(app_title)s Kontakte einfach & sicher synchronisieren"
+
+#  python-format
+#: templates/app_detail.html:10
+#, python-format
+msgid ""
+"Sync %(app_title)s contacts easily & securely with countless apps and "
+"devices."
+msgstr ""
+"%(app_title)s Kontakte einfach & sicher mit unzähligen Apps und Geräten "
+"synchronisieren."
+
+#: templates/app_detail.html:10 templates/base.html:11
+msgid "Try for free now."
+msgstr "Jetzt kostenlos testen."
+
+#: templates/app_detail.html:26 templates/app_list.html:9
+msgid ""
+"Sync all your contacts across countless apps and devices. The secure sync."
+"blue® cloud platform helps you to get this done with just a few clicks. No "
+"software installation required."
+msgstr ""
+"Synchronisiere alle Kontakte zwischen unzähligen Apps und Geräten. Die "
+"sichere sync.blue® Cloud-Plattform hilft dir dabei, dies mit nur wenigen "
+"Klicks zu erledigen. Keine Softwareinstallation erforderlich."
+
 #: templates/app_list.html:6
 msgid "Synchronize contacts easily & securely"
 msgstr "Kontakte einfach & sicher synchronisieren"
 
-#: templates/app_list.html:9
-msgid ""
-"Sync all your contacts across these apps and devices. The secure sync.blue® "
-"cloud platform helps you to get this done with just a few clicks. No "
-"software installation required."
-msgstr ""
-"Synchronisiere alle Kontakte zwischen diesen Apps und Geräten. Die sichere "
-"sync.blue® Cloud-Plattform hilft dir dabei, dies mit nur wenigen Klicks zu "
-"erledigen. Keine Softwareinstallation erforderlich."
-
-#: templates/base.html:11 templates/base.html:147
-msgid ""
-"Synchronize your contacts seamlessly across multiple platforms and devices "
-"with sync.blue®."
-msgstr ""
-"Synchronisiere Kontakte nahtlos zwischen allen Apps und Geräten mit sync."
-"blue®."
-
 #: templates/base.html:11
-msgid "Try for free."
-msgstr "Jetzt kostenlos testen."
+msgid ""
+"Synchronize your contacts seamlessly across countless apps and devices with "
+"sync.blue®."
+msgstr ""
+"Synchronisiere Kontakte nahtlos zwischen unzähligen Apps und Geräten mit "
+"sync.blue®."
 
 #: templates/base.html:12
 msgid "synchronize"
@@ -57,8 +65,8 @@ msgid "devices"
 msgstr "Geräte"
 
 #: templates/base.html:18
-msgid "Sync contacts with these apps and devices"
-msgstr "Kontakte synchronisieren mit diesen Apps und Geräten"
+msgid "Sync contacts with countless apps and devices"
+msgstr "Kontakte synchronisieren mit unzähligen Apps und Geräten"
 
 #: templates/base.html:112
 msgid "Compatible apps"
@@ -83,6 +91,14 @@ msgstr "Kostenlos testen"
 #: templates/base.html:146
 msgid "About sync.blue®"
 msgstr "Über sync.blue®"
+
+#: templates/base.html:147
+msgid ""
+"Synchronize your contacts seamlessly across multiple platforms and devices "
+"with sync.blue®."
+msgstr ""
+"Synchronisiere Kontakte nahtlos zwischen unzähligen Apps und Geräten mit "
+"sync.blue®."
 
 #: templates/base.html:151
 msgid "Use cases"
@@ -112,10 +128,10 @@ msgstr "Datenschutz"
 msgid "All Rights Reserved."
 msgstr "Alle Rechte vorbehalten."
 
-#: webapp/settings.py:148
+#: webapp/settings.py:150
 msgid "English"
 msgstr "Englisch"
 
-#: webapp/settings.py:149
+#: webapp/settings.py:151
 msgid "German"
 msgstr "Deutsch"

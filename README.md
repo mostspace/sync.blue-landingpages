@@ -1,6 +1,7 @@
 # Ideas
 - /apps/
     - Nice to haves:
+        - Most popular
         - Filter by: 
         - app category
         - sync source
@@ -10,7 +11,6 @@
 
 - /app/<slug>/
     - Must haves:
-        - Page title
         - Meta tags
         - About sync.blue = Auto AI long description related to this app
         - Design
