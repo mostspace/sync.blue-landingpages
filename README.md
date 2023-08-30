@@ -11,6 +11,7 @@
 
 - /app/<slug>/
     - Must haves:
+        - App status
         - General advantages
             - All contacts in sync across all apps, devices and protocols
             - No software required
