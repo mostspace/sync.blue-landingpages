@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-30 06:37+0000\n"
+"POT-Creation-Date: 2023-08-30 08:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #  python-format
-#: templates/app_detail.html:6 templates/app_detail.html:21
+#: templates/app_detail.html:6 templates/app_detail.html:25
 #, python-format
 msgid "Sync %(app_title)s contacts easily & securely"
 msgstr "%(app_title)s Kontakte einfach & sicher synchronisieren"
@@ -30,7 +30,7 @@ msgstr ""
 msgid "Try for free now."
 msgstr "Jetzt kostenlos testen."
 
-#: templates/app_detail.html:26 templates/app_list.html:9
+#: templates/app_detail.html:30 templates/app_list.html:9
 msgid ""
 "Sync all your contacts across countless apps and devices. The secure sync."
 "blue® cloud platform helps you to get this done with just a few clicks. No "
@@ -39,6 +39,39 @@ msgstr ""
 "Synchronisiere alle Kontakte zwischen unzähligen Apps und Geräten. Die "
 "sichere sync.blue® Cloud-Plattform hilft dir dabei, dies mit nur wenigen "
 "Klicks zu erledigen. Keine Softwareinstallation erforderlich."
+
+#: templates/app_detail.html:41
+#, python-format
+msgid "Popular use cases when syncing %(app_title)s contacts"
+msgstr "Beliebte Anwendungsfälle beim Synchronisieren von %(app_title)s Kontakten"
+
+#: templates/app_detail.html:46
+#, python-format
+msgid ""
+"If your %(app_title)s contacts are in sync, there are so many use cases. "
+"Just to name the most popular of them:"
+msgstr "Sobald deine %(app_title)s Kontakte synchronisiert sind, gibt es unzählige Anwendungsfälle. Um nur die beliebtesten zu nennen:"
+
+#: templates/app_detail.html:56
+msgid "Icon"
+msgstr ""
+
+#  python-format
+#: templates/app_detail.html:69
+#, python-format
+msgid "Sync %(app_title)s contacts with these apps and devices"
+msgstr ""
+"Synchronisiere %(app_title)s Kontakte mit diesen Apps und Geräten"
+
+#  python-format
+#: templates/app_detail.html:73
+#, python-format
+msgid ""
+"Your %(app_title)s contacts can easily be synced with countless other apps "
+"and devices like these."
+msgstr ""
+"%(app_title)s Kontakte einfach & sicher mit unzähligen Apps und Geräten "
+"synchronisieren."
 
 #: templates/app_list.html:6
 msgid "Synchronize contacts easily & securely"
@@ -68,31 +101,31 @@ msgstr "Geräte"
 msgid "Sync contacts with countless apps and devices"
 msgstr "Kontakte synchronisieren mit unzähligen Apps und Geräten"
 
-#: templates/base.html:112
+#: templates/base.html:119
 msgid "Compatible apps"
 msgstr "Kompatible Apps"
 
-#: templates/base.html:115
+#: templates/base.html:122
 msgid "Price"
 msgstr "Preise"
 
-#: templates/base.html:118 templates/base.html:179
+#: templates/base.html:125 templates/base.html:186
 msgid "Help"
 msgstr "Hilfe"
 
-#: templates/base.html:121
+#: templates/base.html:128
 msgid "Login"
 msgstr ""
 
-#: templates/base.html:126 templates/base.html:175
+#: templates/base.html:133 templates/base.html:182
 msgid "Try for free"
 msgstr "Kostenlos testen"
 
-#: templates/base.html:146
+#: templates/base.html:153
 msgid "About sync.blue®"
 msgstr "Über sync.blue®"
 
-#: templates/base.html:147
+#: templates/base.html:154
 msgid ""
 "Synchronize your contacts seamlessly across multiple platforms and devices "
 "with sync.blue®."
@@ -100,31 +133,31 @@ msgstr ""
 "Synchronisiere Kontakte nahtlos zwischen unzähligen Apps und Geräten mit "
 "sync.blue®."
 
-#: templates/base.html:151
+#: templates/base.html:158
 msgid "Use cases"
 msgstr "Nutzen"
 
-#: templates/base.html:162
+#: templates/base.html:169
 msgid "Compatible apps and devices"
 msgstr "Kompatible Apps und Geräte"
 
-#: templates/base.html:173
+#: templates/base.html:180
 msgid "Useful links"
 msgstr "Nützliche Links"
 
-#: templates/base.html:176
+#: templates/base.html:183
 msgid "Imprint"
 msgstr "Impressum"
 
-#: templates/base.html:177
+#: templates/base.html:184
 msgid "Terms of Service"
 msgstr "AVB"
 
-#: templates/base.html:178
+#: templates/base.html:185
 msgid "Privacy Policy"
 msgstr "Datenschutz"
 
-#: templates/base.html:186
+#: templates/base.html:193
 msgid "All Rights Reserved."
 msgstr "Alle Rechte vorbehalten."
 

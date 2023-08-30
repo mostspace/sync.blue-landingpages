@@ -52,10 +52,11 @@
             {% for app_use_case in app.app_use_cases.all %}
                 <div class="col-md-4">
                     <div class="card mb-4">
-                        <div class="card-header">
-                            {{ app_use_case.use_case.title }}
+                        <div class="d-flex justify-content-center">
+                            <img src="{{ app_use_case.use_case.icon.url }}" class="card-img-top" alt="{{ app_use_case.use_case.title }} {% trans 'Icon' %}" style="max-width: 75px; max-height: 75px; margin-top: 15px;"/>
                         </div>
                         <div class="card-body">
+                            <h5 class="card-title">{{ app_use_case.use_case.title }}</h5>
                             <p class="card-text">{{ app_use_case.description }}</p>
                         </div>
                     </div>

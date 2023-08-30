@@ -12,7 +12,8 @@
 - /app/<slug>/
     - Must haves:
         - Meta tags
-        - About sync.blue = Auto AI long description related to this app
+        - About this app (app.long_description)
+        - About sync.blue (auto description related to current app)
         - Design
 
     - Nice to haves:
