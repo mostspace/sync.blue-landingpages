@@ -11,17 +11,23 @@
 
 - /app/<slug>/
     - Must haves:
-        - Meta tags
+        - General advantages
+            - All contacts in sync across all apps, devices and protocols.
+            - No software required
+            - Automatic scheduled sync
+            - Sync in one or two directions
+            - Syncable entities can be chosen (contacts, companies,...)
+            - High data security and privacy
+            - Ultra-high availability
+        - App use cases
+        - Step by step instructions
+        - CTA
         - About this app (app.long_description)
         - About sync.blue (auto description related to current app)
-        - Design
+        - References
+        - Reviews
 
     - Nice to haves:
-        - Technical features:
-            - Directions
-            - Intervall
-            - Supported entities
-            - Availability (24x7)
         - Most popuplar integrations
         - Most popular for these audiences:
                 - Construction
@@ -35,7 +41,6 @@
             - sb news articles
             - External listings
             - Extenral news
-            - Google reviews
         - Special /app keyword slugs:
             - /login
             - /help
