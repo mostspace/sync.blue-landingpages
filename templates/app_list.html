@@ -14,7 +14,7 @@
     <div class="row">
         {% for app in apps %}
         <div class="col-lg-4 col-md-6 mb-4">
-            <div class="card">
+            <div class="common-card app-card">
                 <a href="../app/{{ app.slug }}/" class="d-flex justify-content-center align-items-center" style="height: 100%;">
                     <img src="{{ app.logo.url }}" class="card-img-top" alt="{{ app.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px;"/>
                 </a>
