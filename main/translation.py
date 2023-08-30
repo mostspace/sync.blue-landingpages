@@ -1,5 +1,5 @@
 from modeltranslation.translator import register, TranslationOptions
-from .models import App, UseCase, AppUseCase
+from .models import App, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage
 
 
 @register(App)
@@ -12,4 +12,12 @@ class UseCaseTranslationOptions(TranslationOptions):
 
 @register(AppUseCase)
 class AppUseCaseTranslationOptions(TranslationOptions):
+    fields = ('description',)
+    
+@register(GeneralAdvantage)
+class GeneralAdvantageTranslationOptions(TranslationOptions):
+    fields = ('title',)
+    
+@register(AppGeneralAdvantage)
+class AppGeneralAdvantageTranslationOptions(TranslationOptions):
     fields = ('description',)

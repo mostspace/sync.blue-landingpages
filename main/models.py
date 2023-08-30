@@ -34,3 +34,21 @@ class AppUseCase(models.Model):
 
     def __str__(self):
         return f"{self.app.title} - {self.use_case.title}"
+    
+class GeneralAdvantage(models.Model):
+    title = models.CharField(max_length=255)
+    icon = models.ImageField(upload_to='static/img/general_advantages_icons/', null=False, blank=True)
+
+    def __str__(self):
+        return self.title
+    
+class AppGeneralAdvantage(models.Model):
+    app = models.ForeignKey('App', on_delete=models.CASCADE, related_name="app_general_advantages")
+    general_advantage = models.ForeignKey(GeneralAdvantage, on_delete=models.CASCADE)
+    description = models.TextField(blank=True, default='')
+
+    class Meta:
+        unique_together = ('app', 'general_advantage')
+
+    def __str__(self):
+        return f"{self.app.title} - {self.general_advantage.title}"

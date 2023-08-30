@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-30 08:31+0000\n"
+"POT-Creation-Date: 2023-08-30 15:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -35,26 +35,38 @@ msgstr ""
 
 #: templates/app_detail.html:41
 #, python-format
-msgid "Popular use cases when syncing %(app_title)s contacts"
+msgid "Amazing advantages for %(app_title)s contact sync"
 msgstr ""
 
 #: templates/app_detail.html:46
+#, python-format
+msgid ""
+"Enjoy all these advantages when syncing your %(app_title)s contacts using "
+"sync.blue®."
+msgstr ""
+
+#: templates/app_detail.html:56 templates/app_detail.html:84
+msgid "Icon"
+msgstr ""
+
+#: templates/app_detail.html:69
+#, python-format
+msgid "Popular use cases when syncing %(app_title)s contacts"
+msgstr ""
+
+#: templates/app_detail.html:74
 #, python-format
 msgid ""
 "If your %(app_title)s contacts are in sync, there are so many use cases. "
 "Just to name the most popular of them:"
 msgstr ""
 
-#: templates/app_detail.html:56
-msgid "Icon"
-msgstr ""
-
-#: templates/app_detail.html:69
+#: templates/app_detail.html:97
 #, python-format
 msgid "Sync %(app_title)s contacts with these apps and devices"
 msgstr ""
 
-#: templates/app_detail.html:73
+#: templates/app_detail.html:101
 #, python-format
 msgid ""
 "Your %(app_title)s contacts can easily be synced with countless other apps "
@@ -87,61 +99,61 @@ msgstr ""
 msgid "Sync contacts with countless apps and devices"
 msgstr ""
 
-#: templates/base.html:119
+#: templates/base.html:126
 msgid "Compatible apps"
 msgstr ""
 
-#: templates/base.html:122
+#: templates/base.html:129
 msgid "Price"
 msgstr ""
 
-#: templates/base.html:125 templates/base.html:186
+#: templates/base.html:132 templates/base.html:193
 msgid "Help"
 msgstr ""
 
-#: templates/base.html:128
+#: templates/base.html:135
 msgid "Login"
 msgstr ""
 
-#: templates/base.html:133 templates/base.html:182
+#: templates/base.html:140 templates/base.html:189
 msgid "Try for free"
 msgstr ""
 
-#: templates/base.html:153
+#: templates/base.html:160
 msgid "About sync.blue®"
 msgstr ""
 
-#: templates/base.html:154
+#: templates/base.html:161
 msgid ""
 "Synchronize your contacts seamlessly across multiple platforms and devices "
 "with sync.blue®."
 msgstr ""
 
-#: templates/base.html:158
+#: templates/base.html:165
 msgid "Use cases"
 msgstr ""
 
-#: templates/base.html:169
+#: templates/base.html:176
 msgid "Compatible apps and devices"
 msgstr ""
 
-#: templates/base.html:180
+#: templates/base.html:187
 msgid "Useful links"
 msgstr ""
 
-#: templates/base.html:183
+#: templates/base.html:190
 msgid "Imprint"
 msgstr ""
 
-#: templates/base.html:184
+#: templates/base.html:191
 msgid "Terms of Service"
 msgstr ""
 
-#: templates/base.html:185
+#: templates/base.html:192
 msgid "Privacy Policy"
 msgstr ""
 
-#: templates/base.html:193
+#: templates/base.html:200
 msgid "All Rights Reserved."
 msgstr ""
 

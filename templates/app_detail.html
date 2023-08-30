@@ -38,6 +38,34 @@
     -->
 
     <h2 class="mt-5 text-center">
+        {% blocktrans with app_title=app.title %}Amazing advantages for {{ app_title }} contact sync{% endblocktrans %}
+    </h2>
+
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+            {% blocktrans with app_title=app.title %}Enjoy all these advantages when syncing your {{ app_title }} contacts using sync.blue®.{% endblocktrans %}
+        </p>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row">
+            {% for app_general_advantage in app.app_general_advantages.all %}
+                <div class="col-md-4">
+                    <div class="general-advantage-card mb-4">
+                        <div class="d-flex justify-content-center">
+                            <img src="{{ app_general_advantage.general_advantage.icon.url }}" class="card-img-top" alt="{{ app_general_advantage.general_advantage.title }} {% trans 'Icon' %}" style="max-width: 75px; max-height: 75px; margin-top: 15px;"/>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ app_general_advantage.general_advantage.title }}</h5>
+                            <p class="card-text">{{ app_general_advantage.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <h2 class="mt-5 text-center">
         {% blocktrans with app_title=app.title %}Popular use cases when syncing {{ app_title }} contacts{% endblocktrans %}
     </h2>
 

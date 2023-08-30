@@ -12,10 +12,11 @@
 - /app/<slug>/
     - Must haves:
         - General advantages
-            - All contacts in sync across all apps, devices and protocols.
+            - All contacts in sync across all apps, devices and protocols
             - No software required
             - Automatic scheduled sync
             - Sync in one or two directions
+            - Unlimited sync connections
             - Syncable entities can be chosen (contacts, companies,...)
             - High data security and privacy
             - Ultra-high availability
