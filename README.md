@@ -14,14 +14,13 @@
         - App status
         - App category
         - General advantages
-            - All contacts in sync across all apps, devices and protocols
-            - No software required
-            - Automatic scheduled sync
             - Sync in one or two directions
             - Unlimited sync connections
             - Syncable entities can be chosen (contacts, companies,...)
             - High data security and privacy
             - Ultra-high availability
+            - Universal protocols available
+            - Free trial available
         - App use cases
         - Step by step instructions
         - CTA

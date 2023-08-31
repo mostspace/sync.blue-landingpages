@@ -1,10 +1,10 @@
 import openai
 from django.core.management.base import BaseCommand
 from django.conf import settings
-from main.models import AppGeneralAdvantage
+from main.models import App, GeneralAdvantage, AppGeneralAdvantage
 
 class Command(BaseCommand):
-    help = "Updates general advantage descriptions fields for AppGeneralAdvantage instances using the ChatGPT API in all active languages."
+    help = "Ensures all App instances are linked with all GeneralAdvantage instances via AppGeneralAdvantages and updates their descriptions using the ChatGPT API."
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -12,6 +12,17 @@ class Command(BaseCommand):
             action='store_true',
             help='Force text generation/update even if there is already a value',
         )
+
+    def link_apps_and_advantages(self):
+        for app in App.objects.all():
+            for advantage in GeneralAdvantage.objects.all():
+                # Check if the link already exists
+                link_exists = AppGeneralAdvantage.objects.filter(app=app, general_advantage=advantage).exists()
+
+                # If not, create it
+                if not link_exists:
+                    AppGeneralAdvantage.objects.create(app=app, general_advantage=advantage)
+                    self.stdout.write(self.style.SUCCESS(f'Successfully linked App "{app.title}" with GeneralAdvantage "{advantage.title}"'))
 
     def get_description(self, app_title, general_advantage_title, language):
         openai.api_key = settings.OPENAI_API_KEY
@@ -28,6 +39,9 @@ class Command(BaseCommand):
         return description
 
     def handle(self, *args, **options):
+        # First, ensure all Apps and Advantages are linked
+        self.link_apps_and_advantages()
+
         force_update = options.get('force', False)
 
         for language_code, language_name in settings.LANGUAGES:
