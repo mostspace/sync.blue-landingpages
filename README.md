@@ -18,6 +18,7 @@
         - App categories/labels
         - About this app (app.long_description)
         - About sync.blue (auto description related to current app)
+            - Synonyms: integration, addon, plugin, bridge, module
         - References
         - Reviews
 
@@ -36,6 +37,7 @@
             - External listings
             - Extenral news
         - Special /app keyword slugs:
+            - /erfahrungen + /reviews
             - /login
             - /help
             - /support
