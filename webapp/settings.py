@@ -156,5 +156,7 @@ LOCALE_PATHS = [
 ]
 
 OPENAI_GPT_MODEL = "gpt-4"
+OPENAI_BASE_PROMPT = "Do not address the reader directly, but rather describe in an informative, passive manner. Write sync.blue® exactly that way, with the ® symbol. exactly this way, even if it is the first word in a sentence."
 
 SITE_ID = 1
+

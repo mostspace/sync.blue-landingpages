@@ -16,7 +16,8 @@ class Command(BaseCommand):
     def get_long_description(self, app_title, language):
         openai.api_key = settings.OPENAI_API_KEY
 
-        prompt_content = f"Write a {language} SEO-focused description for an app that syncs {app_title} contacts using sync.blue®. Do not address the reader directly, but rather describe in an informative, passive manner."
+        prompt_content = f"Write a {language} SEO-focused description for an app that syncs {app_title} contacts using sync.blue®."
+        prompt_content += settings.OPENAI_BASE_PROMPT
 
         response = openai.ChatCompletion.create(
             model=settings.OPENAI_GPT_MODEL,

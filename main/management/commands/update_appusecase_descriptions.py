@@ -16,7 +16,8 @@ class Command(BaseCommand):
     def get_description(self, app_title, use_case_title, language):
         openai.api_key = settings.OPENAI_API_KEY
 
-        prompt_content = f"In {language} what sync.blue® (write it exactly that way!) can achieve regarding '{use_case_title}' for {app_title} regarding contact syncing. Just weak general marketing focussed-information, no steps, no tutorial. Maximum 4 sentences. Do not address the reader directly, but rather describe in an informative, passive manner."
+        prompt_content = f"In {language} what sync.blue® can achieve regarding '{use_case_title}' for {app_title} regarding contact syncing. Just weak general marketing focussed-information, no steps, no tutorial. Maximum 4 sentences."
+        prompt_content += settings.OPENAI_BASE_PROMPT
 
         response = openai.ChatCompletion.create(
             model=settings.OPENAI_GPT_MODEL, 
