@@ -2,6 +2,7 @@ import openai
 from django.core.management.base import BaseCommand
 from django.conf import settings
 from main.models import App
+from django.db.models import Q
 
 class Command(BaseCommand):
     help = "Updates empty short description fields for App instances using the ChatGPT API in all active languages."
@@ -36,7 +37,8 @@ class Command(BaseCommand):
             if force_update:
                 apps = App.objects.all()
             else:
-                apps = App.objects.filter(short_description="")
+                # Filter for entries where the short description in the current language is empty
+                apps = App.objects.filter(Q(**{f"short_description_{language_code}": ""}))
 
             for app in apps:
                 generated_short_description = self.get_short_description(app.title, language_name)

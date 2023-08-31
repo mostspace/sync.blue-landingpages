@@ -2,6 +2,7 @@ import openai
 from django.core.management.base import BaseCommand
 from django.conf import settings
 from main.models import AppUseCase, App, UseCase
+from django.db.models import Q
 
 class Command(BaseCommand):
     help = "Updates empty description fields for AppUseCase instances using the ChatGPT API in all active languages."
@@ -27,7 +28,7 @@ class Command(BaseCommand):
     def get_description(self, app_title, use_case_title, use_case_description, language):
         openai.api_key = settings.OPENAI_API_KEY
 
-        prompt_content = f"In {language} what sync.blue® can achieve regarding '{use_case_title}' for {app_title} regarding contact syncing. Just weak general marketing focussed-information, no steps, no tutorial. Maximum 4 sentences. Here some backgorund information on this use case: {use_case_description}"
+        prompt_content = f"In {language} what sync.blue® can achieve regarding '{use_case_title}' for {app_title} regarding contact syncing. Just weak general marketing focussed-information, no steps, no tutorial. Maximum 4 sentences. Here some background information on this use case: {use_case_description}"
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         response = openai.ChatCompletion.create(
@@ -50,7 +51,8 @@ class Command(BaseCommand):
             if force_update:
                 app_use_cases = AppUseCase.objects.all()
             else:
-                app_use_cases = AppUseCase.objects.filter(description="")
+                # Filter for entries where the description in the current language is empty
+                app_use_cases = AppUseCase.objects.filter(Q(**{f"description_{language_code}": ""}))
 
             for app_use_case in app_use_cases:
                 generated_description = self.get_description(app_use_case.app.title, app_use_case.use_case.title, app_use_case.use_case.description, language_name)

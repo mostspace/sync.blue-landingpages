@@ -2,6 +2,7 @@ import openai
 from django.core.management.base import BaseCommand
 from django.conf import settings
 from main.models import App, GeneralAdvantage, AppGeneralAdvantage
+from django.db.models import Q
 
 class Command(BaseCommand):
     help = "Ensures all App instances are linked with all GeneralAdvantage instances via AppGeneralAdvantages and updates their descriptions using the ChatGPT API."
@@ -50,11 +51,12 @@ class Command(BaseCommand):
             if force_update:
                 app_general_advantages = AppGeneralAdvantage.objects.all()
             else:
-                app_general_advantages = AppGeneralAdvantage.objects.filter(description="")
+                # Filter for entries where the description in the current language is empty
+                app_general_advantages = AppGeneralAdvantage.objects.filter(Q(**{f"description_{language_code}": ""}))
 
             for app_general_advantage in app_general_advantages:
                 generated_description = self.get_description(app_general_advantage.app.title, app_general_advantage.general_advantage.title, language_name)
                 setattr(app_general_advantage, f"description_{language_code}", generated_description)
                 app_general_advantage.save()
 
-                self.stdout.write(self.style.SUCCESS(f'Updated description for use case "{app_general_advantage.general_advantage.title}" associated with app "{app_general_advantage.app.title}" in {language_name}.'))
+                self.stdout.write(self.style.SUCCESS(f'Updated description for general advantage "{app_general_advantage.general_advantage.title}" associated with app "{app_general_advantage.app.title}" in {language_name}.'))

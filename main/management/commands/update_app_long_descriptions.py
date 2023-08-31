@@ -2,6 +2,7 @@ from django.core.management.base import BaseCommand
 from django.conf import settings
 from main.models import App
 import openai
+from django.db.models import Q
 
 class Command(BaseCommand):
     help = "Updates the long_description fields for apps using the ChatGPT API in all active languages."
@@ -33,7 +34,12 @@ class Command(BaseCommand):
         for language_code, language_name in settings.LANGUAGES:
             self.stdout.write(f"Processing language: {language_name} ({language_code})")
 
-            apps = App.objects.all()
+            if force_update:
+                apps = App.objects.all()
+            else:
+                # Filter for entries where the long description in the current language is empty
+                apps = App.objects.filter(Q(**{f"long_description_{language_code}": ""}))
+
             for app in apps:
                 existing_description = getattr(app, f"long_description_{language_code}", "")
 
