@@ -11,7 +11,6 @@
 
 - /app/<slug>/
     - Must haves:
-        - App use cases
         - App status
         - App category
         - Step by step instructions
