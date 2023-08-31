@@ -159,6 +159,15 @@
                 <div class="col-md-3">
                     <h6>{% trans "About sync.blue®" %}</h6>
                     <p>{% trans "Synchronize your contacts seamlessly across multiple platforms and devices with sync.blue®." %}</p>
+                
+                    <h6>{% trans "Advantages" %}</h6>
+                    <ul>
+                        {% for general_advantage in general_advantages %}
+                            <li>
+                                {{ general_advantage.title }}
+                            </li>
+                        {% endfor %}
+                    </ul>
                 </div>
 
                 <div class="col-md-3">
