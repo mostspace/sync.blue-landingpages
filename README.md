@@ -11,10 +11,11 @@
 
 - /app/<slug>/
     - Must haves:
-        - App status
-        - App category
         - Step by step instructions
-        - CTA
+
+        - CTAs
+        - App status
+        - App categories/labels
         - About this app (app.long_description)
         - About sync.blue (auto description related to current app)
         - References
