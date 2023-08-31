@@ -19,6 +19,7 @@ class App(TimeStampedModel):
 
 class UseCase(TimeStampedModel):
     title = models.CharField(max_length=255)
+    description = models.TextField(blank=True, default='')
     icon = models.ImageField(upload_to='static/img/use_case_icons/', null=False, blank=True)
 
     def __str__(self):

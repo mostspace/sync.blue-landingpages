@@ -11,9 +11,9 @@
 
 - /app/<slug>/
     - Must haves:
+        - App use cases
         - App status
         - App category
-        - App use cases
         - Step by step instructions
         - CTA
         - About this app (app.long_description)
