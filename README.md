@@ -1,5 +1,8 @@
 # Ideas
 - /apps/
+    - Must haves:
+        - About sync.blue
+
     - Nice to haves:
         - Most popular
         - Filter by: 
@@ -21,8 +24,10 @@
             - Synonyms: integration, addon, plugin, bridge, module
         - References
         - Reviews
+        - Trust seals
 
     - Nice to haves:
+        - Syncable entities
         - Most popuplar integrations
         - Most popular for these audiences:
                 - Construction
@@ -35,8 +40,9 @@
             - Help center articles
             - sb news articles
             - External listings
-            - Extenral news
+            - External news
         - Special /app keyword slugs:
+            - /integrationen (module, apps, bridges, connectors,...)
             - /erfahrungen + /reviews
             - /login
             - /help
@@ -52,6 +58,11 @@
     - Page title
     - Meta tags
     - Sitemap
+    - Synonyms
+        - Integration
+        - Bridge
+        - Connector
+        - ...
 
 - General addons
     - Nice to haves:

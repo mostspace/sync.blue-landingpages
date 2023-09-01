@@ -17,7 +17,7 @@ class Command(BaseCommand):
     def get_short_description(self, app_title, language):
         openai.api_key = settings.OPENAI_API_KEY
 
-        prompt_content = f"In {language} a short description what {app_title}' is (max. 2 sentences)."
+        prompt_content = f"In {language} a short description what {app_title}' is (max. 2 sentences). SEO focus on syncing {app_title} contacts."
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         response = openai.ChatCompletion.create(
