@@ -4,7 +4,7 @@ from django.utils import translation
 from .models import App, UseCase, GeneralAdvantage
 
 
-apps = App.objects.all()
+apps = App.objects.all().order_by('title')
 use_cases = UseCase.objects.all()
 general_advantages = GeneralAdvantage.objects.all()
 

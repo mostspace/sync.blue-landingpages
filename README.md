@@ -6,11 +6,11 @@
     - Nice to haves:
         - Most popular
         - Filter by: 
-        - app category
-        - sync source
-        - sync target
-        - most popular
-        - dev status
+            - app category
+            - sync source
+            - sync target
+            - most popular
+            - dev status
 
 - /app/<slug>/
     - Must haves:
@@ -64,6 +64,13 @@
         - Connector
         - ...
 
-- General addons
+- General:
+    - Must haves:
+        - Favicon
+
+    - Should haves:
+        - (Conversion tracking (LP -> Web -> App (trial -> paid)))
+        - (Common app compatibility storage)
+
     - Nice to haves:
         - Glossary

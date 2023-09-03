@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.utils.translation import gettext_lazy as _
 from django_extensions.db.models import TimeStampedModel
 from django_extensions.db.fields import CreationDateTimeField
 
@@ -9,10 +9,26 @@ class App(TimeStampedModel):
     slug = models.CharField(max_length=255, null=False, blank=False, default='')
     title = models.CharField(max_length=255, null=False, blank=False, default='')
     logo = models.ImageField(upload_to='static/img/app_logos/', null=False, blank=True)
-    short_description = models.TextField(default='')
-    long_description = models.TextField(null=True, default='')
+    short_description = models.TextField(null=True, blank=True, default='')
+    long_description = models.TextField(null=True, blank=True, default='')
     is_sync_source = models.BooleanField(null=False, default=False)
     is_sync_target = models.BooleanField(null=False, default=False)
+
+    PLANNED = 'planned'
+    IN_DEVELOPMENT = 'in_development'
+    AVAILABLE = 'available'
+
+    STATUS_CHOICES = [
+        (PLANNED, _('Planned')),
+        (IN_DEVELOPMENT, _('In development')),
+        (AVAILABLE, _('Available')),
+    ]
+
+    status = models.CharField(
+        max_length=64,
+        choices=STATUS_CHOICES,
+        default=PLANNED,
+    )
 
     def __str__(self):
         return self.title

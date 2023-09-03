@@ -38,7 +38,10 @@ class Command(BaseCommand):
                 apps = App.objects.all()
             else:
                 # Filter for entries where the short description in the current language is empty
-                apps = App.objects.filter(Q(**{f"short_description_{language_code}": ""}))
+                apps = App.objects.filter(
+                    Q(**{f"short_description_{language_code}": ""}) |
+                    Q(**{f"short_description_{language_code}__isnull": True})
+                )
 
             for app in apps:
                 generated_short_description = self.get_short_description(app.title, language_name)
