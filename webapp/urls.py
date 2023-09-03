@@ -11,7 +11,7 @@ from main.sitemaps import StaticViewSitemap, AppDetailViewSitemap
 
 sitemaps = {
     'static': StaticViewSitemap,
-    'app_detail': AppDetailViewSitemap,
+    #'app_detail': AppDetailViewSitemap,
 }
 
 urlpatterns = i18n_patterns(
