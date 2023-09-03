@@ -17,7 +17,7 @@
             <div class="common-card app-card">
                 <a href="../app/{{ app.slug }}/" class="d-flex justify-content-center align-items-center" style="height: 100%;">
                     <div style="height: 100px; width: 100px; display: flex; justify-content: center; align-items: center; margin-top: 15px; margin-bottom: 15px;">
-                        <img src="{{ app.logo.url }}" class="card-img-top" alt="{{ app.title }}" style="width: 100px; max-height: 100px;"/>
+                        <img src="{{ app.logo.url }}" class="card-img-top" alt="{% trans 'Sync contacts with' %} {{ app.title }}" style="width: 100px; max-height: 100px;"/>
                     </div>
                 </a>
                 <div class="card-body">
