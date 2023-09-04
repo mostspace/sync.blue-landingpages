@@ -14,7 +14,7 @@ class StaticViewSitemap(Sitemap):
     def location(self, item):
         return reverse(item)
 
-    
+
 class AppDetailViewSitemap(Sitemap):
     changefreq = "daily"
     priority = 1.0

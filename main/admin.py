@@ -1,23 +1,28 @@
 from django.contrib import admin
 from .models import App, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage
 
+
 @admin.register(App)
 class AppAdmin(admin.ModelAdmin):
     list_display = ['title', 'is_sync_source', 'is_sync_target', 'status', 'logo']
     exclude = ['short_description']
 
+
 @admin.register(UseCase)
 class UseCaseAdmin(admin.ModelAdmin):
     exclude = ['title']
 
+
 @admin.register(AppUseCase)
 class AppUseCaseAdmin(admin.ModelAdmin):
     exclude = ['description']
-    #list_display = ['app', 'use_case__title', 'description']
-    
+    # list_display = ['app', 'use_case__title', 'description']
+
+
 @admin.register(GeneralAdvantage)
 class GneralAdvantageAdmin(admin.ModelAdmin):
     exclude = ['title']
+
 
 @admin.register(AppGeneralAdvantage)
 class AppGeneralAdvantageAdmin(admin.ModelAdmin):

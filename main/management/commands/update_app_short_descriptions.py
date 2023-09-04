@@ -4,6 +4,7 @@ from django.conf import settings
 from main.models import App
 from django.db.models import Q
 
+
 class Command(BaseCommand):
     help = "Updates empty short description fields for App instances using the ChatGPT API in all active languages."
 
@@ -21,7 +22,7 @@ class Command(BaseCommand):
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         response = openai.ChatCompletion.create(
-            model=settings.OPENAI_GPT_MODEL, 
+            model=settings.OPENAI_GPT_MODEL,
             messages=[{"role": "user", "content": prompt_content}]
         )
 
@@ -32,20 +33,23 @@ class Command(BaseCommand):
         force_update = options.get('force', False)
 
         for language_code, language_name in settings.LANGUAGES:
-            self.stdout.write(f"Processing descriptions for language: {language_name} ({language_code})")
+            self.stdout.write(
+                f"Processing descriptions for language: {language_name} ({language_code})")
 
             if force_update:
                 apps = App.objects.all()
             else:
                 # Filter for entries where the short description in the current language is empty
                 apps = App.objects.filter(
-                    Q(**{f"short_description_{language_code}": ""}) |
-                    Q(**{f"short_description_{language_code}__isnull": True})
+                    Q(**{f"short_description_{language_code}": ""}) | Q(**{f"short_description_{language_code}__isnull": True})
                 )
 
             for app in apps:
-                generated_short_description = self.get_short_description(app.title, language_name)
-                setattr(app, f"short_description_{language_code}", generated_short_description)
+                generated_short_description = self.get_short_description(
+                    app.title, language_name)
+                setattr(
+                    app, f"short_description_{language_code}", generated_short_description)
                 app.save()
 
-                self.stdout.write(self.style.SUCCESS(f'Updated short description for app "{app.title}" in {language_name}.'))
+                self.stdout.write(self.style.SUCCESS(
+                    f'Updated short description for app "{app.title}" in {language_name}.'))

@@ -12,9 +12,10 @@ class LanguageRedirectMiddleware:
 
         # If not, determine the language from the browser and redirect
         if not url_has_lang_prefix:
-            lang = translation.get_language_from_request(request, check_path=True)
+            lang = translation.get_language_from_request(
+                request, check_path=True)
             if lang not in ['en', 'de']:
-                lang = 'en'  # default to English if the browser language is neither English nor German
+                lang = 'en'
             return HttpResponseRedirect(f'/{lang}{request.path_info}')
 
         # Otherwise, continue processing the request

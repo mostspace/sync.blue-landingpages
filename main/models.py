@@ -6,9 +6,15 @@ from django_extensions.db.fields import CreationDateTimeField
 
 class App(TimeStampedModel):
     created = CreationDateTimeField()
-    slug = models.CharField(max_length=255, null=False, blank=False, default='')
-    title = models.CharField(max_length=255, null=False, blank=False, default='')
-    logo = models.ImageField(upload_to='static/img/app_logos/', null=False, blank=True)
+    slug = models.CharField(max_length=255, null=False,
+                            blank=False, default='')
+    title = models.CharField(
+        max_length=255, null=False, blank=False, default='')
+    logo = models.ImageField(
+        upload_to='static/img/app_logos/',
+        null=False,
+        blank=True
+    )
     short_description = models.TextField(null=True, blank=True, default='')
     long_description = models.TextField(null=True, blank=True, default='')
     is_sync_source = models.BooleanField(null=False, default=False)
@@ -33,16 +39,23 @@ class App(TimeStampedModel):
     def __str__(self):
         return self.title
 
+
 class UseCase(TimeStampedModel):
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True, default='')
-    icon = models.ImageField(upload_to='static/img/use_case_icons/', null=False, blank=True)
+    icon = models.ImageField(
+        upload_to='static/img/use_case_icons/',
+        null=False,
+        blank=True
+    )
 
     def __str__(self):
         return self.title
-    
+
+
 class AppUseCase(models.Model):
-    app = models.ForeignKey('App', on_delete=models.CASCADE, related_name="app_use_cases")
+    app = models.ForeignKey(
+        'App', on_delete=models.CASCADE, related_name="app_use_cases")
     use_case = models.ForeignKey(UseCase, on_delete=models.CASCADE)
     description = models.TextField(blank=True, default='')
 
@@ -51,17 +64,25 @@ class AppUseCase(models.Model):
 
     def __str__(self):
         return f"{self.app.title} - {self.use_case.title}"
-    
+
+
 class GeneralAdvantage(models.Model):
     title = models.CharField(max_length=255)
-    icon = models.ImageField(upload_to='static/img/general_advantages_icons/', null=False, blank=True)
+    icon = models.ImageField(
+        upload_to='static/img/general_advantages_icons/',
+        null=False,
+        blank=True
+    )
 
     def __str__(self):
         return self.title
-    
+
+
 class AppGeneralAdvantage(models.Model):
-    app = models.ForeignKey('App', on_delete=models.CASCADE, related_name="app_general_advantages")
-    general_advantage = models.ForeignKey(GeneralAdvantage, on_delete=models.CASCADE)
+    app = models.ForeignKey('App', on_delete=models.CASCADE,
+                            related_name="app_general_advantages")
+    general_advantage = models.ForeignKey(
+        GeneralAdvantage, on_delete=models.CASCADE)
     description = models.TextField(blank=True, default='')
 
     class Meta:
