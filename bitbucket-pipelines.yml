@@ -7,7 +7,7 @@ pipelines:
           name: Lint code
           script:
             - pip install flake8
-            - flake8 . --extend-exclude=dist,build,venv --show-source
+            - flake8 . --show-source
       - step:
           name: Tests
           caches:
