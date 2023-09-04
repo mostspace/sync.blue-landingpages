@@ -1,3 +1,12 @@
+# Setup database
+apt-get install postgresql
+su postgres
+psql
+create database sblandingpages2023;
+create user sblandingpages2023;
+alter role sblandingpages2023 with password 'XXX';
+
+
 # Ideas
 - /apps/
     - Must haves:
