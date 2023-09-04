@@ -56,3 +56,4 @@ venv
 *.mo
 settings.py
 *.sql
+*.dump
