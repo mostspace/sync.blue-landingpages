@@ -54,3 +54,5 @@ __pycache__
 static/img/app_logos/*
 venv
 *.mo
+settings.py
+*.sql
