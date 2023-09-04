@@ -1,0 +1,9 @@
+[flake8]
+ignore = E501
+exclude =
+    dist,
+    build,
+    venv,
+    main/migrations,
+    webapp/settings.py,
+    main/management/commands/initial-import-helpers

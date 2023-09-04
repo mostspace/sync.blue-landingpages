@@ -1,0 +1,118 @@
+app label,is source info,is target info,logo url
+STARFACE,1,1,https://info.sync.blue/wp-content/uploads/2023/05/STARFACE.png
+Microsoft Outlook,1,1,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftOutlook.png
+salesforce,1,1,https://info.sync.blue/wp-content/uploads/2023/05/salesforce.png
+NFON,1,1,https://www.sync.blue/wp-content/uploads/2020/09/nfon.png
+Yealink,1,1,https://www.sync.blue/wp-content/uploads/2020/09/yealink.png
+Microsoft Exchange,1,0,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftExchange.png
+HubSpot,1,1,"https://ninjateam.org/wordpress-media-library-folders/\"";}s:6:\""leadin\"";a:15:{s:4:\""name\"";s:7:\""HubSpot\"";s:11:\""plugin_name\"";s:7:\""HubSpot\"";s:4:\""slug\"";s:6:\""leadin\"";s:13:\""plugin_author\"";s:7:\""HubSpot\"";s:17:\""plugin_author_url\"";s:23:\""https://www.hubspot.com\"";s:5:\""image\"";s:84:\""https://updates.theme-fusion.com/wp-content/uploads/2019/10/hubspot_plugin_thumb.jpg\"";s:9:\""image_url\"";s:84:\""https://updates.theme-fusion.com/wp-content/uploads/2019/10/hubspot_plugin_thumb.jpg\"";s:12:\""external_url\"";s:54:\""https://downloads.wordpress.org/plugin/woocommerce.zip\"";s:7:\""premium\"";b:0;s:14:\""latest_version\"";s:0:\""\"";s:8:\""required\"";b:0;s:4:\""icon\"";b:0;s:6:\""banner\"";b:0;s:11:\""tf_cs_image\"";s:84:\""https://updates.theme-fusion.com/wp-content/uploads/2019/10/hubspot_plugin_thumb.jpg\"";s:11:\""has_package\"";b:0;}s:11:\""woocommerce\"";a:15:{s:4:\""name\"";s:11:\""WooCommerce\"";s:11:\""plugin_name\"";s:11:\""WooCommerce\"";s:4:\""slug\"";s:11:\""woocommerce\"";s:13:\""plugin_author\"";s:10:\""Automattic\"";s:17:\""plugin_author_url\"";s:23:\""https://woocommerce.com\"";s:5:\""image\"";s:88:\""https://updates.theme-fusion.com/wp-content/uploads/2017/12/woocommerce_plugin_thumb.png\"";s:9:\""image_url\"";s:88:\""https://updates.theme-fusion.com/wp-content/uploads/2017/12/woocommerce_plugin_thumb.png\"";s:12:\""external_url\"";s:54:\""https://downloads.wordpress.org/plugin/woocommerce.zip\"";s:7:\""premium\"";b:0;s:14:\""latest_version\"";s:0:\""\"";s:8:\""required\"";b:0;s:4:\""icon\"";b:0;s:6:\""banner\"";b:0;s:11:\""tf_cs_image\"";s:88:\""https://updates.theme-fusion.com/wp-content/uploads/2017/12/woocommerce_plugin_thumb.png"
+snom,1,1,https://www.sync.blue/wp-content/uploads/2020/09/snom.png
+Microsoft Office 365,1,1,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftOffice365.png
+o2 digital phone,1,1,https://info.sync.blue/wp-content/uploads/2023/05/o2digitalphone.png
+DocBee,1,0,https://www.sync.blue/wp-content/uploads/2020/09/docbee.png
+Zendesk,1,0,https://www.sync.blue/wp-content/uploads/2020/09/zendesk.png
+Microsoft Active Directory,1,1,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftActiveDirectory.png
+Gigaset,0,1,https://www.sync.blue/wp-content/uploads/2020/09/gigaset.png
+SugarCRM,1,1,https://www.sync.blue/wp-content/uploads/2020/09/sugarcrm.png
+Zoho,1,0,https://www.sync.blue/wp-content/uploads/2020/09/zoho.png
+DATEV,1,1,https://www.sync.blue/wp-content/uploads/2020/09/datev.png
+LDAP,1,1,https://www.sync.blue/wp-content/uploads/2020/09/ldap.png
+QSC,,,https://info.sync.blue/wp-content/uploads/2023/05/QSC.png
+test1,,,https://info.sync.blue/wp-content/uploads/2023/05/test1.png
+AVM FRITZ!Box,1,1,https://info.sync.blue/wp-content/uploads/2023/05/AVMFRITZ!Box.png
+AGFEOtel,1,1,https://www.sync.blue/wp-content/uploads/2020/09/agfeotel.png
+Placetel,1,1,https://www.sync.blue/wp-content/uploads/2020/09/Placetel.png
+Sipgate,1,1,https://www.sync.blue/wp-content/uploads/2020/09/sipgate.png
+Deutsche Telefon Tk-Anlage CentrexX,1,1,https://info.sync.blue/wp-content/uploads/2023/05/DeutscheTelefonTk_AnlageCentrexX.png
+weclapp,1,1,https://www.sync.blue/wp-content/uploads/2020/09/weclapp.png
+Microsoft Dynamics 365,1,1,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftDynamics365.png
+Unify,1,1,https://www.sync.blue/wp-content/uploads/2020/09/unify.png
+XELION,1,1,https://www.sync.blue/wp-content/uploads/2020/09/xelion.png
+UCware,1,1,https://www.sync.blue/wp-content/uploads/2020/09/ucware.png
+corpoTel,1,1,https://www.sync.blue/wp-content/uploads/2020/09/corpoTel.png
+Microsoft Teams,1,1,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftTeams.png
+Apple iOS,1,1,https://info.sync.blue/wp-content/uploads/2023/05/AppleiOS.png
+Apple OSX,1,1,https://info.sync.blue/wp-content/uploads/2023/05/AppleOSX.png
+Android,1,1,https://www.sync.blue/wp-content/uploads/2020/09/android.png
+Google Contacts,1,1,https://info.sync.blue/wp-content/uploads/2023/05/GoogleContacts.png
+GSuite,1,1,https://www.sync.blue/wp-content/uploads/2020/09/gsuite.png
+Apple macOS,1,1,https://info.sync.blue/wp-content/uploads/2023/05/ApplemacOS.png
+CardDAV,1,1,https://www.sync.blue/wp-content/uploads/2020/09/carddav_logo.png
+INOPLA,1,1,https://www.sync.blue/wp-content/uploads/2020/09/inopla.png
+AGFEO,1,1,https://www.sync.blue/wp-content/uploads/2020/09/agfeotel.png
+MyCRM,1,1,https://www.sync.blue/wp-content/uploads/2020/09/MyCRM.jpg
+Pascom,1,1,https://www.sync.blue/wp-content/uploads/2020/09/pascom.png
+Asterisk,1,1,https://www.sync.blue/wp-content/uploads/2020/09/asterisk2.png
+Microsoft Exchange Web Services (EWS),1,0,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftExchangeWebServices(EWS).png
+Microsoft Graph API,1,1,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftGraphAPI.png
+Apple iCloud,1,1,https://info.sync.blue/wp-content/uploads/2023/05/AppleiCloud.png
+Microsoft 365,1,1,https://info.sync.blue/wp-content/uploads/2023/05/Microsoft365.png
+Apple iPhone,1,1,https://info.sync.blue/wp-content/uploads/2023/05/AppleiPhone.png
+Google Nexus,1,1,https://info.sync.blue/wp-content/uploads/2023/05/GoogleNexus.png
+Google Pixel,1,1,https://info.sync.blue/wp-content/uploads/2023/05/GooglePixel.png
+Google GMail,1,1,https://info.sync.blue/wp-content/uploads/2023/05/GoogleGMail.png
+Microsoft Global Address List (GAL),1,1,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftGlobalAddressList(GAL).png
+Pipedrive,1,1,https://info.sync.blue/wp-content/uploads/2021/06/pipedrive-squarelogo-1580815394825.png
+"Directory for Google Workspace, Cloud Identity and Essentials",1,0,"https://info.sync.blue/wp-content/uploads/2023/05/DirectoryforGoogleWorkspace,CloudIdentityandEssentials.png"
+Microsoft 365 Shared Mailbox,1,1,https://info.sync.blue/wp-content/uploads/2023/05/Microsoft365SharedMailbox.png
+Microsoft SQL Server,1,0,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftSQLServer.png
+Kerio Connect,1,0,https://info.sync.blue/wp-content/uploads/2021/07/KerioConnect_Stacked_Color_square.png
+MySQL,1,0,https://info.sync.blue/wp-content/uploads/2021/08/mysql_plain_wordmark_logo_icon_146415-1.png
+Mozilla Thunderbird,0,1,https://info.sync.blue/wp-content/uploads/2023/05/MozillaThunderbird.png
+PhoneSuite,0,1,https://info.sync.blue/wp-content/uploads/2023/05/PhoneSuite.png
+CSV,1,1,https://info.sync.blue/wp-content/uploads/2023/05/CSV.png
+IMMOWARE24,1,0,https://info.sync.blue/wp-content/uploads/2021/11/immoware24.png
+Plusnet,1,1,https://info.sync.blue/wp-content/uploads/2022/01/plusnet.jpeg
+ownCloud,1,0,https://info.sync.blue/wp-content/uploads/2022/02/owncloud-square-logo-249x249-1.jpeg
+Nextcloud,1,1,https://info.sync.blue/wp-content/uploads/2022/02/Nextcloud_Logo.svg.png
+MOCO,1,1,https://info.sync.blue/wp-content/uploads/2022/02/thumbnail_moco-mocoapp-und-blue-sync-logo-300x300-1.png
+Personio,1,1,https://info.sync.blue/wp-content/uploads/2022/02/logo-personio_profile_square.jpg
+KBMpro,1,0,https://info.sync.blue/wp-content/uploads/2022/02/kbmpro-logo.png
+SWYX,0,1,https://info.sync.blue/wp-content/uploads/2022/03/swyx-solutions-squarelogo-1450877857041.png
+API,1,1,https://info.sync.blue/wp-content/uploads/2022/03/icons8-api-64.png
+facilioo,1,1,https://info.sync.blue/wp-content/uploads/2023/05/facilioo.png
+TANSS,1,0,https://info.sync.blue/wp-content/uploads/2022/05/logo-400-tanss-noslogan.png
+ansitel,0,1,https://info.sync.blue/wp-content/uploads/2022/05/3-ansitel-funktionen-ansit-com.jpg
+Telekom NetPhone,1,1,https://info.sync.blue/wp-content/uploads/2023/05/TelekomNetPhone.png
+Radicale,1,1,https://info.sync.blue/wp-content/uploads/2023/05/Radicale.png
+CloudYa,1,1,https://info.sync.blue/wp-content/uploads/2022/06/cloudya.png
+blau direkt,1,0,https://info.sync.blue/wp-content/uploads/2023/05/blaudirekt.png
+simplr,1,0,https://info.sync.blue/wp-content/uploads/2022/07/simplr.png
+ALL-INKL,1,1,https://info.sync.blue/wp-content/uploads/2023/05/ALL_INKL.png
+Baikal,1,1,https://info.sync.blue/wp-content/uploads/2022/09/baikal.png
+fruux,1,1,https://info.sync.blue/wp-content/uploads/2022/09/fruux-icon.png
+Atmail,1,1,https://info.sync.blue/wp-content/uploads/2022/09/atmail.png
+Box,1,1,https://www.sync.blue/wp-content/uploads/2020/09/fritzbox.png
+Alcatel-Lucent Rainbow Office,1,1,https://info.sync.blue/wp-content/uploads/2023/05/Alcatel_LucentRainbowOffice.png
+RingCentral,1,1,https://info.sync.blue/wp-content/uploads/2023/05/RingCentral.png
+Synology,1,1,https://info.sync.blue/wp-content/uploads/2022/10/synology.png
+Outlook.com,1,1,https://info.sync.blue/wp-content/uploads/2022/11/outlook.com_logo.png
+Windows Live,1,1,https://info.sync.blue/wp-content/uploads/2023/05/WindowsLive.png
+Hotmail,1,1,https://info.sync.blue/wp-content/uploads/2022/11/hotmail-logo.png
+Hornet.email,1,1,https://info.sync.blue/wp-content/uploads/2023/05/Hornetemail.png
+HIW rendite,1,0,https://info.sync.blue/wp-content/uploads/2023/05/HIWrendite.png
+"Microsoft Dynamics 365 Business Central (NAV, Navision)",1,0,"https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftDynamics365BusinessCentral(NAV,Navision).png"
+Autotask PSA,1,0,https://info.sync.blue/wp-content/uploads/2023/05/AutotaskPSA.png
+ProCos ERP,1,0,https://info.sync.blue/wp-content/uploads/2023/05/ProCosERP.png
+Tobit david,1,0,https://info.sync.blue/wp-content/uploads/2023/05/Tobitdavid.png
+Zoiper PRO,1,1,https://info.sync.blue/wp-content/uploads/2023/05/ZoiperPRO.png
+CleverReach,1,1,https://info.sync.blue/wp-content/uploads/2023/05/CleverReach.png
+sendinblue,1,1,https://info.sync.blue/wp-content/uploads/2023/05/sendinblue.png
+MailChimp,1,1,https://info.sync.blue/wp-content/uploads/2023/05/MailChimp.png
+rapidmail,1,1,https://info.sync.blue/wp-content/uploads/2023/05/rapidmail.png
+GetResponse,1,1,https://info.sync.blue/wp-content/uploads/2023/05/GetResponse.png
+ActiveCampaign,1,1,https://info.sync.blue/wp-content/uploads/2023/05/ActiveCampaign.png
+Klick-Tipp,1,1,https://info.sync.blue/wp-content/uploads/2023/05/Klick_Tipp.png
+Mailify,1,1,https://info.sync.blue/wp-content/uploads/2023/05/Mailify.png
+Mailjet,1,1,https://info.sync.blue/wp-content/uploads/2023/05/Mailjet.png
+LinkedIn,1,0,https://info.sync.blue/wp-content/uploads/2023/05/LinkedIn.png
+XING,1,0,https://info.sync.blue/wp-content/uploads/2023/05/XING.png
+Shopify,1,1,https://info.sync.blue/wp-content/uploads/2023/04/shopify-logo.jpeg
+Avaya,1,1,https://info.sync.blue/wp-content/uploads/2023/04/avaya.png
+3CX,1,1,https://info.sync.blue/wp-content/uploads/2023/04/3cx.jpeg
+Microsoft SharePoint,1,1,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftSharePoint.png
+DAVx,0,1,https://info.sync.blue/wp-content/uploads/2023/05/davx5-logo.png
+MariaDB,1,0,https://info.sync.blue/wp-content/uploads/2019/11/mariadb-logo-vert_blue-transparent.png
+Microsoft Excel,1,0,https://info.sync.blue/wp-content/uploads/2023/05/MicrosoftExcel.png
+Google Sheets,1,0,https://info.sync.blue/wp-content/uploads/2023/05/GoogleSheets.png
+LibreOffice Calc,1,0,https://info.sync.blue/wp-content/uploads/2023/05/LibreOfficeCalc.png

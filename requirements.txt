@@ -1,0 +1,7 @@
+django==4.2.*
+django-extensions
+django-modeltranslation
+psycopg2
+Pillow
+requests
+openai

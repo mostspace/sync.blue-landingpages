@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+{% blocktrans with app_title=app.title %}Sync {{ app_title }} contacts easily & securely{% endblocktrans %}
+{% endblock %}
+
+{% block meta-description %}
+{% blocktrans with app_title=app.title %}Sync {{ app_title }} contacts easily & securely with countless apps and devices.{% endblocktrans %} {% trans "Try for free now." %}
+{% endblock %}
+
+{% block extra_css %}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="container d-flex justify-content-center">
+        <div class="common-card logo-card text-center justify-content-center">
+            <img src="{{ app.logo.url }}" class="card-img-top" alt="{{ app.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px;"/>
+        </div>
+    </div>
+    
+    <h1 class="mt-5 text-center">
+        {% blocktrans with app_title=app.title %}Sync {{ app_title }} contacts easily & securely{% endblocktrans %}
+    </h1>
+
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+        {% trans "Sync all your contacts across countless apps and devices. The secure sync.blue® cloud platform helps you to get this done with just a few clicks. No software installation required." %}
+        </p>
+    </div>
+
+    
+    <!-- TODO
+    <p>{{ app.short_description }}</p>
+    <p>{{ app.long_description }}</p>
+    -->
+
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app_title=app.title %}Amazing advantages for {{ app_title }} contact sync{% endblocktrans %}
+    </h2>
+
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+            {% blocktrans with app_title=app.title %}Enjoy all these advantages when syncing your {{ app_title }} contacts using sync.blue®.{% endblocktrans %}
+        </p>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row">
+            {% for app_general_advantage in app.app_general_advantages.all %}
+                <div class="col-md-4">
+                    <div class="common-card general-advantage-card mb-4">
+                        <div class="d-flex justify-content-center">
+                            <img src="{{ app_general_advantage.general_advantage.icon.url }}" class="card-img-top" alt="{{ app_general_advantage.general_advantage.title }} {% trans 'Icon' %}" style="max-width: 75px; max-height: 75px; margin-top: 15px;"/>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ app_general_advantage.general_advantage.title }}</h5>
+                            <p class="card-text">{{ app_general_advantage.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app_title=app.title %}Popular use cases when syncing {{ app_title }} contacts{% endblocktrans %}
+    </h2>
+
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+            {% blocktrans with app_title=app.title %}If your {{ app_title }} contacts are in sync, there are so many use cases. Just to name the most popular of them:{% endblocktrans %}
+        </p>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row">
+            {% for app_use_case in app.app_use_cases.all %}
+                <div class="col-md-4">
+                    <div class="common-card mb-4">
+                        <div class="d-flex justify-content-center">
+                            <img src="{{ app_use_case.use_case.icon.url }}" class="card-img-top" alt="{{ app_use_case.use_case.title }} {% trans 'Icon' %}" style="max-width: 75px; max-height: 75px; margin-top: 15px;"/>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ app_use_case.use_case.title }}</h5>
+                            <p class="card-text">{{ app_use_case.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app_title=app.title %}Sync {{ app_title }} contacts with these apps and devices{% endblocktrans %}
+    </h2>
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+            {% blocktrans with app_title=app.title %}Your {{ app_title }} contacts can easily be synced with countless other apps and devices like these.{% endblocktrans %}
+        </p>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row">
+            {% for related_app in related_apps %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="common-card">
+                        <a href="../../sync/{{ app.slug }}/{{ related_app.slug }}/" class="d-flex justify-content-center align-items-center" style="height: 100%;">
+                            <img src="{{ related_app.logo.url }}" class="card-img-top" alt="{{ related_app.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px;"/>
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ related_app.title }}</h5>
+                            <p class="card-text">{{ related_app.short_description }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
