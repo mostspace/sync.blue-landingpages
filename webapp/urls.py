@@ -25,7 +25,7 @@ urlpatterns = i18n_patterns(
         name='sync_apps_detail'
     ),
     path(
-        'sitemap.xml',
+        'apps/sitemap.xml',
         sitemap,
         {
             'sitemaps': sitemaps
