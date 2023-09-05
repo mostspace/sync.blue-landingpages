@@ -5,5 +5,5 @@ exclude =
     build,
     venv,
     main/migrations,
-    webapp/settings.py,
+    webapp/settings.*,
     main/management/commands/initial-import-helpers
