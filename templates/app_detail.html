@@ -27,7 +27,7 @@
 
     <div class="text-center mx-auto" style="max-width: 600px;">
         <p>
-        {% trans "Sync all your contacts across countless apps and devices. The secure sync.blue® cloud platform helps you to get this done with just a few clicks. No software installation required." %}
+            {% blocktrans with app_title=app.title %}Sync all your {{ app_title }} contacts across countless other apps and devices. The secure sync.blue® cloud platform helps you to get this done with just a few clicks. No software installation required.{% endblocktrans %}
         </p>
     </div>
 
@@ -120,6 +120,15 @@
                 </div>
             {% endfor %}
         </div>
+    </div>
+
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app_title=app.title %}About {{ app_title }}{% endblocktrans %}
+    </h2>
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+            {{ app.long_description }}
+        </p>
     </div>
 
 </div>

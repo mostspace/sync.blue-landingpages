@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-09-03 14:41+0000\n"
+"POT-Creation-Date: 2023-09-06 06:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -10,15 +10,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: main/models.py:22
+#: main/models.py:28
 msgid "Planned"
 msgstr ""
 
-#: main/models.py:23
+#: main/models.py:29
 msgid "In development"
 msgstr ""
 
-#: main/models.py:24
+#: main/models.py:30
 msgid "Available"
 msgstr ""
 
@@ -34,15 +34,16 @@ msgid ""
 "devices."
 msgstr ""
 
-#: templates/app_detail.html:10 templates/base.html:11
+#: templates/app_detail.html:10 templates/base.html:13
 msgid "Try for free now."
 msgstr ""
 
-#: templates/app_detail.html:30 templates/app_list.html:9
+#: templates/app_detail.html:30
+#, python-format
 msgid ""
-"Sync all your contacts across countless apps and devices. The secure sync."
-"blue® cloud platform helps you to get this done with just a few clicks. No "
-"software installation required."
+"Sync all your %(app_title)s contacts across countless other apps and "
+"devices. The secure sync.blue® cloud platform helps you to get this done "
+"with just a few clicks. No software installation required."
 msgstr ""
 
 #: templates/app_detail.html:41
@@ -85,102 +86,124 @@ msgid ""
 "and devices like these."
 msgstr ""
 
+#: templates/app_detail.html:112
+msgid "Sync contacts between"
+msgstr ""
+
+#: templates/app_detail.html:112
+msgid "and "
+msgstr ""
+
+#: templates/app_detail.html:126
+#, python-format
+msgid "About %(app_title)s"
+msgstr ""
+
 #: templates/app_list.html:6
 msgid "Synchronize contacts easily & securely"
+msgstr ""
+
+#: templates/app_list.html:9
+msgid ""
+"Sync all your contacts across countless apps and devices. The secure sync."
+"blue® cloud platform helps you to get this done with just a few clicks. No "
+"software installation required."
 msgstr ""
 
 #: templates/app_list.html:20
 msgid "Sync contacts with"
 msgstr ""
 
-#: templates/base.html:11
+#: templates/base.html:13
 msgid ""
 "Synchronize your contacts seamlessly across countless apps and devices with "
 "sync.blue®."
 msgstr ""
 
-#: templates/base.html:12
+#: templates/base.html:14
 msgid "synchronize"
 msgstr ""
 
-#: templates/base.html:12
+#: templates/base.html:14
 msgid "contacts"
 msgstr ""
 
-#: templates/base.html:12
+#: templates/base.html:14
 msgid "devices"
 msgstr ""
 
-#: templates/base.html:18
+#: templates/base.html:24
 msgid "Sync contacts with countless apps and devices"
 msgstr ""
 
-#: templates/base.html:129
+#: templates/base.html:135
 msgid "Compatible apps"
 msgstr ""
 
-#: templates/base.html:132
+#: templates/base.html:138
 msgid "Price"
 msgstr ""
 
-#: templates/base.html:135 templates/base.html:205
+#: templates/base.html:141 templates/base.html:211
 msgid "Help"
 msgstr ""
 
-#: templates/base.html:138
+#: templates/base.html:144
 msgid "Login"
 msgstr ""
 
-#: templates/base.html:143 templates/base.html:201
+#: templates/base.html:149 templates/base.html:207
 msgid "Try for free"
 msgstr ""
 
-#: templates/base.html:163
+#: templates/base.html:169
 msgid "About sync.blue®"
 msgstr ""
 
-#: templates/base.html:164
+#: templates/base.html:170
 msgid ""
 "Synchronize your contacts seamlessly across multiple platforms and devices "
 "with sync.blue®."
 msgstr ""
 
-#: templates/base.html:166
+#: templates/base.html:172
 msgid "Advantages"
 msgstr ""
 
-#: templates/base.html:177
+#: templates/base.html:183
 msgid "Use cases"
 msgstr ""
 
-#: templates/base.html:188
+#: templates/base.html:194
 msgid "Compatible apps and devices"
 msgstr ""
 
-#: templates/base.html:199
+#: templates/base.html:205
 msgid "Useful links"
 msgstr ""
 
-#: templates/base.html:202
+#: templates/base.html:208
 msgid "Imprint"
 msgstr ""
 
-#: templates/base.html:203
+#: templates/base.html:209
 msgid "Terms of Service"
 msgstr ""
 
-#: templates/base.html:204
+#: templates/base.html:210
 msgid "Privacy Policy"
 msgstr ""
 
-#: templates/base.html:212
+#: templates/base.html:218
 msgid "All Rights Reserved."
 msgstr ""
 
-#: webapp/settings.py:150
+#: webapp/settings.example.py:150 webapp/settings.example.py:314
+#: webapp/settings.py:151
 msgid "English"
 msgstr ""
 
-#: webapp/settings.py:151
+#: webapp/settings.example.py:151 webapp/settings.example.py:315
+#: webapp/settings.py:152
 msgid "German"
 msgstr ""
