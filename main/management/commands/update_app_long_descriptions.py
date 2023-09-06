@@ -18,7 +18,7 @@ class Command(BaseCommand):
     def get_long_description(self, app_title, language):
         openai.api_key = settings.OPENAI_API_KEY
 
-        prompt_content = f"Write a {language} SEO-focused description for an app that syncs {app_title} contacts using sync.blue®."
+        prompt_content = f"Write a {language} description for the app {app_title}. Also name that the cloud platform sync.blue is able to sync contacts with  {app_title}."
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         response = openai.ChatCompletion.create(
@@ -37,13 +37,14 @@ class Command(BaseCommand):
                 f"Processing language: {language_name} ({language_code})")
 
             if force_update:
-                apps = App.objects.all()
+                apps = App.objects.all().order_by('title')
             else:
                 # Filter for entries where the long description in the current language is empty
                 apps = App.objects.filter(
-                    Q(**{f"long_description_{language_code}": ""}))
+                    Q(**{f"long_description_{language_code}": ""})).order_by('title')
 
             for app in apps:
+                print("Processing app: " + app.title + "...")
                 existing_description = getattr(
                     app, f"long_description_{language_code}", "")
 

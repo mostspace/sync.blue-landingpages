@@ -50,11 +50,12 @@ class Command(BaseCommand):
             )
 
             if force_update:
-                app_use_cases = AppUseCase.objects.all()
+                app_use_cases = AppUseCase.objects.all().order_by(
+                    'app__title', 'use_case__title')
             else:
                 app_use_cases = AppUseCase.objects.filter(
                     Q(**{f"description_{language_code}": ""}),
-                )
+                ).order_by('app__title', 'use_case__title')
 
             for app_use_case in app_use_cases:
                 generated_description = self.get_description(

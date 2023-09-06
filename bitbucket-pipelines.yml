@@ -9,10 +9,17 @@ pipelines:
             - pip install flake8
             - flake8 . --show-source
       - step:
+          name: Translations
+          script:
+            - apt-get update && apt-get install -y --no-install-recommends gettext
+            - pip install django
+            - django-admin makemessages -l de -l en
+            - django-admin compilemessages
+      - step:
           name: Tests
           caches:
             - pip
           script:
             - apt-get update && apt-get install -y --no-install-recommends gettext
             - pip install -r requirements.txt
-            - python manage.py test -v3
+            - python manage.py test -v3 --settings=webapp.settings_tests

@@ -54,11 +54,12 @@ class Command(BaseCommand):
                 f"Processing descriptions for language: {language_name} ({language_code})")
 
             if force_update:
-                app_general_advantages = AppGeneralAdvantage.objects.all()
+                app_general_advantages = AppGeneralAdvantage.objects.all().order_by(
+                    'app__title', 'general_advantage__title')
             else:
                 # Filter for entries where the description in the current language is empty
                 app_general_advantages = AppGeneralAdvantage.objects.filter(
-                    Q(**{f"description_{language_code}": ""}))
+                    Q(**{f"description_{language_code}": ""})).order_by('app__title', 'general_advantage__title')
 
             for app_general_advantage in app_general_advantages:
                 generated_description = self.get_description(

@@ -7,11 +7,11 @@ from django.views.generic.base import RedirectView
 from django.contrib.sitemaps.views import sitemap
 
 from main import views
-from main.sitemaps import StaticViewSitemap
+from main.sitemaps import StaticViewSitemap, AppDetailViewSitemap
 
 sitemaps = {
     'static': StaticViewSitemap,
-    # 'app_detail': AppDetailViewSitemap,
+    'app_detail': AppDetailViewSitemap,
 }
 
 urlpatterns = i18n_patterns(
