@@ -9,8 +9,7 @@ alter role sblandingpages2023 with password 'XXX';
 
 # Ideas
 - /apps/
-    - Must haves:
-        - About sync.blue
+    - Must haves: /
 
     - Nice to haves:
         - Most popular
@@ -23,19 +22,18 @@ alter role sblandingpages2023 with password 'XXX';
 
 - /app/<slug>/
     - Must haves:
-        - Step by step instructions
-
-        - CTAs
-        - App status
-        - App categories/labels
         - About this app (app.long_description)
+        - App status
+
+    - Nice to haves:
+        - CTAs
+        - Step by step instructions
+        - App categories/labels
         - About sync.blue (auto description related to current app)
             - Synonyms: integration, addon, plugin, bridge, module
         - References
         - Reviews
         - Trust seals
-
-    - Nice to haves:
         - Syncable entities
         - Most popuplar integrations
         - Most popular for these audiences:
@@ -74,8 +72,7 @@ alter role sblandingpages2023 with password 'XXX';
         - ...
 
 - General:
-    - Must haves:
-        - Favicon
+    - Must haves: /
 
     - Should haves:
         - (Conversion tracking (LP -> Web -> App (trial -> paid)))
