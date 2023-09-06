@@ -9,6 +9,13 @@ pipelines:
             - pip install flake8
             - flake8 . --show-source
       - step:
+          name: Translations
+          script:
+            - apt-get update && apt-get install -y --no-install-recommends gettext
+            - pip install django
+            - django-admin makemessages -l de -l en
+            - django-admin compilemessages
+      - step:
           name: Tests
           caches:
             - pip
