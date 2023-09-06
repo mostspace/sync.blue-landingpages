@@ -29,13 +29,10 @@
         <p>
             {% blocktrans with app_title=app.title %}Sync all your {{ app_title }} contacts across countless other apps and devices. The secure sync.blue® cloud platform helps you to get this done with just a few clicks. No software installation required.{% endblocktrans %}
         </p>
+        <p>
+            {% trans "This integration is" %} {{ app.get_status_display }}.
+        </p>
     </div>
-
-    
-    <!-- TODO
-    <p>{{ app.short_description }}</p>
-    <p>{{ app.long_description }}</p>
-    -->
 
     <h2 class="mt-5 text-center">
         {% blocktrans with app_title=app.title %}Amazing advantages for {{ app_title }} contact sync{% endblocktrans %}

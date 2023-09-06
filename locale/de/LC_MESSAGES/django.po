@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-09-06 06:50+0000\n"
+"POT-Creation-Date: 2023-09-06 07:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -11,16 +11,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: main/models.py:28
-msgid "Planned"
-msgstr ""
+msgid "planned"
+msgstr "in Planung"
 
 #: main/models.py:29
-msgid "In development"
-msgstr ""
+msgid "in development"
+msgstr "in Entwicklung"
 
 #: main/models.py:30
-msgid "Available"
-msgstr ""
+msgid "available"
+msgstr "verfügbar"
 
 #  python-format
 #: templates/app_detail.html:6 templates/app_detail.html:25
@@ -42,24 +42,29 @@ msgstr ""
 msgid "Try for free now."
 msgstr "Jetzt kostenlos testen."
 
-#: templates/app_detail.html:30
 #  python-format
+#: templates/app_detail.html:30
+#, python-format
 msgid ""
 "Sync all your %(app_title)s contacts across countless other apps and "
 "devices. The secure sync.blue® cloud platform helps you to get this done "
 "with just a few clicks. No software installation required."
 msgstr ""
-"Synchronisiere alle %(app_title)s Kontakte mit unzähligen anderen Apps und Geräten. Die "
-"sichere sync.blue® Cloud-Plattform hilft dir dabei, dies mit nur wenigen "
-"Klicks zu erledigen. Keine Softwareinstallation erforderlich."
+"Synchronisiere alle %(app_title)s Kontakte mit unzähligen anderen Apps und "
+"Geräten. Die sichere sync.blue® Cloud-Plattform hilft dir dabei, dies mit "
+"nur wenigen Klicks zu erledigen. Keine Softwareinstallation erforderlich."
 
-#: templates/app_detail.html:41
+#: templates/app_detail.html:33
+msgid "This integration is"
+msgstr "Diese Integration ist"
+
+#: templates/app_detail.html:38
 #, python-format
 msgid "Amazing advantages for %(app_title)s contact sync"
 msgstr ""
 "Beeindruckende Vorteile durch Synchronisieren der %(app_title)s Kontakte"
 
-#: templates/app_detail.html:46
+#: templates/app_detail.html:43
 #, python-format
 msgid ""
 "Enjoy all these advantages when syncing your %(app_title)s contacts using "
@@ -68,17 +73,17 @@ msgstr ""
 "Genieße diese Vorteile beim Synchronisieren deiner %(app_title)s Kontakte "
 "mit sync.blue®."
 
-#: templates/app_detail.html:56 templates/app_detail.html:84
+#: templates/app_detail.html:53 templates/app_detail.html:81
 msgid "Icon"
 msgstr ""
 
-#: templates/app_detail.html:69
+#: templates/app_detail.html:66
 #, python-format
 msgid "Popular use cases when syncing %(app_title)s contacts"
 msgstr ""
 "Beliebte Anwendungsfälle beim Synchronisieren von %(app_title)s Kontakten"
 
-#: templates/app_detail.html:74
+#: templates/app_detail.html:71
 #, python-format
 msgid ""
 "If your %(app_title)s contacts are in sync, there are so many use cases. "
@@ -88,13 +93,13 @@ msgstr ""
 "Anwendungsfälle. Um nur die beliebtesten zu nennen:"
 
 #  python-format
-#: templates/app_detail.html:97
+#: templates/app_detail.html:94
 #, python-format
 msgid "Sync %(app_title)s contacts with these apps and devices"
 msgstr "Synchronisiere %(app_title)s Kontakte mit diesen Apps und Geräten"
 
 #  python-format
-#: templates/app_detail.html:101
+#: templates/app_detail.html:98
 #, python-format
 msgid ""
 "Your %(app_title)s contacts can easily be synced with countless other apps "
@@ -103,15 +108,15 @@ msgstr ""
 "%(app_title)s Kontakte einfach & sicher mit unzähligen Apps und Geräten "
 "synchronisieren."
 
-#: templates/app_detail.html:112
+#: templates/app_detail.html:109
 msgid "Sync contacts between"
 msgstr "Kontakte synchronisieren zwischen"
 
-#: templates/app_detail.html:112
+#: templates/app_detail.html:109
 msgid "and "
 msgstr "und"
 
-#: templates/app_detail.html:126
+#: templates/app_detail.html:123
 #, python-format
 msgid "About %(app_title)s"
 msgstr "Über %(app_title)s"

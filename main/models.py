@@ -25,9 +25,9 @@ class App(TimeStampedModel):
     AVAILABLE = 'available'
 
     STATUS_CHOICES = [
-        (PLANNED, _('Planned')),
-        (IN_DEVELOPMENT, _('In development')),
-        (AVAILABLE, _('Available')),
+        (PLANNED, _('planned')),
+        (IN_DEVELOPMENT, _('in development')),
+        (AVAILABLE, _('available')),
     ]
 
     status = models.CharField(
