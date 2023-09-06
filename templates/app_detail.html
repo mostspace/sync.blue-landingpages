@@ -108,7 +108,9 @@
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="common-card">
                         <a href="../../sync/{{ app.slug }}/{{ related_app.slug }}/" class="d-flex justify-content-center align-items-center" style="height: 100%;">
-                            <img src="{{ related_app.logo.url }}" class="card-img-top" alt="{{ related_app.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px;"/>
+                            <div style="height: 100px; width: 100px; display: flex; justify-content: center; align-items: center; margin-top: 15px; margin-bottom: 15px;">
+                                <amp-img src="{{ related_app.logo.url }}" class="card-img-top" alt="{% trans 'Sync contacts between' %} {{ app.title }} {%trans "and " %} {{ related_app.title }}" width="100px" height="100px" layout="responsive"></amp-img>
+                            </div>
                         </a>
                         <div class="card-body">
                             <h5 class="card-title">{{ related_app.title }}</h5>

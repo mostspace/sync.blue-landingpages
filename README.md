@@ -22,6 +22,7 @@ alter role sblandingpages2023 with password 'XXX';
 
 - /app/<slug>/
     - Must haves:
+        - AMP images
         - About this app (app.long_description)
         - App status
 
