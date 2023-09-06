@@ -21,9 +21,7 @@ alter role sblandingpages2023 with password 'XXX';
             - dev status
 
 - /app/<slug>/
-    - Must haves:
-        - Sitemap
-        - Data entry
+    - Must haves: /
 
     - Nice to haves:
         - CTAs
