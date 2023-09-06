@@ -6,4 +6,5 @@ exclude =
     venv,
     main/migrations,
     webapp/settings.*,
+    webapp/settings_*,
     main/management/commands/initial-import-helpers

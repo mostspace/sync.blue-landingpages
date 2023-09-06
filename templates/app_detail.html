@@ -27,15 +27,12 @@
 
     <div class="text-center mx-auto" style="max-width: 600px;">
         <p>
-        {% trans "Sync all your contacts across countless apps and devices. The secure sync.blue® cloud platform helps you to get this done with just a few clicks. No software installation required." %}
+            {% blocktrans with app_title=app.title %}Sync all your {{ app_title }} contacts across countless other apps and devices. The secure sync.blue® cloud platform helps you to get this done with just a few clicks. No software installation required.{% endblocktrans %}
+        </p>
+        <p>
+            {% trans "This integration is" %} {{ app.get_status_display }}.
         </p>
     </div>
-
-    
-    <!-- TODO
-    <p>{{ app.short_description }}</p>
-    <p>{{ app.long_description }}</p>
-    -->
 
     <h2 class="mt-5 text-center">
         {% blocktrans with app_title=app.title %}Amazing advantages for {{ app_title }} contact sync{% endblocktrans %}
@@ -107,8 +104,10 @@
             {% for related_app in related_apps %}
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="common-card">
-                        <a href="../../sync/{{ app.slug }}/{{ related_app.slug }}/" class="d-flex justify-content-center align-items-center" style="height: 100%;">
-                            <img src="{{ related_app.logo.url }}" class="card-img-top" alt="{{ related_app.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px;"/>
+                        <a href="https://info.sync.blue/sync/{{ app.slug }}/{{ related_app.slug }}/{{ LANGUAGE_CODE }}/" class="d-flex justify-content-center align-items-center" style="height: 100%;">
+                            <div style="height: 100px; width: 100px; display: flex; justify-content: center; align-items: center; margin-top: 15px; margin-bottom: 15px;">
+                                <amp-img src="{{ related_app.logo.url }}" class="card-img-top" alt="{% trans 'Sync contacts between' %} {{ app.title }} {%trans "and " %} {{ related_app.title }}" width="100px" height="100px" layout="responsive"></amp-img>
+                            </div>
                         </a>
                         <div class="card-body">
                             <h5 class="card-title">{{ related_app.title }}</h5>
@@ -118,6 +117,15 @@
                 </div>
             {% endfor %}
         </div>
+    </div>
+
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app_title=app.title %}About {{ app_title }}{% endblocktrans %}
+    </h2>
+    <div class="text-center mx-auto" style="max-width: 800px;">
+        <p>
+            {{ app.long_description }}
+        </p>
     </div>
 
 </div>

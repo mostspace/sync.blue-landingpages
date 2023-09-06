@@ -5,7 +5,7 @@ from .models import App, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvant
 @admin.register(App)
 class AppAdmin(admin.ModelAdmin):
     list_display = ['title', 'is_sync_source', 'is_sync_target', 'status', 'logo']
-    exclude = ['short_description']
+    exclude = ['short_description', 'long_description']
 
 
 @admin.register(UseCase)
