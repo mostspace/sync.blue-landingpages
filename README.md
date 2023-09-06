@@ -22,10 +22,12 @@ alter role sblandingpages2023 with password 'XXX';
 
 - /app/<slug>/
     - Must haves:
+        - Sitemap
         - Data entry
 
     - Nice to haves:
         - CTAs
+        - Related app short description: auto-text for app + related_app
         - Step by step instructions
         - App categories/labels
         - About sync.blue (auto description related to current app)
