@@ -45,7 +45,15 @@ INSTALLED_APPS = [
     'django.contrib.sitemaps'
 ]
 
+# See most current via: https://cdn.ampproject.org/rtv/metadata
+AMP_RUNTIME_VERSION = '012308242321000'
+
+AMP_RUNTIME_STYLES = """
+    html{overflow-x:hidden!important}…
+""".strip()
+
 MIDDLEWARE = [
+    'django_amp_renderer.middleware.AMPRenderingMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',

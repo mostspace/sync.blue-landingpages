@@ -6,3 +6,4 @@ Pillow
 requests
 openai
 gunicorn
+django-amp-renderer
