@@ -108,4 +108,3 @@ class SyncDescription(models.Model):
             self.app1, self.app2 = self.app2, self.app1
 
         super(SyncDescription, self).save(*args, **kwargs)
-

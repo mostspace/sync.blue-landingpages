@@ -45,7 +45,7 @@ class Command(BaseCommand):
 
             for language_code, language_name in settings.LANGUAGES:
                 advantages_string = self.get_advantages_string(language_code)
-                
+
                 # Modify the field name based on the language to save the description.
                 field_name = f"description_{language_code}" if language_code != "en" else "description"
 

@@ -31,9 +31,9 @@ def app_detail(request, slug):
         queries |= Q(is_sync_source=True)
     if current_app.is_sync_source:
         queries |= Q(is_sync_target=True)
-    
+
     related_apps = apps_query.filter(queries).all().order_by('title')
-    
+
     related_app_links = []
     for related_app in related_apps:
         if current_app.id < related_app.id:
