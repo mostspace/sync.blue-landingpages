@@ -1,4 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
+from django.db.models import Q
 
 from .models import App, UseCase, GeneralAdvantage
 
@@ -25,12 +26,21 @@ def app_detail(request, slug):
 
     apps_query = App.objects.exclude(slug=slug)
 
+    queries = Q()
     if current_app.is_sync_target:
-        apps_query = apps_query.filter(is_sync_source=True)
+        queries |= Q(is_sync_source=True)
     if current_app.is_sync_source:
-        apps_query = apps_query.filter(is_sync_target=True)
-
-    related_apps = apps_query.all().order_by('title')
+        queries |= Q(is_sync_target=True)
+    
+    related_apps = apps_query.filter(queries).all().order_by('title')
+    
+    related_app_links = []
+    for related_app in related_apps:
+        if current_app.id < related_app.id:
+            link = f"/{request.LANGUAGE_CODE}/sync/{current_app.slug}/{related_app.slug}/"
+        else:
+            link = f"/{request.LANGUAGE_CODE}/sync/{related_app.slug}/{current_app.slug}/"
+        related_app_links.append({'app': related_app, 'link': link})
 
     return render(
         request,
@@ -38,6 +48,7 @@ def app_detail(request, slug):
         {
             'app': current_app,
             'related_apps': related_apps,
+            'related_app_links': related_app_links,
             'apps': apps,
             'use_cases': use_cases,
             'general_advantages': general_advantages
