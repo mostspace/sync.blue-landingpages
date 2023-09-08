@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
 
-from .models import App, UseCase, GeneralAdvantage
+from .models import App, UseCase, GeneralAdvantage, SyncDescription
 
 
 apps = App.objects.all().order_by('title')
@@ -65,6 +65,8 @@ def sync_apps_detail(request, slug1, slug2):
         # Redirect to the URL with the apps in the correct order
         return redirect('sync_apps_detail', slug1=app_b.slug, slug2=app_a.slug, permanent=True)
 
+    sync_description = SyncDescription.objects.filter(app1=app_a, app2=app_b).first().description
+
     # Continue with your original logic
     return render(
         request,
@@ -72,6 +74,7 @@ def sync_apps_detail(request, slug1, slug2):
         {
             'app1': app_a,
             'app2': app_b,
+            'sync_description': sync_description,
             'apps': apps,
             'use_cases': use_cases,
             'general_advantages': general_advantages

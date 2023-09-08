@@ -5,21 +5,15 @@
 {% block content %}
 <div class="container mt-5">
 
-    <h1 class="mt-5 text-center">
-        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with {{ app2_title }} seamlessly{% endblocktrans %}
-    </h1>
-
     <div class="row">
-        <!-- App 1 Details -->
         <div id="1" class="col-lg-6 mb-4 d-flex justify-content-center">
-            <div id="2" class="common-card logo-card h-100 text-center justify-content-center">
+            <div id="2" class="common-card logo-card h-100 text-center justify-content-center align-items-center">
                 <a href="../../../app/{{ app1.slug }}/">
-                    <img src="{{ app1.logo.url }}" class="card-img-top" alt="{{ app1.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px;"/>
+                    <img src="{{ app1.logo.url }}" class="card-img-top" alt="{{ app1.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px; margin-bottom: 15px;"/>
                 </a>
             </div>
         </div>
 
-        <!-- App 2 Details -->
         <div class="col-lg-6 mb-4 d-flex justify-content-center">
             <div class="common-card logo-card h-100 text-center justify-content-center">
                 <a href="../../../app/{{ app2.slug }}/">
@@ -28,5 +22,16 @@
             </div>
         </div>
     </div>
+
+    <h1 class="mt-5 text-center">
+        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with {{ app2_title }} seamlessly{% endblocktrans %}
+    </h1>
+
+    <div class="text-center mx-auto" style="max-width: 750px;">
+        <p>
+            {{ sync_description|safe }}
+        </p>
+    </div>
+
 </div>
 {% endblock %}
