@@ -104,7 +104,8 @@
             {% for related in related_app_links %}
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="common-card">
-                        <a href="{{ related.link }}" class="d-flex justify-content-center align-items-center" style="height: 100%;">
+                        <!-- <a href="{{ related.link }}" class="d-flex justify-content-center align-items-center" style="height: 100%;"> -->
+                        <a href="https://info.sync.blue/sync/{{app.slug}}/{{ related.app.slug }}/{{ LANGUAGE_CODE}}/" class="d-flex justify-content-center align-items-center" style="height: 100%;">
                             <div style="height: 100px; width: 100px; display: flex; justify-content: center; align-items: center; margin-top: 15px; margin-bottom: 15px;">
                                 <amp-img src="{{ related.app.logo.url }}" class="card-img-top" alt="{% trans 'Sync contacts between' %} {{ app.title }} {%trans "and " %} {{ related.app.title }}" width="100px" height="100px" layout="responsive"></amp-img>
                             </div>
