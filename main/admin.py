@@ -6,6 +6,7 @@ from .models import App, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvant
 class AppAdmin(admin.ModelAdmin):
     list_display = ['title', 'is_sync_source', 'is_sync_target', 'status', 'logo']
     exclude = ['short_description', 'long_description']
+    ordering = ['title']
 
 
 @admin.register(UseCase)
