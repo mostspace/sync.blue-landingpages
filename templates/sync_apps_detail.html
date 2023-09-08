@@ -1,31 +1,30 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block content %}
 <div class="container mt-5">
+
+    <h1 class="mt-5 text-center">
+        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with {{ app2_title }} seamlessly{% endblocktrans %}
+    </h1>
+
     <div class="row">
         <!-- App 1 Details -->
-        <div class="col-lg-6 mb-4">
-            <div class="common-card h-100">
+        <div id="1" class="col-lg-6 mb-4 d-flex justify-content-center">
+            <div id="2" class="common-card logo-card h-100 text-center justify-content-center">
                 <a href="../../../app/{{ app1.slug }}/">
-                    <img src="{{ app1.logo.url }}" class="card-img-top" alt="{{ app1.title }}">
+                    <img src="{{ app1.logo.url }}" class="card-img-top" alt="{{ app1.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px;"/>
                 </a>
-                <div class="card-body">
-                    <h5 class="card-title">{{ app1.title }}</h5>
-                    <p class="card-text">{{ app1.short_description }}</p>
-                </div>
             </div>
         </div>
 
         <!-- App 2 Details -->
-        <div class="col-lg-6 mb-4">
-            <div class="common-card h-100">
+        <div class="col-lg-6 mb-4 d-flex justify-content-center">
+            <div class="common-card logo-card h-100 text-center justify-content-center">
                 <a href="../../../app/{{ app2.slug }}/">
-                    <img src="{{ app2.logo.url }}" class="card-img-top" alt="{{ app2.title }}">
+                    <img src="{{ app2.logo.url }}" class="card-img-top" alt="{{ app2.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px;"/>
                 </a>
-                <div class="card-body">
-                    <h5 class="card-title">{{ app2.title }}</h5>
-                    <p class="card-text">{{ app2.short_description }}</p>
-                </div>
             </div>
         </div>
     </div>

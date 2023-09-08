@@ -90,3 +90,22 @@ class AppGeneralAdvantage(models.Model):
 
     def __str__(self):
         return f"{self.app.title} - {self.general_advantage.title}"
+
+
+class SyncDescription(models.Model):
+    app1 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_descriptions_as_app1')
+    app2 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_descriptions_as_app2')
+    description = models.TextField(blank=True, default='')
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['app1', 'app2'], name='unique_app_combination')
+        ]
+
+    def save(self, *args, **kwargs):
+        # Ensure app1 always has the lower id
+        if self.app1.id > self.app2.id:
+            self.app1, self.app2 = self.app2, self.app1
+
+        super(SyncDescription, self).save(*args, **kwargs)
+

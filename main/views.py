@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 
 from .models import App, UseCase, GeneralAdvantage
 
@@ -46,15 +46,21 @@ def app_detail(request, slug):
 
 
 def sync_apps_detail(request, slug1, slug2):
-    app1 = get_object_or_404(App, slug=slug1)
-    app2 = get_object_or_404(App, slug=slug2)
+    app_a = get_object_or_404(App, slug=slug1)
+    app_b = get_object_or_404(App, slug=slug2)
 
+    # Check if the apps are in the wrong order
+    if app_a.id > app_b.id:
+        # Redirect to the URL with the apps in the correct order
+        return redirect('sync_apps_detail', slug1=app_b.slug, slug2=app_a.slug, permanent=True)
+
+    # Continue with your original logic
     return render(
         request,
         'sync_apps_detail.html',
         {
-            'app1': app1,
-            'app2': app2,
+            'app1': app_a,
+            'app2': app_b,
             'apps': apps,
             'use_cases': use_cases,
             'general_advantages': general_advantages
