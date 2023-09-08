@@ -1,11 +1,12 @@
 from django.contrib import admin
-from .models import App, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage
+from .models import App, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, SyncDescription
 
 
 @admin.register(App)
 class AppAdmin(admin.ModelAdmin):
     list_display = ['title', 'is_sync_source', 'is_sync_target', 'status', 'logo']
     exclude = ['short_description', 'long_description']
+    ordering = ['title']
 
 
 @admin.register(UseCase)
@@ -26,4 +27,9 @@ class GneralAdvantageAdmin(admin.ModelAdmin):
 
 @admin.register(AppGeneralAdvantage)
 class AppGeneralAdvantageAdmin(admin.ModelAdmin):
+    exclude = ['description']
+
+
+@admin.register(SyncDescription)
+class SyncDescriptionAdmin(admin.ModelAdmin):
     exclude = ['description']

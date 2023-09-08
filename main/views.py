@@ -1,6 +1,7 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
+from django.db.models import Q
 
-from .models import App, UseCase, GeneralAdvantage
+from .models import App, UseCase, GeneralAdvantage, SyncDescription
 
 
 apps = App.objects.all().order_by('title')
@@ -25,12 +26,21 @@ def app_detail(request, slug):
 
     apps_query = App.objects.exclude(slug=slug)
 
+    queries = Q()
     if current_app.is_sync_target:
-        apps_query = apps_query.filter(is_sync_source=True)
+        queries |= Q(is_sync_source=True)
     if current_app.is_sync_source:
-        apps_query = apps_query.filter(is_sync_target=True)
+        queries |= Q(is_sync_target=True)
 
-    related_apps = apps_query.all()
+    related_apps = apps_query.filter(queries).all().order_by('title')
+
+    related_app_links = []
+    for related_app in related_apps:
+        if current_app.id < related_app.id:
+            link = f"/{request.LANGUAGE_CODE}/sync/{current_app.slug}/{related_app.slug}/"
+        else:
+            link = f"/{request.LANGUAGE_CODE}/sync/{related_app.slug}/{current_app.slug}/"
+        related_app_links.append({'app': related_app, 'link': link})
 
     return render(
         request,
@@ -38,6 +48,7 @@ def app_detail(request, slug):
         {
             'app': current_app,
             'related_apps': related_apps,
+            'related_app_links': related_app_links,
             'apps': apps,
             'use_cases': use_cases,
             'general_advantages': general_advantages
@@ -46,15 +57,24 @@ def app_detail(request, slug):
 
 
 def sync_apps_detail(request, slug1, slug2):
-    app1 = get_object_or_404(App, slug=slug1)
-    app2 = get_object_or_404(App, slug=slug2)
+    app_a = get_object_or_404(App, slug=slug1)
+    app_b = get_object_or_404(App, slug=slug2)
 
+    # Check if the apps are in the wrong order
+    if app_a.id > app_b.id:
+        # Redirect to the URL with the apps in the correct order
+        return redirect('sync_apps_detail', slug1=app_b.slug, slug2=app_a.slug, permanent=True)
+
+    sync_description = SyncDescription.objects.filter(app1=app_a, app2=app_b).first().description
+
+    # Continue with your original logic
     return render(
         request,
         'sync_apps_detail.html',
         {
-            'app1': app1,
-            'app2': app2,
+            'app1': app_a,
+            'app2': app_b,
+            'sync_description': sync_description,
             'apps': apps,
             'use_cases': use_cases,
             'general_advantages': general_advantages
