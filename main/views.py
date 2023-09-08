@@ -30,7 +30,7 @@ def app_detail(request, slug):
     if current_app.is_sync_source:
         apps_query = apps_query.filter(is_sync_target=True)
 
-    related_apps = apps_query.all()
+    related_apps = apps_query.all().order_by('title')
 
     return render(
         request,
