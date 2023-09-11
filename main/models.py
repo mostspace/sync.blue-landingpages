@@ -127,3 +127,22 @@ class SyncGeneralAdvantage(models.Model):
             self.app1, self.app2 = self.app2, self.app1
 
         super(SyncGeneralAdvantage, self).save(*args, **kwargs)
+        
+        
+class SyncUseCase(models.Model):
+    app1 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_usecases_as_app1')
+    app2 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_usecasess_as_app2')
+    use_case = models.ForeignKey(UseCase, on_delete=models.CASCADE, blank=True, null=True)
+    description = models.TextField(blank=True, default='')
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['app1', 'app2', 'use_case'], name='unique_syncusecase_combination')
+        ]
+
+    def save(self, *args, **kwargs):
+        # Ensure app1 always has the lower id
+        if self.app1.id > self.app2.id:
+            self.app1, self.app2 = self.app2, self.app1
+
+        super(SyncUseCase, self).save(*args, **kwargs)

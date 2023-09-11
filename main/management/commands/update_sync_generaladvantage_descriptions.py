@@ -62,7 +62,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         # First, ensure all Apps are linked with possible sync advantages
-        # self.link_apps_and_sync_advantages()
+        self.link_apps_and_sync_advantages()
 
         force_update = options.get('force', False)
 
