@@ -65,7 +65,8 @@ def sync_apps_detail(request, slug1, slug2):
         # Redirect to the URL with the apps in the correct order
         return redirect('sync_apps_detail', slug1=app_b.slug, slug2=app_a.slug, permanent=True)
 
-    sync_description = SyncDescription.objects.filter(app1=app_a, app2=app_b).first().description
+    sync_description = SyncDescription.objects.filter(app1=app_a, app2=app_b).first()
+    description_text = sync_description.description if sync_description else ""
 
     # Get SyncGeneralAdvantage descriptions specific for app_a and app_b
     sync_general_advantages = SyncGeneralAdvantage.objects.filter(app1=app_a, app2=app_b)
@@ -77,7 +78,7 @@ def sync_apps_detail(request, slug1, slug2):
         {
             'app1': app_a,
             'app2': app_b,
-            'sync_description': sync_description,
+            'sync_description': description_text,
             'apps': apps,
             'use_cases': use_cases,
             'sync_general_advantages': sync_general_advantages  # Pass this to the template
