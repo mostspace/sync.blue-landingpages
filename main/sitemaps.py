@@ -7,6 +7,7 @@ from main.models import App
 class StaticViewSitemap(Sitemap):
     changefreq = "daily"
     priority = 1.0
+    protocol = "https"
 
     def items(self):
         return ['app_list',]
@@ -18,6 +19,7 @@ class StaticViewSitemap(Sitemap):
 class AppDetailViewSitemap(Sitemap):
     changefreq = "daily"
     priority = 1.0
+    protocol = "https"
 
     def items(self):
         return App.objects.all()
