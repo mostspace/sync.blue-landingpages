@@ -1,6 +1,6 @@
 from modeltranslation.translator import register, TranslationOptions
 from .models import App, UseCase, AppUseCase
-from .models import GeneralAdvantage, AppGeneralAdvantage, SyncDescription
+from .models import GeneralAdvantage, AppGeneralAdvantage, SyncDescription, SyncGeneralAdvantage, SyncUseCase
 
 
 @register(App)
@@ -28,6 +28,16 @@ class AppGeneralAdvantageTranslationOptions(TranslationOptions):
     fields = ('description',)
 
 
+@register(SyncGeneralAdvantage)
+class SyncGeneralAdvantageTranslationOptions(TranslationOptions):
+    fields = ('description',)
+
+
 @register(SyncDescription)
 class SyncDescriptionTranslationOptions(TranslationOptions):
+    fields = ('description',)
+
+
+@register(SyncUseCase)
+class SyncUseCaseTranslationOptions(TranslationOptions):
     fields = ('description',)
