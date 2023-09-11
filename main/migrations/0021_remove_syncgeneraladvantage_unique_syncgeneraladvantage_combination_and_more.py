@@ -16,6 +16,6 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='syncgeneraladvantage',
-            constraint=models.UniqueConstraint(fields=('app1', 'app2', 'advantage'), name='unique_syncgeneraladvantage_combination'),
+            constraint=models.UniqueConstraint(fields=('app1', 'app2', 'general_advantage'), name='unique_syncgeneraladvantage_combination'),
         ),
     ]

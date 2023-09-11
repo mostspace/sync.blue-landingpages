@@ -10,9 +10,9 @@ class Migration(migrations.Migration):
     ]
 
     # operations = [
-    #     migrations.RenameField(
-    #         model_name='syncgeneraladvantage',
-    #         old_name='advantage',
-    #         new_name='general_advantage',
-    #     ),
+    #    migrations.RenameField(
+    #        model_name='syncgeneraladvantage',
+    #        old_name='advantage',
+    #        new_name='general_advantage',
+    #    ),
     # ]

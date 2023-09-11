@@ -69,10 +69,10 @@ class Command(BaseCommand):
         # Get all unique combinations of apps for syncing
         sync_combinations = SyncGeneralAdvantage.objects.all().values_list('app1', 'app2', 'general_advantage').order_by('app1__title', 'app2__title', 'general_advantage__title').distinct()
 
-        for app1_id, app2_id, advantage_id in sync_combinations:
+        for app1_id, app2_id, general_advantage_id in sync_combinations:
             app1 = App.objects.get(id=app1_id)
             app2 = App.objects.get(id=app2_id)
-            advantage = GeneralAdvantage.objects.get(id=advantage_id)
+            advantage = GeneralAdvantage.objects.get(id=general_advantage_id)
 
             sync_advantage_instance, created = SyncGeneralAdvantage.objects.get_or_create(app1=app1, app2=app2, general_advantage=advantage)
 
