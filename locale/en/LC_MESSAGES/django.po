@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-09-08 08:51+0000\n"
+"POT-Creation-Date: 2023-09-11 03:43+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -35,6 +35,7 @@ msgid ""
 msgstr ""
 
 #: templates/app_detail.html:10 templates/base.html:13
+#: templates/sync_apps_detail.html:10
 msgid "Try for free now."
 msgstr ""
 
@@ -63,6 +64,7 @@ msgid ""
 msgstr ""
 
 #: templates/app_detail.html:53 templates/app_detail.html:81
+#: templates/sync_apps_detail.html:60
 msgid "Icon"
 msgstr ""
 
@@ -90,15 +92,15 @@ msgid ""
 "and devices like these."
 msgstr ""
 
-#: templates/app_detail.html:109
+#: templates/app_detail.html:110
 msgid "Sync contacts between"
 msgstr ""
 
-#: templates/app_detail.html:109
+#: templates/app_detail.html:110
 msgid "and "
 msgstr ""
 
-#: templates/app_detail.html:123
+#: templates/app_detail.html:124
 #, python-format
 msgid "About %(app_title)s"
 msgstr ""
@@ -206,9 +208,33 @@ msgstr ""
 msgid "All details are given without warranty."
 msgstr ""
 
-#: templates/sync_apps_detail.html:27
+#: templates/sync_apps_detail.html:6
+#, python-format
+msgid "Sync %(app1_title)s contacts with %(app2_title)s easily & securely"
+msgstr ""
+
+#: templates/sync_apps_detail.html:10
+#, python-format
+msgid ""
+"Sync %(app1_title)s contacts easily & securely with %(app2_title)s and "
+"countless apps and devices."
+msgstr ""
+
+#: templates/sync_apps_detail.html:35
 #, python-format
 msgid "Sync %(app1_title)s contacts with %(app2_title)s seamlessly"
+msgstr ""
+
+#: templates/sync_apps_detail.html:45
+#, python-format
+msgid "Sync %(app1_title)s and %(app2_title)s to your advantage"
+msgstr ""
+
+#: templates/sync_apps_detail.html:50
+#, python-format
+msgid ""
+"Enjoy all these advantages when syncing your %(app1_title)s contacts with "
+"%(app2_title)s using sync.blue®."
 msgstr ""
 
 #: webapp/settings.example.py:158 webapp/settings.example.py:322

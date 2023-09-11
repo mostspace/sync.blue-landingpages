@@ -7,11 +7,15 @@ from django.views.generic.base import RedirectView
 from django.contrib.sitemaps.views import sitemap
 
 from main import views
-from main.sitemaps import StaticViewSitemap, AppDetailViewSitemap
+from main.sitemaps import StaticViewSitemap, AppDetailViewSitemap, SyncAppsDetailViewSitemap
 
-sitemaps = {
+apps_sitemaps = {
     'static': StaticViewSitemap,
     'app_detail': AppDetailViewSitemap,
+}
+
+sync_sitemaps = {
+    'sync_apps_detail': SyncAppsDetailViewSitemap,
 }
 
 urlpatterns = i18n_patterns(
@@ -28,7 +32,15 @@ urlpatterns = i18n_patterns(
         'apps/sitemap.xml',
         sitemap,
         {
-            'sitemaps': sitemaps
+            'sitemaps': apps_sitemaps
+        },
+        name='django.contrib.sitemaps.views.sitemap'
+    ),
+    path(
+        'sync/sitemap.xml',
+        sitemap,
+        {
+            'sitemaps': sync_sitemaps
         },
         name='django.contrib.sitemaps.views.sitemap'
     ),
