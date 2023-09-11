@@ -45,10 +45,10 @@
     </div>
 
     <div class="container mt-5">
-        <div class="row">
+        <div class="row d-flex justify-content-center">
             {% for app_general_advantage in app.app_general_advantages.all %}
-                <div class="col-md-4">
-                    <div class="common-card general-advantage-card mb-4">
+                <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex justify-content-center">
+                    <div class="common-card general-advantage-card">
                         <div class="d-flex justify-content-center">
                             <amp-img src="{{ app_general_advantage.general_advantage.icon.url }}" class="card-img-top" alt="{{ app_general_advantage.general_advantage.title }} {% trans 'Icon' %}" style="margin-top: 15px; max-height: 75px; max-width: 75px;" width="75px" height="75px" layout="responsive"/>
                         </div>
@@ -61,7 +61,7 @@
             {% endfor %}
         </div>
     </div>
-
+    
     <h2 class="mt-5 text-center">
         {% blocktrans with app_title=app.title %}Popular use cases when syncing {{ app_title }} contacts{% endblocktrans %}
     </h2>
@@ -73,9 +73,9 @@
     </div>
 
     <div class="container mt-5">
-        <div class="row">
+        <div class="row d-flex justify-content-center">
             {% for app_use_case in app.app_use_cases.all %}
-                <div class="col-md-4">
+                <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex justify-content-center">        
                     <div class="common-card mb-4">
                         <div class="d-flex justify-content-center">
                             <amp-img src="{{ app_use_case.use_case.icon.url }}" class="card-img-top" alt="{{ app_use_case.use_case.title }} {% trans 'Icon' %}" style="max-width: 75px; max-height: 75px; margin-top: 15px;" height="75px" width="75px" layout="responsive"/>
