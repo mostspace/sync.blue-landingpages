@@ -14,15 +14,19 @@
 <div class="container mt-5">
 
     <div class="row">
-        <div id="1" class="col-lg-6 mb-4 d-flex justify-content-center">
+        <div id="1" class="col-lg-5 mb-4 d-flex justify-content-end">
             <div id="2" class="common-card logo-card h-100 text-center justify-content-center align-items-center">
                 <a href="../../../app/{{ app1.slug }}/">
                     <img src="{{ app1.logo.url }}" class="card-img-top" alt="{{ app1.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px; margin-bottom: 15px;"/>
                 </a>
             </div>
         </div>
-
-        <div class="col-lg-6 mb-4 d-flex justify-content-center">
+    
+        <div class="col-lg-2 mb-4 d-flex align-items-center justify-content-center">
+            <span style="font-size: 5rem;">+</span>
+        </div>
+    
+        <div class="col-lg-5 mb-4 d-flex justify-content-start">
             <div class="common-card logo-card h-100 text-center justify-content-center">
                 <a href="../../../app/{{ app2.slug }}/">
                     <img src="{{ app2.logo.url }}" class="card-img-top" alt="{{ app2.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px;"/>
@@ -30,7 +34,7 @@
             </div>
         </div>
     </div>
-
+    
     <h1 class="mt-5 text-center">
         {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with {{ app2_title }} seamlessly{% endblocktrans %}
     </h1>
