@@ -127,8 +127,8 @@ class SyncGeneralAdvantage(models.Model):
             self.app1, self.app2 = self.app2, self.app1
 
         super(SyncGeneralAdvantage, self).save(*args, **kwargs)
-        
-        
+
+
 class SyncUseCase(models.Model):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_usecases_as_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_usecasess_as_app2')

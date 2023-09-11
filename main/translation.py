@@ -26,8 +26,8 @@ class GeneralAdvantageTranslationOptions(TranslationOptions):
 @register(AppGeneralAdvantage)
 class AppGeneralAdvantageTranslationOptions(TranslationOptions):
     fields = ('description',)
-    
-    
+
+
 @register(SyncGeneralAdvantage)
 class SyncGeneralAdvantageTranslationOptions(TranslationOptions):
     fields = ('description',)
@@ -36,8 +36,8 @@ class SyncGeneralAdvantageTranslationOptions(TranslationOptions):
 @register(SyncDescription)
 class SyncDescriptionTranslationOptions(TranslationOptions):
     fields = ('description',)
-    
-    
+
+
 @register(SyncUseCase)
 class SyncUseCaseTranslationOptions(TranslationOptions):
     fields = ('description',)

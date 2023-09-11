@@ -70,9 +70,9 @@ def sync_apps_detail(request, slug1, slug2):
 
     # Get SyncGeneralAdvantage descriptions specific for app_a and app_b
     sync_general_advantages = SyncGeneralAdvantage.objects.filter(app1=app_a, app2=app_b)
-    
+
     sync_use_cases = SyncUseCase.objects.filter(app1=app_a, app2=app_b)
-    
+
     # Continue with your original logic
     return render(
         request,

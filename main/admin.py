@@ -28,8 +28,8 @@ class GneralAdvantageAdmin(admin.ModelAdmin):
 @admin.register(AppGeneralAdvantage)
 class AppGeneralAdvantageAdmin(admin.ModelAdmin):
     exclude = ['description']
-    
-    
+
+
 @admin.register(SyncGeneralAdvantage)
 class SyncGeneralAdvantageAdmin(admin.ModelAdmin):
     exclude = ['description']
@@ -38,7 +38,7 @@ class SyncGeneralAdvantageAdmin(admin.ModelAdmin):
 @admin.register(SyncDescription)
 class SyncDescriptionAdmin(admin.ModelAdmin):
     exclude = ['description']
-    
+
 
 @admin.register(SyncUseCase)
 class SyncUseCaseAdmin(admin.ModelAdmin):

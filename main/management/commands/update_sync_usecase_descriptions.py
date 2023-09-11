@@ -43,9 +43,9 @@ class Command(BaseCommand):
                                 ))
 
     def get_sync_use_case_description(self, app1_title, app2_title, use_case_title, language):
-        
+
         print(f"Generating description for {app1_title} and {app2_title} in {language}...")
-        
+
         openai.api_key = settings.OPENAI_API_KEY
 
         prompt_content = f"In {language}, describe the benefits of syncing data between {app1_title} and {app2_title} considering the use case: {use_case_title}. Focus on user benefits and functionality. Maximum 3 short sentences."
@@ -61,7 +61,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         force_update = options.get('force', False)
-        
+
         self.link_apps_and_sync_use_cases()
 
         # Get all unique combinations of apps for syncing

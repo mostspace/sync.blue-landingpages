@@ -44,9 +44,9 @@ class Command(BaseCommand):
                                 ))
 
     def get_sync_advantage_description(self, app1_title, app2_title, advantage_title, language):
-        
+
         print(f"Generating description for {app1_title} and {app2_title} in {language}...")
-        
+
         openai.api_key = settings.OPENAI_API_KEY
 
         prompt_content = f"In {language}, describe the advantages of syncing contacts between {app1_title} and {app2_title} considering the advantage: {advantage_title}. Focus on user benefits and functionality. Maximum 3 short sentences."
@@ -91,4 +91,3 @@ class Command(BaseCommand):
 
                 self.stdout.write(self.style.SUCCESS(
                     f'Updated sync advantage description between "{app1.title}" and "{app2.title}" for the advantage "{advantage.title}" in {language_name}.'))
-
