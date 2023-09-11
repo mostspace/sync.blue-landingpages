@@ -64,6 +64,11 @@ alter role sblandingpages2023 with password 'XXX';
 
     Nice to haves:
         - Popular syncs
+        - Related...
+            - sb News
+            - Help Center articles
+            - Blog articles
+            - Public news articles
         - Technical features
         - Synonyms
             - Integration
