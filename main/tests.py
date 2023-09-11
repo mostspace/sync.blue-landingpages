@@ -4,6 +4,7 @@ from django.contrib.sites.models import Site
 import inspect
 import main.sitemaps
 
+
 class SitemapTests(TestCase):
 
     def test_sitemap_urls_use_https(self):
@@ -11,7 +12,7 @@ class SitemapTests(TestCase):
         domain = Site.objects.get_current().domain
 
         # Fetch all subclasses of Sitemap in main.sitemaps
-        sitemaps = [cls for name, cls in inspect.getmembers(main.sitemaps) 
+        sitemaps = [cls for name, cls in inspect.getmembers(main.sitemaps)
                     if inspect.isclass(cls) and issubclass(cls, Sitemap) and cls is not Sitemap]
 
         for sitemap_class in sitemaps:
