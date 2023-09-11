@@ -2,6 +2,14 @@
 
 {% load i18n %}
 
+{% block title %}
+{% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with {{ app2_title }} easily & securely{% endblocktrans %}
+{% endblock %}
+
+{% block meta-description %}
+{% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts easily & securely with {{ app2_title }} and countless apps and devices.{% endblocktrans %} {% trans "Try for free now." %}
+{% endblock %}
+
 {% block content %}
 <div class="container mt-5">
 
@@ -41,6 +49,24 @@
         <p>
             {% blocktrans with app1_title=app1.title app2_title=app2.title %}Enjoy all these advantages when syncing your {{ app1_title }} contacts with {{ app2_title }} using sync.blue®.{% endblocktrans %}
         </p>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row">
+            {% for general_advantage in general_advantages %}
+                <div class="col-md-4">
+                    <div class="common-card general-advantage-card mb-4">
+                        <div class="d-flex justify-content-center">
+                            <amp-img src="{{ general_advantage.icon.url }}" class="card-img-top" alt="{{ general_advantage.title }} {% trans 'Icon' %}" style="margin-top: 15px; max-height: 75px; max-width: 75px;" width="75px" height="75px" layout="responsive"/>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ general_advantage.title }}</h5>
+                            <p class="card-text">{{ general_advantage.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
     </div>
 
 </div>

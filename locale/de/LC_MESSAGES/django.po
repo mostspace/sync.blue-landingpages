@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-09-08 08:51+0000\n"
+"POT-Creation-Date: 2023-09-11 03:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -39,6 +39,7 @@ msgstr ""
 "synchronisieren."
 
 #: templates/app_detail.html:10 templates/base.html:13
+#: templates/sync_apps_detail.html:10
 msgid "Try for free now."
 msgstr "Jetzt kostenlos testen."
 
@@ -74,6 +75,7 @@ msgstr ""
 "mit sync.blue®."
 
 #: templates/app_detail.html:53 templates/app_detail.html:81
+#: templates/sync_apps_detail.html:60
 msgid "Icon"
 msgstr ""
 
@@ -108,15 +110,15 @@ msgstr ""
 "%(app_title)s Kontakte einfach & sicher mit unzähligen Apps und Geräten "
 "synchronisieren."
 
-#: templates/app_detail.html:109
+#: templates/app_detail.html:110
 msgid "Sync contacts between"
 msgstr "Kontakte synchronisieren zwischen"
 
-#: templates/app_detail.html:109
+#: templates/app_detail.html:110
 msgid "and "
 msgstr "und"
 
-#: templates/app_detail.html:123
+#: templates/app_detail.html:124
 #, python-format
 msgid "About %(app_title)s"
 msgstr "Über %(app_title)s"
@@ -231,10 +233,44 @@ msgstr "Alle Rechte vorbehalten."
 msgid "All details are given without warranty."
 msgstr "Alle Angaben ohne Gewähr."
 
-#: templates/sync_apps_detail.html:27
+#: templates/sync_apps_detail.html:6
+#, python-format
+msgid "Sync %(app1_title)s contacts with %(app2_title)s easily & securely"
+msgstr "Synchronisiere %(app1_title)s Kontakte nahtlos mit %(app2_title)s"
+
+#  python-format
+#: templates/sync_apps_detail.html:10
+#, python-format
+msgid ""
+"Sync %(app1_title)s contacts easily & securely with %(app2_title)s and "
+"countless apps and devices."
+msgstr ""
+"%(app1_title)s Kontakte einfach & sicher mit %(app2_title)s und unzähligen "
+"anderen Apps und Geräten synchronisieren."
+
+# python-format
+#: templates/sync_apps_detail.html:35
 #, python-format
 msgid "Sync %(app1_title)s contacts with %(app2_title)s seamlessly"
 msgstr "Synchronisiere %(app1_title)s Kontakte nahtlos mit %(app2_title)s"
+
+# python-format
+#: templates/sync_apps_detail.html:45
+#, python-format
+msgid "Sync %(app1_title)s and %(app2_title)s to your advantage"
+msgstr ""
+"Synchronisiere %(app1_title)s mit %(app2_title)s zu deinem "
+"Vorteil"
+
+# python-format
+#: templates/sync_apps_detail.html:50
+#, python-format
+msgid ""
+"Enjoy all these advantages when syncing your %(app1_title)s contacts with "
+"%(app2_title)s using sync.blue®."
+msgstr ""
+"Genieße diese Vorteile beim Synchronisieren deiner %(app1_title)s Kontakte "
+"mit %(app2_title)s via sync.blue®."
 
 #: webapp/settings.example.py:158 webapp/settings.example.py:322
 #: webapp/settings.py:163 webapp/settings_tests.py:150
