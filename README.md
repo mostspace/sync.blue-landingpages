@@ -59,16 +59,17 @@ alter role sblandingpages2023 with password 'XXX';
             - /compare/<app1>/<app2>/
 
 - /sync/slug1/slug2/
-    - AppApp Use cases
-    - Technical features
-    - Page title
-    - Meta tags
-    - Sitemap
-    - Synonyms
-        - Integration
-        - Bridge
-        - Connector
-        - ...
+    Must haves:
+        - Related other apps
+
+    Nice to haves:
+        - Popular syncs
+        - Technical features
+        - Synonyms
+            - Integration
+            - Bridge
+            - Connector
+            - ...
 
 - General:
     - Must haves: /
