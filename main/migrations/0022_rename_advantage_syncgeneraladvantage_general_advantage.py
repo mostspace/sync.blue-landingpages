@@ -9,10 +9,10 @@ class Migration(migrations.Migration):
         ('main', '0021_remove_syncgeneraladvantage_unique_syncgeneraladvantage_combination_and_more'),
     ]
 
-    operations = [
-        migrations.RenameField(
-            model_name='syncgeneraladvantage',
-            old_name='advantage',
-            new_name='general_advantage',
-        ),
-    ]
+    #operations = [
+    #    migrations.RenameField(
+    #        model_name='syncgeneraladvantage',
+    #        old_name='advantage',
+    #        new_name='general_advantage',
+    #    ),
+    #]
