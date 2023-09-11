@@ -11,18 +11,18 @@
 </div>
 
 <div class="container mt-5">
-    <div class="row">
+    <div class="row d-flex justify-content-center">
         {% for app in apps %}
-        <div class="col-lg-4 col-md-6 mb-4">
-            <div class="common-card app-card">
-                <a href="../app/{{ app.slug }}/" class="d-flex justify-content-center align-items-center" style="height: 100%;">
+        <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex justify-content-center">
+            <div class="common-card app-card d-flex flex-column h-100">
+                <a href="../app/{{ app.slug }}/" class="d-flex justify-content-center align-items-center">
                     <div style="height: 100px; width: 100px; display: flex; justify-content: center; align-items: center; margin-top: 15px; margin-bottom: 15px;">
                         <amp-img src="{{ app.logo.url }}" class="card-img-top" alt="{% trans 'Sync contacts with' %} {{ app.title }}" width="100px" height="100px" layout="responsive"></amp-img>
                     </div>
                 </a>
                 <div class="card-body">
                     <h5 class="card-title">{{ app.title }}</h5>
-                    <p class="card-text">{{ app.short_description }}</p>
+                    <p class="card-text flex-grow-1">{{ app.short_description }}</p>
                 </div>
             </div>
         </div>
