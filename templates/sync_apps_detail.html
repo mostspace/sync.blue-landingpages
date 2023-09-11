@@ -53,21 +53,22 @@
 
     <div class="container mt-5">
         <div class="row">
-            {% for general_advantage in general_advantages %}
+            {% for advantage in sync_general_advantages %}
                 <div class="col-md-4">
                     <div class="common-card general-advantage-card mb-4">
                         <div class="d-flex justify-content-center">
-                            <amp-img src="{{ general_advantage.icon.url }}" class="card-img-top" alt="{{ general_advantage.title }} {% trans 'Icon' %}" style="margin-top: 15px; max-height: 75px; max-width: 75px;" width="75px" height="75px" layout="responsive"/>
+                            <amp-img src="{{ advantage.general_advantage.icon.url }}" class="card-img-top" alt="{{ advantage.general_advantage.title }} {% trans 'Icon' %}" style="margin-top: 15px; max-height: 75px; max-width: 75px;" width="75px" height="75px" layout="responsive"/>
                         </div>
                         <div class="card-body">
-                            <h5 class="card-title">{{ general_advantage.title }}</h5>
-                            <p class="card-text">{{ general_advantage.description }}</p>
+                            <h5 class="card-title">{{ advantage.general_advantage.title }}</h5>
+                            <p class="card-text">{{ advantage.description }}</p>
                         </div>
                     </div>
                 </div>
             {% endfor %}
         </div>
     </div>
+    
 
 </div>
 {% endblock %}

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import App, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, SyncDescription
+from .models import App, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, SyncDescription, SyncGeneralAdvantage
 
 
 @admin.register(App)
@@ -27,6 +27,11 @@ class GneralAdvantageAdmin(admin.ModelAdmin):
 
 @admin.register(AppGeneralAdvantage)
 class AppGeneralAdvantageAdmin(admin.ModelAdmin):
+    exclude = ['description']
+    
+    
+@admin.register(SyncGeneralAdvantage)
+class SyncGeneralAdvantageAdmin(admin.ModelAdmin):
     exclude = ['description']
 
 

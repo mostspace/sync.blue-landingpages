@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
 
-from .models import App, UseCase, GeneralAdvantage, SyncDescription
+from .models import App, UseCase, GeneralAdvantage, SyncDescription, SyncGeneralAdvantage
 
 
 apps = App.objects.all().order_by('title')
@@ -67,6 +67,9 @@ def sync_apps_detail(request, slug1, slug2):
 
     sync_description = SyncDescription.objects.filter(app1=app_a, app2=app_b).first().description
 
+    # Get SyncGeneralAdvantage descriptions specific for app_a and app_b
+    sync_general_advantages = SyncGeneralAdvantage.objects.filter(app1=app_a, app2=app_b)
+    
     # Continue with your original logic
     return render(
         request,
@@ -77,6 +80,6 @@ def sync_apps_detail(request, slug1, slug2):
             'sync_description': sync_description,
             'apps': apps,
             'use_cases': use_cases,
-            'general_advantages': general_advantages
+            'sync_general_advantages': sync_general_advantages  # Pass this to the template
         }
     )
