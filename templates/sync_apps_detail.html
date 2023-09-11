@@ -57,10 +57,10 @@
     </div>
 
     <div class="container mt-5">
-        <div class="row">
+        <div class="row d-flex justify-content-center">
             {% for advantage in sync_general_advantages %}
-                <div class="col-md-4">
-                    <div class="common-card general-advantage-card mb-4">
+                <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex justify-content-center"> <!-- Added mb-4 for spacing between rows -->
+                    <div class="common-card general-advantage-card">
                         <div class="d-flex justify-content-center">
                             <amp-img src="{{ advantage.general_advantage.icon.url }}" class="card-img-top" alt="{{ advantage.general_advantage.title }} {% trans 'Icon' %}" style="margin-top: 15px; max-height: 75px; max-width: 75px;" width="75px" height="75px" layout="responsive"/>
                         </div>
@@ -72,7 +72,7 @@
                 </div>
             {% endfor %}
         </div>
-    </div>
+    </div>    
 
     <h2 class="mt-5 text-center">
         {% blocktrans with app1_title=app1.title app2_title=app2.title %}Popular use cases when syncing {{ app1_title }} and {{ app2_title }}{% endblocktrans %}
@@ -85,10 +85,10 @@
     </div>
 
     <div class="container mt-5">
-        <div class="row">
+        <div class="row d-flex justify-content-center">
             {% for sync_use_case in sync_use_cases %}
-                <div class="col-md-4">
-                    <div class="common-card general-advantage-card mb-4">
+                <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex justify-content-center">
+                    <div class="common-card general-advantage-card">
                         <div class="d-flex justify-content-center">
                             <amp-img src="{{ sync_use_case.use_case.icon.url }}" class="card-img-top" alt="{{ sync_use_case.use_case.title }} {% trans 'Icon' %}" style="margin-top: 15px; max-height: 75px; max-width: 75px;" width="75px" height="75px" layout="responsive"/>
                         </div>
@@ -101,7 +101,6 @@
             {% endfor %}
         </div>
     </div>
-    
 
 </div>
 {% endblock %}
