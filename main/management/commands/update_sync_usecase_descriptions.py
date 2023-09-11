@@ -62,7 +62,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         force_update = options.get('force', False)
         
-        #self.link_apps_and_sync_use_cases()
+        self.link_apps_and_sync_use_cases()
 
         # Get all unique combinations of apps for syncing
         sync_combinations = SyncUseCase.objects.all().values_list('app1', 'app2', 'use_case').order_by('app1__title', 'app2__title', 'use_case__title').distinct()
