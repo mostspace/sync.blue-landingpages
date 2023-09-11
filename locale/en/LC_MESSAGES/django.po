@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-09-11 03:43+0000\n"
+"POT-Creation-Date: 2023-09-11 08:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -64,7 +64,7 @@ msgid ""
 msgstr ""
 
 #: templates/app_detail.html:53 templates/app_detail.html:81
-#: templates/sync_apps_detail.html:60
+#: templates/sync_apps_detail.html:64 templates/sync_apps_detail.html:92
 msgid "Icon"
 msgstr ""
 
@@ -220,21 +220,33 @@ msgid ""
 "countless apps and devices."
 msgstr ""
 
-#: templates/sync_apps_detail.html:35
+#: templates/sync_apps_detail.html:39
 #, python-format
 msgid "Sync %(app1_title)s contacts with %(app2_title)s seamlessly"
 msgstr ""
 
-#: templates/sync_apps_detail.html:45
+#: templates/sync_apps_detail.html:49
 #, python-format
 msgid "Sync %(app1_title)s and %(app2_title)s to your advantage"
 msgstr ""
 
-#: templates/sync_apps_detail.html:50
+#: templates/sync_apps_detail.html:54
 #, python-format
 msgid ""
 "Enjoy all these advantages when syncing your %(app1_title)s contacts with "
 "%(app2_title)s using sync.blue®."
+msgstr ""
+
+#: templates/sync_apps_detail.html:77
+#, python-format
+msgid "Popular use cases when syncing %(app1_title)s and %(app2_title)s"
+msgstr ""
+
+#: templates/sync_apps_detail.html:82
+#, python-format
+msgid ""
+"Did you know all these interesting use cases when when syncing your "
+"%(app1_title)s contacts with %(app2_title)s using sync.blue®?"
 msgstr ""
 
 #: webapp/settings.example.py:158 webapp/settings.example.py:322
