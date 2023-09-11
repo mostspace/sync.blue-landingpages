@@ -33,5 +33,15 @@
         </p>
     </div>
 
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} and {{ app2_title }} to your advantage{% endblocktrans %}
+    </h2>
+
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+            {% blocktrans with app1_title=app1.title app2_title=app2.title %}Enjoy all these advantages when syncing your {{ app1_title }} contacts with {{ app2_title }} using sync.blue®.{% endblocktrans %}
+        </p>
+    </div>
+
 </div>
 {% endblock %}
