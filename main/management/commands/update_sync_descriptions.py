@@ -57,3 +57,5 @@ class Command(BaseCommand):
                     self.stdout.write(self.style.SUCCESS(
                         f'Generated/Updated sync description between "{app1.title}" and "{app2.title}" in {language_code}.',
                     ))
+                    
+        self.stdout.write(self.style.SUCCESS('Successfully generated/updated all sync descriptions.'))

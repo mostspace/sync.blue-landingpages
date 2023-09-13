@@ -1,4 +1,5 @@
 import openai
+from concurrent.futures import ThreadPoolExecutor
 from django.core.management.base import BaseCommand
 from django.conf import settings
 from main.models import App, UseCase, SyncUseCase
@@ -14,6 +15,12 @@ class Command(BaseCommand):
             action='store_true',
             help='Force text generation/update even if there is already a value',
         )
+        parser.add_argument(
+            '-t', '--threads',
+            type=int,
+            default=4,
+            help='Number of threads for parallel execution',
+        )
 
     def link_apps_and_sync_use_cases(self):
         apps = App.objects.all().order_by('title')
@@ -25,12 +32,10 @@ class Command(BaseCommand):
             for app2 in apps:
                 if app1.id < app2.id:
                     for use_case in use_cases:
-                        # Check if the link with the specific use_case already exists
                         link_exists = SyncUseCase.objects.filter(
                             app1=app1, app2=app2, use_case=use_case
                         ).exists()
 
-                        # If not, try to create it
                         if not link_exists:
                             try:
                                 SyncUseCase.objects.create(app1=app1, app2=app2, use_case=use_case)
@@ -59,32 +64,38 @@ class Command(BaseCommand):
         description = response["choices"][0]["message"]["content"].strip()
         return description
 
-    def handle(self, *args, **options):
-        force_update = options.get('force', False)
+    def generate_description(self, data):
+        app1, app2, use_case, force_update, languages = data
 
+        sync_use_case_instance, created = SyncUseCase.objects.get_or_create(app1=app1, app2=app2, use_case=use_case)
+
+        for language_code, language_name in languages:
+            current_description = getattr(sync_use_case_instance, f"description_{language_code}", "")
+            if not force_update and current_description:
+                continue
+
+            generated_description = self.get_sync_use_case_description(
+                app1.title, app2.title, use_case.title, language_name
+            )
+
+            setattr(sync_use_case_instance, f"description_{language_code}", generated_description)
+            sync_use_case_instance.save()
+
+            self.stdout.write(self.style.SUCCESS(
+                f'Updated sync use case description between "{app1.title}" and "{app2.title}" for the use case "{use_case.title}" in {language_name}.'))
+
+    def handle(self, *args, **options):
         self.link_apps_and_sync_use_cases()
 
-        # Get all unique combinations of apps for syncing
+        force_update = options.get('force', False)
+        threads = options.get('threads', 4)
+
         sync_combinations = SyncUseCase.objects.all().values_list('app1', 'app2', 'use_case').order_by('app1__title', 'app2__title', 'use_case__title').distinct()
 
-        for app1_id, app2_id, use_case_id in sync_combinations:
-            app1 = App.objects.get(id=app1_id)
-            app2 = App.objects.get(id=app2_id)
-            use_case = UseCase.objects.get(id=use_case_id)
+        data_to_process = [
+            (App.objects.get(id=app1_id), App.objects.get(id=app2_id), UseCase.objects.get(id=use_case_id), force_update, settings.LANGUAGES)
+            for app1_id, app2_id, use_case_id in sync_combinations
+        ]
 
-            sync_use_case_instance, created = SyncUseCase.objects.get_or_create(app1=app1, app2=app2, use_case=use_case)
-
-            # For each language, check and possibly generate a description
-            for language_code, language_name in settings.LANGUAGES:
-                current_description = getattr(sync_use_case_instance, f"description_{language_code}", "")
-                if not force_update and current_description:
-                    continue
-
-                generated_description = self.get_sync_use_case_description(
-                    app1.title, app2.title, use_case.title, language_name)
-
-                setattr(sync_use_case_instance, f"description_{language_code}", generated_description)
-                sync_use_case_instance.save()
-
-                self.stdout.write(self.style.SUCCESS(
-                    f'Updated sync use case description between "{app1.title}" and "{app2.title}" for the use case "{use_case.title}" in {language_name}.'))
+        with ThreadPoolExecutor(max_workers=threads) as executor:
+            executor.map(self.generate_description, data_to_process)

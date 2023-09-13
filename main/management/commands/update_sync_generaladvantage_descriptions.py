@@ -1,4 +1,5 @@
 import openai
+from concurrent.futures import ThreadPoolExecutor
 from django.core.management.base import BaseCommand
 from django.db.models import Q
 from django.conf import settings
@@ -14,6 +15,12 @@ class Command(BaseCommand):
             '-f', '--force',
             action='store_true',
             help='Force text generation/update even if there is already a value',
+        )
+        parser.add_argument(
+            '-t', '--threads',
+            type=int,
+            default=4,
+            help='Number of threads for parallel execution',
         )
 
     def link_apps_and_sync_advantages(self):
@@ -60,34 +67,38 @@ class Command(BaseCommand):
         description = response["choices"][0]["message"]["content"].strip()
         return description
 
+    def generate_description(self, data):
+        app1, app2, advantage, force_update, languages = data
+
+        sync_advantage_instance, created = SyncGeneralAdvantage.objects.get_or_create(app1=app1, app2=app2, general_advantage=advantage)
+
+        for language_code, language_name in languages:
+            current_description = getattr(sync_advantage_instance, f"description_{language_code}", "")
+            if not force_update and current_description:
+                continue
+
+            generated_description = self.get_sync_advantage_description(
+                app1.title, app2.title, advantage.title, language_name
+            )
+
+            setattr(sync_advantage_instance, f"description_{language_code}", generated_description)
+            sync_advantage_instance.save()
+
+            self.stdout.write(self.style.SUCCESS(
+                f'Updated sync advantage description between "{app1.title}" and "{app2.title}" for the advantage "{advantage.title}" in {language_name}.'))
+
     def handle(self, *args, **options):
-        # First, ensure all Apps are linked with possible sync advantages
         self.link_apps_and_sync_advantages()
 
         force_update = options.get('force', False)
+        threads = options.get('threads', 4)
 
-        # Get all unique combinations of apps for syncing
         sync_combinations = SyncGeneralAdvantage.objects.all().values_list('app1', 'app2', 'general_advantage').order_by('app1__title', 'app2__title', 'general_advantage__title').distinct()
 
-        for app1_id, app2_id, general_advantage_id in sync_combinations:
-            app1 = App.objects.get(id=app1_id)
-            app2 = App.objects.get(id=app2_id)
-            advantage = GeneralAdvantage.objects.get(id=general_advantage_id)
+        data_to_process = [
+            (App.objects.get(id=app1_id), App.objects.get(id=app2_id), GeneralAdvantage.objects.get(id=general_advantage_id), force_update, settings.LANGUAGES)
+            for app1_id, app2_id, general_advantage_id in sync_combinations
+        ]
 
-            sync_advantage_instance, created = SyncGeneralAdvantage.objects.get_or_create(app1=app1, app2=app2, general_advantage=advantage)
-
-            # For each language, check and possibly generate a description
-            for language_code, language_name in settings.LANGUAGES:
-                # If there's already a description and we're not forcing an update, skip
-                current_description = getattr(sync_advantage_instance, f"description_{language_code}", "")
-                if not force_update and current_description:
-                    continue
-
-                generated_description = self.get_sync_advantage_description(
-                    app1.title, app2.title, advantage.title, language_name)
-
-                setattr(sync_advantage_instance, f"description_{language_code}", generated_description)
-                sync_advantage_instance.save()
-
-                self.stdout.write(self.style.SUCCESS(
-                    f'Updated sync advantage description between "{app1.title}" and "{app2.title}" for the advantage "{advantage.title}" in {language_name}.'))
+        with ThreadPoolExecutor(max_workers=threads) as executor:
+            executor.map(self.generate_description, data_to_process)
