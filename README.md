@@ -57,6 +57,7 @@ alter role sblandingpages2023 with password 'XXX';
             - /addressbook
             - /alternative
             - /compare/<app1>/<app2>/
+        - Explainer video (code 2 video)
 
 - /sync/slug1/slug2/
     Must haves:
