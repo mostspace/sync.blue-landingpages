@@ -19,7 +19,7 @@ class Command(BaseCommand):
         parser.add_argument(
             '-t', '--threads',
             type=int,
-            default=3,
+            default=4,
             help='Number of threads for parallel execution',
         )
 
