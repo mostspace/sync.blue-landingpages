@@ -57,6 +57,7 @@ alter role sblandingpages2023 with password 'XXX';
             - /addressbook
             - /alternative
             - /compare/<app1>/<app2>/
+            - /<competitor>
         - Explainer video (code 2 video)
 
 - /sync/slug1/slug2/
@@ -83,6 +84,11 @@ alter role sblandingpages2023 with password 'XXX';
     - Should haves:
         - (Conversion tracking (LP -> Web -> App (trial -> paid)))
         - (Common app compatibility storage)
+        - /alternative/<competitor>/
+            - PieSync
+            - Estos MetaDirectory
+            - Mondago GoIntegrator
+            - Adressbuch Importer
 
     - Nice to haves:
         - Glossary
