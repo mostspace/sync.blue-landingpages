@@ -49,7 +49,7 @@ class Command(BaseCommand):
 
     def get_sync_use_case_description(self, app1_title, app2_title, use_case_title, language):
 
-        print(f"Generating description for {app1_title} and {app2_title} in {language}...")
+        print(f"Generating sync use description for {app1_title} and {app2_title} in {language}...")
 
         openai.api_key = settings.OPENAI_API_KEY
 
