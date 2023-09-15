@@ -4,10 +4,11 @@ from django.core.management.base import BaseCommand
 from django.conf import settings
 from main.models import App, UseCase, SyncUseCase
 from django.db.utils import IntegrityError
+from langdetect import detect
 
 
 class Command(BaseCommand):
-    help = "Updates empty descriptions for SyncUseCase instances and ensures all App instances are linked with possible sync use cases."
+    help = "Updates empty/wrong language content descriptions for SyncUseCase instances and ensures all App instances are linked with possible sync use cases."
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -26,6 +27,13 @@ class Command(BaseCommand):
             action='store_true',
             help='Check and create links between apps and sync use cases',
         )
+        
+    def is_correct_language(self, text, expected_language_code):
+        try:
+            detected_language = detect(text)
+            return detected_language == expected_language_code
+        except:
+            return False
 
     def link_apps_and_sync_use_cases(self):
         apps = App.objects.all().order_by('title')
@@ -76,7 +84,7 @@ class Command(BaseCommand):
 
         for language_code, language_name in languages:
             current_description = getattr(sync_use_case_instance, f"description_{language_code}", "")
-            if not force_update and current_description:
+            if current_description and (not force_update or self.is_correct_language(current_description, language_code)):
                 continue
 
             generated_description = self.get_sync_use_case_description(
