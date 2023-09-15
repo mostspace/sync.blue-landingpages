@@ -62,6 +62,9 @@ alter role sblandingpages2023 with password 'XXX';
 
 - /sync/slug1/slug2/
     Must haves:
+        - App long descriptions
+            - App 1
+            - App 2
         - Related other apps
 
     Nice to haves:
