@@ -69,7 +69,7 @@ class Command(BaseCommand):
 
         openai.api_key = settings.OPENAI_API_KEY
 
-        prompt_content = f"In {language} language, describe the advantages of syncing contacts between {app1_title} and {app2_title} considering the advantage: {advantage_title}. Focus on user benefits and functionality. Maximum 3 short sentences."
+        prompt_content = f"Describe the advantages (in {language} language) of syncing contacts between {app1_title} and {app2_title} considering the advantage: {advantage_title}. Focus on user benefits and functionality. Maximum 3 short sentences."
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         print("Firing prompt: " + prompt_content)
