@@ -66,7 +66,7 @@ class Command(BaseCommand):
 
         openai.api_key = settings.OPENAI_API_KEY
 
-        prompt_content = f"In {language}, describe the benefits of syncing data between {app1_title} and {app2_title} considering the use case: {use_case_title}. Focus on user benefits and functionality. Maximum 3 short sentences."
+        prompt_content = f"In {language} language, describe the benefits of syncing data between {app1_title} and {app2_title} considering the use case: {use_case_title}. Focus on user benefits and functionality. Maximum 3 short sentences."
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         response = openai.ChatCompletion.create(
@@ -106,10 +106,12 @@ class Command(BaseCommand):
 
         sync_combinations = SyncUseCase.objects.all().values_list('app1', 'app2', 'use_case').order_by('app1__title', 'app2__title', 'use_case__title').distinct()
 
+        print("Gathering data to process...")
         data_to_process = [
             (App.objects.get(id=app1_id), App.objects.get(id=app2_id), UseCase.objects.get(id=use_case_id), force_update, settings.LANGUAGES)
             for app1_id, app2_id, use_case_id in sync_combinations
         ]
+        print("Gathering done. Starting processing...")
 
         with ThreadPoolExecutor(max_workers=threads) as executor:
             executor.map(self.generate_description, data_to_process)
