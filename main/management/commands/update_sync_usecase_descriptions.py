@@ -60,13 +60,13 @@ class Command(BaseCommand):
                                     f'Duplicate entry detected for App "{app1.title}" with App "{app2.title}" and use case "{use_case.title}". Skipping. Stack trace: ' + str(e)
                                 ))
 
-    def get_sync_use_case_description(self, app1_title, app2_title, use_case_title, language):
+    def get_sync_use_case_description(self, app1_title, app2_title, use_case, language):
 
         print(f"Generating sync use description for {app1_title} and {app2_title} in {language}...")
 
         openai.api_key = settings.OPENAI_API_KEY
 
-        prompt_content = f"In {language} language, describe the benefits of syncing data between {app1_title} and {app2_title} considering the use case: {use_case_title}. Focus on user benefits and functionality. Maximum 3 short sentences."
+        prompt_content = f"In {language} language, describe the benefits of syncing data between {app1_title} and {app2_title} considering the use case: {use_case.title} ({use_case.description}). Focus on user benefits and functionality. Maximum 3 short sentences."
         prompt_content += settings.OPENAI_BASE_PROMPT
         
         print("Firing prompt: " + prompt_content)
@@ -94,7 +94,7 @@ class Command(BaseCommand):
                 print("Generating new description because of wrong language detected or forced parameter...")
 
             generated_description = self.get_sync_use_case_description(
-                app1.title, app2.title, use_case.title, language_name
+                app1.title, app2.title, use_case, language_name
             )
 
             setattr(sync_use_case_instance, f"description_{language_code}", generated_description)
