@@ -5,6 +5,7 @@ from django.db.models import Q
 from django.conf import settings
 from main.models import App, GeneralAdvantage, SyncGeneralAdvantage
 from django.db.utils import IntegrityError
+from langdetect import detect
 
 
 class Command(BaseCommand):
@@ -22,6 +23,18 @@ class Command(BaseCommand):
             default=4,
             help='Number of threads for parallel execution',
         )
+        parser.add_argument(
+            '-c', '--check-links',
+            action='store_true',
+            help='Check and create links between apps and sync use cases',
+        )
+
+    def is_correct_language(self, text, expected_language_code):
+        try:
+            detected_language = detect(text)
+            return detected_language == expected_language_code
+        except:
+            return False
 
     def link_apps_and_sync_advantages(self):
         apps = App.objects.all().order_by('title')
@@ -56,7 +69,7 @@ class Command(BaseCommand):
 
         openai.api_key = settings.OPENAI_API_KEY
 
-        prompt_content = f"In {language}, describe the advantages of syncing contacts between {app1_title} and {app2_title} considering the advantage: {advantage_title}. Focus on user benefits and functionality. Maximum 3 short sentences."
+        prompt_content = f"In {language} language, describe the advantages of syncing contacts between {app1_title} and {app2_title} considering the advantage: {advantage_title}. Focus on user benefits and functionality. Maximum 3 short sentences."
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         response = openai.ChatCompletion.create(
@@ -74,7 +87,8 @@ class Command(BaseCommand):
 
         for language_code, language_name in languages:
             current_description = getattr(sync_advantage_instance, f"description_{language_code}", "")
-            if not force_update and current_description:
+            
+            if not force_update and current_description and self.is_correct_language(current_description, language_code):
                 continue
 
             generated_description = self.get_sync_advantage_description(
@@ -88,7 +102,8 @@ class Command(BaseCommand):
                 f'Updated sync advantage description between "{app1.title}" and "{app2.title}" for the advantage "{advantage.title}" in {language_name}.'))
 
     def handle(self, *args, **options):
-        self.link_apps_and_sync_advantages()
+        if options.get('check_links', False):
+            self.link_apps_and_sync_advantages()
 
         force_update = options.get('force', False)
         threads = options.get('threads', 4)
