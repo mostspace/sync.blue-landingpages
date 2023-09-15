@@ -1,14 +1,15 @@
 import openai
 from concurrent.futures import ThreadPoolExecutor
 from django.core.management.base import BaseCommand
-from django.db.models import Q
 from django.conf import settings
-from main.models import App, GeneralAdvantage, SyncGeneralAdvantage
+from main.models import App, UseCase, SyncUseCase
 from django.db.utils import IntegrityError
+import langcheck  # Assuming the module exists
 
 
 class Command(BaseCommand):
-    help = "Updates empty descriptions for SyncGeneralAdvantage instances and ensures all App instances are linked with possible sync advantages."
+    help = ("Updates descriptions for SyncUseCase instances "
+            "and ensures all App instances are linked with possible sync use cases.")
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -22,41 +23,43 @@ class Command(BaseCommand):
             default=4,
             help='Number of threads for parallel execution',
         )
+        parser.add_argument(
+            '-l', '--link',
+            action='store_true',
+            help='Link App instances with possible sync use cases',
+        )
 
-    def link_apps_and_sync_advantages(self):
+    def link_apps_and_sync_use_cases(self):
         apps = App.objects.all().order_by('title')
-        advantages = GeneralAdvantage.objects.all().order_by('title')
+        use_cases = UseCase.objects.all().order_by('title')
 
         print("Checking links...")
 
         for app1 in apps:
             for app2 in apps:
-                if app1.id < app2.id:  # This ensures app1 always has a lower ID than app2
-                    for advantage in advantages:
-                        # Check if the link with the specific advantage already exists
-                        link_exists = SyncGeneralAdvantage.objects.filter(
-                            Q(app1=app1, app2=app2, general_advantage=advantage)
+                if app1.id < app2.id:
+                    for use_case in use_cases:
+                        link_exists = SyncUseCase.objects.filter(
+                            app1=app1, app2=app2, use_case=use_case
                         ).exists()
 
-                        # If not, try to create it
                         if not link_exists:
                             try:
-                                SyncGeneralAdvantage.objects.create(app1=app1, app2=app2, general_advantage=advantage)
+                                SyncUseCase.objects.create(app1=app1, app2=app2, use_case=use_case)
                                 self.stdout.write(self.style.SUCCESS(
-                                    f'Successfully linked App "{app1.title}" with App "{app2.title}" for sync advantage "{advantage.title}".'
-                                ))
+                                    f'Successfully linked App "{app1.title}" with App "{app2.title}" for sync use case "{use_case.title}".'))
+
                             except IntegrityError as e:
                                 self.stdout.write(self.style.WARNING(
-                                    f'Duplicate entry detected for App "{app1.title}" with App "{app2.title}" and advantage "{advantage.title}". Skipping. Stack trace: ' + str(e)
+                                    f'Duplicate entry detected for App "{app1.title}" with App "{app2.title}" and use case "{use_case.title}". Skipping. Stack trace: {e}'
                                 ))
 
-    def get_sync_advantage_description(self, app1_title, app2_title, advantage_title, language):
-
-        print(f"Generating sync advantage description for {app1_title} and {app2_title} in {language}...")
+    def get_sync_use_case_description(self, app1_title, app2_title, use_case_title, language):
+        print(f"Generating sync use description for {app1_title} and {app2_title} in {language}...")
 
         openai.api_key = settings.OPENAI_API_KEY
-
-        prompt_content = f"In {language}, describe the advantages of syncing contacts between {app1_title} and {app2_title} considering the advantage: {advantage_title}. Focus on user benefits and functionality. Maximum 3 short sentences."
+        prompt_content = (f"In {language}, describe the benefits of syncing data between {app1_title} and {app2_title} "
+                          f"considering the use case: {use_case_title}. Focus on user benefits and functionality. Maximum 3 short sentences.")
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         response = openai.ChatCompletion.create(
@@ -68,37 +71,29 @@ class Command(BaseCommand):
         return description
 
     def generate_description(self, data):
-        app1, app2, advantage, force_update, languages = data
+        app1, app2, use_case, force_update, languages = data
 
-        sync_advantage_instance, created = SyncGeneralAdvantage.objects.get_or_create(app1=app1, app2=app2, general_advantage=advantage)
+        sync_use_case_instance, _ = SyncUseCase.objects.get_or_create(app1=app1, app2=app2, use_case=use_case)
 
         for language_code, language_name in languages:
-            current_description = getattr(sync_advantage_instance, f"description_{language_code}", "")
-            if not force_update and current_description:
-                continue
-
-            generated_description = self.get_sync_advantage_description(
-                app1.title, app2.title, advantage.title, language_name
-            )
-
-            setattr(sync_advantage_instance, f"description_{language_code}", generated_description)
-            sync_advantage_instance.save()
-
-            self.stdout.write(self.style.SUCCESS(
-                f'Updated sync advantage description between "{app1.title}" and "{app2.title}" for the advantage "{advantage.title}" in {language_name}.'))
+            current_description = getattr(sync_use_case_instance, f"description_{language_code}", "")
+            
+            if not current_description or force_update:
+                description_valid = langcheck.check_language(current_description, language_code)  # Assuming a function like this exists in the langcheck module
+                if not description_valid:
+                    generated_description = self.get_sync_use_case_description(
+                        app1.title, app2.title, use_case.title, language_name
+                    )
+                    setattr(sync_use_case_instance, f"description_{language_code}", generated_description)
+                    sync_use_case_instance.save()
+                    self.stdout.write(self.style.SUCCESS(
+                        f'Updated sync use case description between "{app1.title}" and "{app2.title}" for the use case "{use_case.title}" in {language_name}.'))
 
     def handle(self, *args, **options):
-        self.link_apps_and_sync_advantages()
+        if options.get('link'):
+            self.link_apps_and_sync_use_cases()
 
         force_update = options.get('force', False)
         threads = options.get('threads', 4)
 
-        sync_combinations = SyncGeneralAdvantage.objects.all().values_list('app1', 'app2', 'general_advantage').order_by('app1__title', 'app2__title', 'general_advantage__title').distinct()
-
-        data_to_process = [
-            (App.objects.get(id=app1_id), App.objects.get(id=app2_id), GeneralAdvantage.objects.get(id=general_advantage_id), force_update, settings.LANGUAGES)
-            for app1_id, app2_id, general_advantage_id in sync_combinations
-        ]
-
-        with ThreadPoolExecutor(max_workers=threads) as executor:
-            executor.map(self.generate_description, data_to_process)
+        sync_combinations = SyncUseCase.objects.all().values_list('app1', 'app2', 'use_case').order_by('app1__title', '

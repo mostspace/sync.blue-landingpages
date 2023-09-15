@@ -7,3 +7,4 @@ requests
 openai
 gunicorn
 django-amp-renderer
+langcheck
