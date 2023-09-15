@@ -17,8 +17,8 @@ pipelines:
             - django-admin compilemessages
       - step:
           name: Tests
-          caches:
-            - pip
+          # caches:
+          #   - pip
           script:
             - apt-get update && apt-get install -y --no-install-recommends gettext
             - pip install --upgrade pip
