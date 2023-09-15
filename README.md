@@ -88,6 +88,8 @@ alter role sblandingpages2023 with password 'XXX';
     - Must haves: /
 
     - Should haves:
+        - Add high volume keywords everywhere
+            - See sb-team keywords, ordered by search volumes
         - (Conversion tracking (LP -> Web -> App (trial -> paid)))
         - (Common app compatibility storage)
         - /alternative/<competitor>/
@@ -98,3 +100,6 @@ alter role sblandingpages2023 with password 'XXX';
 
     - Nice to haves:
         - Glossary
+            - Contact sync
+            - Full sync
+            - Incrmental sync
