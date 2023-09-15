@@ -21,6 +21,11 @@ class Command(BaseCommand):
             default=4,
             help='Number of threads for parallel execution',
         )
+        parser.add_argument(
+            '-c', '--check-links',
+            action='store_true',
+            help='Check and create links between apps and sync use cases',
+        )
 
     def link_apps_and_sync_use_cases(self):
         apps = App.objects.all().order_by('title')
@@ -85,7 +90,8 @@ class Command(BaseCommand):
                 f'Updated sync use case description between "{app1.title}" and "{app2.title}" for the use case "{use_case.title}" in {language_name}.'))
 
     def handle(self, *args, **options):
-        self.link_apps_and_sync_use_cases()
+        if options.get('check_links', False):
+            self.link_apps_and_sync_use_cases()
 
         force_update = options.get('force', False)
         threads = options.get('threads', 4)
