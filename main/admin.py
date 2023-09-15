@@ -42,4 +42,5 @@ class SyncDescriptionAdmin(admin.ModelAdmin):
 
 @admin.register(SyncUseCase)
 class SyncUseCaseAdmin(admin.ModelAdmin):
+    list_display = ['app1', 'app2', 'use_case']
     exclude = ['description']

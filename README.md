@@ -78,6 +78,12 @@ alter role sblandingpages2023 with password 'XXX';
             - Connector
             - ...
 
+- /use-case/ ("solution")
+
+- /customer-audience/
+
+- /customer-audience/use-case/
+
 - General:
     - Must haves: /
 
