@@ -61,6 +61,17 @@
             {% endfor %}
         </div>
     </div>
+
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app_title=app.title %}Try syncing {{ app_title }} for free{% endblocktrans %}
+    </h2>
+
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+            {% blocktrans with app_title=app.title %}Create your free sync.blue® account now and sync {{ app_title }} contacts with countless other apps and devices. No credit card required.{% endblocktrans %}
+        </p>
+        <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
+    </div>
     
     <h2 class="mt-5 text-center">
         {% blocktrans with app_title=app.title %}Popular use cases when syncing {{ app_title }} contacts{% endblocktrans %}
