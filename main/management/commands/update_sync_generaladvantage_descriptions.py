@@ -85,11 +85,15 @@ class Command(BaseCommand):
 
         sync_advantage_instance, created = SyncGeneralAdvantage.objects.get_or_create(app1=app1, app2=app2, general_advantage=advantage)
 
+        print("Checking sync use case ID : " + str(sync_advantage_instance.id))
+
         for language_code, language_name in languages:
             current_description = getattr(sync_advantage_instance, f"description_{language_code}", "")
             
             if not force_update and current_description and self.is_correct_language(current_description, language_code):
                 continue
+            else:
+                print("Generating new description because of wrong language detected or forced parameter...")
 
             generated_description = self.get_sync_advantage_description(
                 app1.title, app2.title, advantage.title, language_name
@@ -110,10 +114,12 @@ class Command(BaseCommand):
 
         sync_combinations = SyncGeneralAdvantage.objects.all().values_list('app1', 'app2', 'general_advantage').order_by('app1__title', 'app2__title', 'general_advantage__title').distinct()
 
+        print("Gathering data to process...")
         data_to_process = [
             (App.objects.get(id=app1_id), App.objects.get(id=app2_id), GeneralAdvantage.objects.get(id=general_advantage_id), force_update, settings.LANGUAGES)
             for app1_id, app2_id, general_advantage_id in sync_combinations
         ]
+        print("Done")
 
         with ThreadPoolExecutor(max_workers=threads) as executor:
             executor.map(self.generate_description, data_to_process)
