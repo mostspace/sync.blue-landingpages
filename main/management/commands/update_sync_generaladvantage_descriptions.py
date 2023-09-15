@@ -33,7 +33,7 @@ class Command(BaseCommand):
         try:
             detected_language = detect(text)
             return detected_language == expected_language_code
-        except:
+        except Exception:
             return False
 
     def link_apps_and_sync_advantages(self):
@@ -91,7 +91,7 @@ class Command(BaseCommand):
 
         for language_code, language_name in languages:
             current_description = getattr(sync_advantage_instance, f"description_{language_code}", "")
-            
+
             if not force_update and current_description and self.is_correct_language(current_description, language_code):
                 continue
             else:

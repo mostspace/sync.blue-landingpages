@@ -27,12 +27,12 @@ class Command(BaseCommand):
             action='store_true',
             help='Check and create links between apps and sync use cases',
         )
-        
+
     def is_correct_language(self, text, expected_language_code):
         try:
             detected_language = detect(text)
             return detected_language == expected_language_code
-        except:
+        except Exception:
             return False
 
     def link_apps_and_sync_use_cases(self):
@@ -68,7 +68,7 @@ class Command(BaseCommand):
 
         prompt_content = f"Describe the benefits of syncing data (in {language} language) between {app1_title} and {app2_title} considering the use case: {use_case.title} ({use_case.description}). Focus on user benefits and functionality. Maximum 3 short sentences."
         prompt_content += settings.OPENAI_BASE_PROMPT
-        
+
         print("Firing prompt: " + prompt_content)
 
         response = openai.ChatCompletion.create(
@@ -87,7 +87,7 @@ class Command(BaseCommand):
 
         for language_code, language_name in languages:
             current_description = getattr(sync_use_case_instance, f"description_{language_code}", "")
-            
+
             if not force_update and current_description and self.is_correct_language(current_description, language_code):
                 continue
             else:
