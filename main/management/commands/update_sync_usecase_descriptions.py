@@ -81,11 +81,19 @@ class Command(BaseCommand):
         app1, app2, use_case, force_update, languages = data
 
         sync_use_case_instance, created = SyncUseCase.objects.get_or_create(app1=app1, app2=app2, use_case=use_case)
+        print("Checking sync use case ID : " + str(sync_use_case_instance.id))
 
         for language_code, language_name in languages:
             current_description = getattr(sync_use_case_instance, f"description_{language_code}", "")
-            if current_description and (not force_update or self.is_correct_language(current_description, language_code)):
+            if current_description and not force_update:
                 continue
+            else:
+                print("Generating new description because of force parameter...")
+
+            if current_description and self.is_correct_language(current_description, language_code):
+                continue
+            else:
+                print("Generating new description because of wrong language detected...")
 
             generated_description = self.get_sync_use_case_description(
                 app1.title, app2.title, use_case.title, language_name
