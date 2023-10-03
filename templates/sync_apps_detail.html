@@ -13,28 +13,27 @@
 {% block content %}
 <div class="container mt-5">
 
-    <div class="row">
-        <div id="1" class="col-5 mb-4 d-flex justify-content-end">
-            <div id="2" class="common-card logo-card h-100 text-center justify-content-center align-items-center">
+    <div class="row d-flex align-items-center justify-content-center flex-nowrap" style="max-height: 100px;">
+        <div id="1" class="col-auto mb-4 d-flex justify-content-end align-items-center">
+            <div id="2" class="common-card logo-card d-flex justify-content-center align-items-center m-auto" style="max-width: 100px; max-height: 100px;">
                 <a href="../../../app/{{ app1.slug }}/">
-                    <img src="{{ app1.logo.url }}" class="card-img-top" alt="{{ app1.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px; margin-bottom: 15px;"/>
+                    <img src="{{ app1.logo.url }}" class="card-img-top m-auto" alt="{{ app1.title }}" style="max-width: 75px; max-height: 75px;"/>
                 </a>
             </div>
         </div>
     
-        <div class="col-2 mb-4 d-flex align-items-center justify-content-center">
-            <span style="font-size: 5rem;">+</span>
+        <div class="col-auto mb-4 d-flex align-items-center justify-content-center" style="max-width: 100px; max-height: 100px;">
+            <span style="font-size: 5rem; line-height: 1; max-height: 100px;" class="m-auto">+</span>
         </div>
     
-        <div class="col-5 mb-4 d-flex justify-content-start">
-            <div class="common-card logo-card h-100 text-center justify-content-center">
+        <div class="col-auto mb-4 d-flex justify-content-start align-items-center">
+            <div class="common-card logo-card d-flex justify-content-center align-items-center m-auto" style="max-width: 100px; max-height: 100px;">
                 <a href="../../../app/{{ app2.slug }}/">
-                    <img src="{{ app2.logo.url }}" class="card-img-top" alt="{{ app2.title }}" style="max-width: 125px; max-height: 125px; margin-top: 15px;"/>
+                    <img src="{{ app2.logo.url }}" class="card-img-top m-auto" alt="{{ app2.title }}" style="max-width: 75px; max-height: 75px;"/>
                 </a>
             </div>
         </div>
-    </div>
-    
+    </div>    
     
     <h1 class="mt-5 text-center">
         {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with {{ app2_title }} seamlessly{% endblocktrans %}

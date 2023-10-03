@@ -1,0 +1,74 @@
+body {
+    font-family: 'Titillium Web', sans-serif;
+    color: #00026a;
+    background-color: #fff;
+    background-image: url(/static/img/bg_splash.webp);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top 200px left 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+}
+
+.common-card {
+    box-shadow: 0 1px 12px rgba(0, 2, 106, .2);
+    border-radius: 20px;
+    background: white;
+}
+
+.app-card {
+    min-height: 425px;
+}
+
+.logo-card {
+    height: 150px;
+    width: 150px;
+}
+
+.general-advantage-card {
+    min-height: 250px;
+    padding: 5px;
+}
+
+h1,
+h5.card-title,
+h6 {
+    font-family: 'PT Sans', sans-serif;
+    font-weight: bold;
+}
+
+h6 {
+    font-size: 14px;
+}
+
+.footer-text {
+    font-size: 12px;
+}
+
+.navbar .nav-item .nav-link {
+    color: #00026a !important;
+}
+
+.navbar .nav-item .nav-link:hover {
+    color: #0288fc !important;
+}
+
+.page-container {
+    max-width: 1100px;
+    margin: 15px auto;
+}
+
+.btn-highlight {
+    display: inline-flex;
+    align-items: center;
+    background-color: #007bff;
+    color: #ffffff;
+    border-radius: 25px;
+    padding: 5px 15px;
+    text-decoration: none;
+}
+
+.btn-highlight:hover {
+    color: #ffffff;
+    background-color: #0056b3;
+}
