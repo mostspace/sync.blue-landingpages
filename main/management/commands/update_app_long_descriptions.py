@@ -40,15 +40,16 @@ class Command(BaseCommand):
                 apps = App.objects.all().order_by('title')
             else:
                 # Filter for entries where the long description in the current language is empty
+                query_arg = {f"long_description_{language_code}__isnull": True}
+                query_arg_empty = {f"long_description_{language_code}": ""}
                 apps = App.objects.filter(
-                    Q(**{f"long_description_{language_code}": ""})).order_by('title')
+                    Q(**query_arg) | Q(**query_arg_empty)).order_by('title')
 
             for app in apps:
                 print("Processing app: " + app.title + "...")
                 existing_description = getattr(
-                    app, f"long_description_{language_code}", "")
-
-                if not existing_description or force_update:
+                    app, f"long_description_{language_code}", None)
+                if existing_description is None or existing_description == "" or force_update:
                     translated_long_description = self.get_long_description(
                         app.title, language_name)
                     setattr(
