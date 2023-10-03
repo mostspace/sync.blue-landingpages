@@ -28,7 +28,7 @@ SECRET_KEY = 'django-insecure-85+$9-y#7!8mhs#+gtoii)-)*rz@*l$azyslc_(-z5k)_(10k4
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
+CSRF_TRUSTED_ORIGINS = ['https://www.sync.blue']
 BASE_URL = 'https://www.sync.blue'
 
 
