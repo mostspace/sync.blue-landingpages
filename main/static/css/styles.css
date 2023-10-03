@@ -84,3 +84,20 @@ h6 {
     padding-top: 10px;
     padding-bottom: 10px;
 }
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+}
+
+.order-0 {
+    margin-right: auto;
+}
+
+.navbar-toggler {
+    margin-left: auto;
+}
+
+.container-fluid {
+    padding: 0px;
+}
