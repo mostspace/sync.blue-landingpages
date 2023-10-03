@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-03 10:26+0000\n"
+"POT-Creation-Date: 2023-10-03 10:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -318,22 +318,27 @@ msgstr ""
 msgid ""
 "Sync %(app1_title)s or %(app2_title)s contacts also with these other apps "
 "and devices"
-msgstr "Synchronisiere %(app_title)s oder %(app2_title)s Kontakte mit diesen Apps und Geräten"
+msgstr ""
+"Synchronisiere %(app1_title)s oder %(app2_title)s Kontakte ebenfalls mit weiteren Apps "
+"und Geräten"
 
 #  python-format
 #: templates/sync_apps_detail.html:122
+#, python-format
 msgid ""
 "Your %(app1_title)s contacts or %(app2_title)s contacts can also easily & "
 "securely synced with countless other apps and devices like these."
 msgstr ""
-"Deine %(app1_title)s oder %(app2_title)s Kontakte kannst du ebenfalls einfach & sicher mit unzähligen Apps und Geräten wie diesen "
-"synchronisieren."
+"Deine %(app1_title)s oder %(app2_title)s Kontakte kannst du ebenfalls "
+"einfach & sicher mit unzähligen Apps und Geräten wie diesen synchronisieren."
 
 #: templates/sync_apps_detail.html:147
+#, python-format
 msgid "About %(app1_title)s"
 msgstr "Über %(app1_title)s"
 
 #: templates/sync_apps_detail.html:156
+#, python-format
 msgid "About %(app2_title)s"
 msgstr "Über %(app2_title)s"
 
