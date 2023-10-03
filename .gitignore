@@ -56,3 +56,4 @@ venv
 settings.py
 *.sql
 *.dump
+staticfiles
