@@ -7,4 +7,4 @@ django-admin compilemessages
 python3 manage.py collectstatic --noinput
 
 # Start gunicorn web server
-gunicorn --limit-request-line=0 --limit-request-fields=32768 --limit-request-field_size=0 --log-level=debug --workers=3 --timeout=600 --graceful-timeout=60 --keep-alive=60 --bind 127.0.0.1:8000 webapp.wsgi
+gunicorn --limit-request-line=0 --limit-request-fields=32768 --limit-request-field_size=0 --log-level=debug --workers=3 --timeout=600 --graceful-timeout=60 --keep-alive=60 --bind 10.0.0.5:8000 webapp.wsgi
