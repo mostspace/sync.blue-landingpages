@@ -29,6 +29,8 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+BASE_URL = 'https://www.sync.blue'
+
 
 # Application definition
 
