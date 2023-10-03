@@ -79,3 +79,8 @@ h6 {
     padding-left: 15px;
     padding-right: 15px;
 }
+
+.navbar .nav-item {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
