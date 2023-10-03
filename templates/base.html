@@ -3,183 +3,55 @@
 
 <!doctype html>
 <html lang="{{ LANGUAGE_CODE }}">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- TODO -->
-    <!-- <link rel=“canonical“ href=““/> -->
-
-    <meta name="description" content="{% block meta-description %}{% trans "Synchronize your contacts seamlessly across countless apps and devices with sync.blue®." %} {% trans "Try for free now." %}{% endblock %}">
+    <meta name="description" content="{% block meta-description %}{% trans "Synchronize your contacts seamlessly across countless apps and devices with sync.blue®. Try for free now." %}{% endblock %}">
     <meta name="keywords" content="sync, {% trans "synchronize" %}, {% trans "contacts" %}, tool, {% trans "devices" %}">
-
     <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-M71HRN0VK2"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
-        
-        function gtag(){
-            dataLayer.push(arguments);
-        }
-        
+        function gtag(){ dataLayer.push(arguments); }
         gtag('js', new Date());
         gtag('config', 'G-M71HRN0VK2', { 'debug_mode':true });
         gtag('event', 'page_view', { 'referrer': document.referrer });
-
     </script>
-
-    <!-- 
-        DO NOT REMOVE THIS COMMENT to keep AMPRenderer working 
-        <script src="https://cdn.ampproject.org/v0.js"></script> 
-    -->
     <script async src="/static/js/amp_v0.js"></script>
-
     <link href="/static/css/bootstrap_5.1.0.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap">
-
     <title>{% block title %}{% trans "Sync contacts with countless apps and devices" %}{% endblock %}</title>
-    <style>
-        body {
-            font-family: 'Titillium Web', sans-serif;
-            color: #00026a;
-
-            background-color: #fff;
-            background-image: url(/static/img/bg_splash.webp);
-            background-repeat: no-repeat;
-            background-size: contain;
-            background-position: top 200px left 0px;
-            padding-left: 10%;
-            padding-right: 10%;
-        }
-
-        .common-card {
-            box-shadow: 0 1px 12px rgba(0,2,106,.2);
-            border-radius: 20px;
-            background: white;
-        }
-        
-        .app-card {
-            min-height: 425px;
-        }
-        
-        .logo-card {
-            height: 150px;
-            width: 150px;
-        }
-        
-        .general-advantage-card {
-            min-height: 250px;
-            padding: 5px;
-        }
-        
-        h1 {
-            font-family: 'PT Sans', sans-serif;
-            font-weight: bold;
-        }
-
-        h5.card-title {
-            font-family: 'PT Sans', sans-serif;
-            font-weight: bold;
-        }
-
-        h6 {
-            font-family: 'PT Sans', sans-serif;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .footer-text {
-            font-size: 12px;
-        }
-
-        .navbar .nav-item .nav-link {
-            color: #00026a !important;
-        }
-
-        .navbar .nav-item .nav-link:hover {
-            color: #0288fc !important;
-        }
-
-        .page-container {
-            max-width: 1100px;
-            margin: 15px auto;
-        }
-        
-        .btn-highlight {
-            display: inline-flex;
-            align-items: center;
-            background-color: #007bff;
-            color: #ffffff;
-            border-radius: 25px;
-            padding: 5px 15px;
-            text-decoration: none;
-        }
-
-        .btn-highlight:hover {
-            color: #ffffff;
-            background-color: #0056b3;
-        }
-        
-        /* Center the logo vertically */
-        .navbar a img {
-            vertical-align: middle;
-        }
-
-    </style>
-
-	<script async defer id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=04b7b5cb-ceac-4523-bad0-65bad5fb64c1"> </script>
-
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script async defer id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=04b7b5cb-ceac-4523-bad0-65bad5fb64c1"></script>
 </head>
+
 <body>
-
     <div class="page-container">
-       
-        <nav class="navbar navbar-expand-lg navbar-light d-flex align-items-center justify-content-between">
+        <nav class="navbar navbar-expand-lg navbar-light">
             <div class="container-fluid">
-
-                <!-- Navbar links -->
-                <div class="order-0">
-                    <a href="/">
-                        <img src="/static/img/sync-blue-logo.webp" alt="sync.blue logo" height="35px" width="219.54px"/>
-                    </a>
-                </div>
-
-                <div class="collapse navbar-collapse order-1" id="navbarNav">
-                    <ul class="navbar-nav d-flex align-items-center me-auto flex-grow-1 text-center">
-                        <li class="nav-item flex-grow-1">
-                            <a class="nav-link" href="/apps/">{% trans "Compatible apps" %}</a>
-                        </li>
-                        <li class="nav-item flex-grow-1">
-                            <a class="nav-link" href="https://www.sync.blue/preise/">{% trans "Price" %}</a>
-                        </li>
-                        <li class="nav-item flex-grow-1">
-                            <a class="nav-link" href="https://help.sync.blue/hc/">{% trans "Help" %}</a>
-                        </li>
-                        <li class="nav-item flex-grow-1">
-                            <a class="nav-link" href="https://app.sync.blue/auth/login/">{% trans "Login" %}</a>
-                        </li>
+                <a href="/" class="order-0">
+                    <img src="/static/img/sync-blue-logo.webp" alt="sync.blue logo" height="35px">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                  </button>
+                <div class="collapse navbar-collapse" id="navbar-content">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="/apps/">{% trans "Compatible apps" %}</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.sync.blue/preise/">{% trans "Price" %}</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://help.sync.blue/hc/">{% trans "Help" %}</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://app.sync.blue/auth/login/">{% trans "Login" %}</a></li>
                     </ul>
-
-                    <div class="d-flex align-items-center justify-content-center">
+                    <div style="">
                         <a class="btn-highlight" href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023">{% trans "Try for free" %}</a>
                     </div>
                 </div>
-
-                <!-- Toggler/collapsibe Button -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
             </div>
         </nav>    
-
         {% block content %}{% endblock %}
-
     </div>
-
     <footer class="mt-5 pt-4 pb-3 footer-text">
         <div class="container">
             <div class="row">
@@ -230,15 +102,10 @@
                     </ul>
                 </div>
             </div>
-
-            <div class="row mt-4">
-                <div class="col text-center">
-                    <p>&copy; sync.blue®. {% trans "All Rights Reserved." %} {% trans "All details are given without warranty." %}</p>
-                </div>
-            </div>
         </div>
     </footer>
-
     <script src="/static/js/bootstrap_5.1.0.bundle.min.js"></script>
+        
 </body>
+
 </html>

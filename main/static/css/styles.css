@@ -72,12 +72,3 @@ h6 {
     color: #ffffff;
     background-color: #0056b3;
 }
-
-.navbar a img {
-    vertical-align: middle;
-}
-
-.navbar-toggler,
-.navbar a {
-    flex-shrink: 0;
-}
