@@ -1,6 +1,8 @@
 #!/bin/bash
 git pull
 
+source venv/bin/activate
+
 python3.11 manage.py migrate
 python3.11 manage.py collectstatic --noinput
 python3.11 manage.py compilemessages
