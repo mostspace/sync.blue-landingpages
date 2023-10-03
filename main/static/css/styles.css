@@ -72,3 +72,10 @@ h6 {
     color: #ffffff;
     background-color: #0056b3;
 }
+
+.navbar-nav {
+    flex: 1;
+    justify-content: space-between;
+    padding-left: 15px;
+    padding-right: 15px;
+}
