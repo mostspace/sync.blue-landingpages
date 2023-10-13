@@ -72,7 +72,7 @@ def sync_apps_detail(request, slug1, slug2):
     sync_general_advantages = SyncGeneralAdvantage.objects.filter(app1=app_a, app2=app_b)
 
     sync_use_cases = SyncUseCase.objects.filter(app1=app_a, app2=app_b)
-    
+
     apps = App.objects.all().order_by('title')
 
     # Continue with your original logic
