@@ -26,6 +26,7 @@ class Command(BaseCommand):
         parser.add_argument(
             '-c', '--check-links',
             action='store_true',
+            default=True,
             help='Check and create links between apps and sync use cases',
         )
 
