@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-03 10:34+0000\n"
+"POT-Creation-Date: 2023-11-22 14:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -93,7 +93,7 @@ msgstr ""
 "%(app_title)s Kontakte mit unzähligen anderen Apps und Geräten. Keine "
 "Kreditkarte erforderlich."
 
-#: templates/app_detail.html:73 templates/base.html:48 templates/base.html:97
+#: templates/app_detail.html:73 templates/base.html:49 templates/base.html:98
 #: templates/sync_apps_detail.html:86
 msgid "Try for free"
 msgstr "Kostenlos testen"
@@ -180,31 +180,31 @@ msgstr "Kontakte"
 msgid "devices"
 msgstr "Geräte"
 
-#: templates/base.html:25
+#: templates/base.html:26
 msgid "Sync contacts with countless apps and devices"
 msgstr "Kontakte synchronisieren mit unzähligen Apps und Geräten"
 
-#: templates/base.html:42
+#: templates/base.html:43
 msgid "Compatible apps"
 msgstr "Kompatible Apps"
 
-#: templates/base.html:43
+#: templates/base.html:44
 msgid "Price"
 msgstr "Preise"
 
-#: templates/base.html:44 templates/base.html:101
-msgid "Help"
-msgstr "Hilfe"
-
 #: templates/base.html:45
+msgid "Contact"
+msgstr "Kontakt"
+
+#: templates/base.html:46
 msgid "Login"
 msgstr ""
 
-#: templates/base.html:59
+#: templates/base.html:60
 msgid "About sync.blue®"
 msgstr "Über sync.blue®"
 
-#: templates/base.html:60
+#: templates/base.html:61
 msgid ""
 "Synchronize your contacts seamlessly across multiple platforms and devices "
 "with sync.blue®."
@@ -212,33 +212,37 @@ msgstr ""
 "Synchronisiere Kontakte nahtlos zwischen unzähligen Apps und Geräten mit "
 "sync.blue®."
 
-#: templates/base.html:62
+#: templates/base.html:63
 msgid "Advantages"
 msgstr "Vorteile"
 
-#: templates/base.html:73
+#: templates/base.html:74
 msgid "Use cases"
 msgstr "Nutzen"
 
-#: templates/base.html:84
+#: templates/base.html:85
 msgid "Compatible apps and devices"
 msgstr "Kompatible Apps und Geräte"
 
-#: templates/base.html:95
+#: templates/base.html:96
 msgid "Useful links"
 msgstr "Nützliche Links"
 
-#: templates/base.html:98
+#: templates/base.html:99
 msgid "Imprint"
 msgstr "Impressum"
 
-#: templates/base.html:99
+#: templates/base.html:100
 msgid "Terms of Service"
 msgstr "AVB"
 
-#: templates/base.html:100
+#: templates/base.html:101
 msgid "Privacy Policy"
 msgstr "Datenschutz"
+
+#: templates/base.html:102
+msgid "Help"
+msgstr "Hilfe"
 
 #: templates/sync_apps_detail.html:6
 #, python-format
@@ -315,12 +319,13 @@ msgstr ""
 
 #  python-format
 #: templates/sync_apps_detail.html:118
+#, python-format
 msgid ""
 "Sync %(app1_title)s or %(app2_title)s contacts also with these other apps "
 "and devices"
 msgstr ""
-"Synchronisiere %(app1_title)s oder %(app2_title)s Kontakte ebenfalls mit weiteren Apps "
-"und Geräten"
+"Synchronisiere %(app1_title)s oder %(app2_title)s Kontakte ebenfalls mit "
+"weiteren Apps und Geräten"
 
 #  python-format
 #: templates/sync_apps_detail.html:122
@@ -342,14 +347,14 @@ msgstr "Über %(app1_title)s"
 msgid "About %(app2_title)s"
 msgstr "Über %(app2_title)s"
 
-#: webapp/settings.example.py:158 webapp/settings.example.py:322
-#: webapp/settings.py:163 webapp/settings_tests.py:150
+#: webapp/settings.example.py:161 webapp/settings.example.py:325
+#: webapp/settings.py:165 webapp/settings_tests.py:150
 #: webapp/settings_tests.py:314
 msgid "English"
 msgstr "Englisch"
 
-#: webapp/settings.example.py:159 webapp/settings.example.py:323
-#: webapp/settings.py:164 webapp/settings_tests.py:151
+#: webapp/settings.example.py:162 webapp/settings.example.py:326
+#: webapp/settings.py:166 webapp/settings_tests.py:151
 #: webapp/settings_tests.py:315
 msgid "German"
 msgstr "Deutsch"
