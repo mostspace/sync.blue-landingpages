@@ -23,7 +23,7 @@ class Command(BaseCommand):
 
     def get_description(self, app1_title, app2_title, advantages_string, language_name):
         openai.api_key = settings.OPENAI_API_KEY
-        prompt_content = f"Provide a description what a contact sync between {app1_title} and {app2_title} has for advantages like: {advantages_string}. Max. 4 sentences. All text results in {language} language. "
+        prompt_content = f"Provide a description what a contact sync between {app1_title} and {app2_title} has for advantages like: {advantages_string}. Max. 4 sentences. All text results in {language_name} language. "
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         response = openai.ChatCompletion.create(
