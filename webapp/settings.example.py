@@ -266,10 +266,10 @@ WSGI_APPLICATION = 'webapp.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'sblandingpages2023',
-        'USER' : 'sblandingpages2023',
-        'PASSWORD' : 'XXX',
-        'HOST' : 'localhost',
+        'NAME': os.getenv('DATABASE_NAME'),
+        'USER' : os.getenv('DATABASE_USER'),
+        'PASSWORD' : os.getenv('DATABASE_PASSWORD'),
+        'HOST' : os.getenv('DATABASE_HOST'),
         'PORT' : '5432',
     }
 }
