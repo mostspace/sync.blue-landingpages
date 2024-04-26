@@ -1,7 +1,8 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
 
-from .models import App, UseCase, GeneralAdvantage, SyncDescription, SyncGeneralAdvantage, SyncUseCase
+from .models import App, SyncCombinationAllowed, UseCase, GeneralAdvantage, \
+    SyncDescription, SyncGeneralAdvantage, SyncUseCase
 
 
 apps = App.objects.all().order_by('title')
@@ -37,10 +38,25 @@ def app_detail(request, slug):
     related_app_links = []
     for related_app in related_apps:
         if current_app.id < related_app.id:
-            link = f"/{request.LANGUAGE_CODE}/sync/{current_app.slug}/{related_app.slug}/"
+            app1 = current_app
+            app2 = related_app
         else:
-            link = f"/{request.LANGUAGE_CODE}/sync/{related_app.slug}/{current_app.slug}/"
+            app1 = related_app
+            app2 = current_app
+            # Check if site allowed
+        syncCombinationAllowed = SyncCombinationAllowed.objects.all().filter(
+            app1=app1, app2=app2)
+        if syncCombinationAllowed:
+            link = f"/{request.LANGUAGE_CODE}/sync/{app1.slug}/{app2.slug}/"
+        else:
+            link = f"/{request.LANGUAGE_CODE}/app/{related_app.slug}/"
         related_app_links.append({'app': related_app, 'link': link})
+
+    sync_descriptions = SyncDescription.objects.all().filter(app1=app1)
+    sync_descriptions_texts = {}
+    for sync_description in sync_descriptions:
+        sync_descriptions_texts[
+            sync_description.app2.slug] = sync_description.description
 
     return render(
         request,
@@ -51,7 +67,8 @@ def app_detail(request, slug):
             'related_app_links': related_app_links,
             'apps': apps,
             'use_cases': use_cases,
-            'general_advantages': general_advantages
+            'general_advantages': general_advantages,
+            'sync_descriptions': sync_descriptions_texts
         }
     )
 
@@ -64,6 +81,11 @@ def sync_apps_detail(request, slug1, slug2):
     if app_a.id > app_b.id:
         # Redirect to the URL with the apps in the correct order
         return redirect('sync_apps_detail', slug1=app_b.slug, slug2=app_a.slug, permanent=True)
+
+    syncCombinationAllowed = SyncCombinationAllowed.objects.all().filter(
+        app1=app_a, app2=app_b)
+    if not syncCombinationAllowed:
+        return redirect('app_detail', slug=app_a.slug, permanent=True)
 
     sync_description = SyncDescription.objects.filter(app1=app_a, app2=app_b).first()
     description_text = sync_description.description if sync_description else ""
