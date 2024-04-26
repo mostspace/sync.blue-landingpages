@@ -24,3 +24,26 @@ pipelines:
             - pip install --upgrade pip
             - pip install -r requirements.txt
             - python manage.py test -v3 --settings=webapp.settings_tests
+  branches:
+    main:
+    - step:
+        name: Build and push Docker image
+        script:
+          - export DOCKER_BUILDKIT=1
+          - echo "Building Docker image..."
+          - docker build -t phonebridge/sb-landingpages-2023:$BITBUCKET_BUILD_NUMBER .
+          - echo "Pushing to Docker Hub..."
+          - docker login --username $DOCKER_USERNAME --password $DOCKER_PASSWORD
+          - docker push phonebridge/sb-landingpages-2023:$BITBUCKET_BUILD_NUMBER
+        services:
+          - docker
+    - step:
+        name: Deploy to Kubernetes
+        deployment: production
+        script:
+          - echo "Deploying to Kubernetes..."
+          - sed -i 's|{{BITBUCKET_BUILD_NUMBER}}|'"$BITBUCKET_BUILD_NUMBER"'|g' kubernetes.yaml
+          - pipe: atlassian/kubectl-run:1.1.0
+            variables:
+              KUBE_CONFIG: $KUBE_CONFIG
+              KUBECTL_COMMAND: 'apply -f kubernetes.yaml'
