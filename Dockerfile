@@ -22,4 +22,4 @@ RUN python manage.py compilemessages
 
 EXPOSE 8000
 
-CMD ["gunicorn", "--limit-request-line=0", "--limit-request-fields=32768", "--limit-request-field_size=0", "--log-level=debug" ,"--workers=3", "--timeout=600", "--graceful-timeout=60", "--keep-alive=60", "--bind=0.0.0.0:8000", "directory.wsgi"]
+CMD ["gunicorn", "--limit-request-line=0", "--limit-request-fields=32768", "--limit-request-field_size=0", "--log-level=debug" ,"--workers=3", "--timeout=600", "--graceful-timeout=60", "--keep-alive=60", "--bind=0.0.0.0:8000", "webapp.wsgi"]
