@@ -199,7 +199,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-85+$9-y#7!8mhs#+gtoii)-)*rz@*l$azyslc_(-z5k)_(10k4'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 # Application definition
 
