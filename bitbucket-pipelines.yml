@@ -27,17 +27,6 @@ pipelines:
   branches:
     main:
     - step:
-        name: Build and push Docker image (Static files)
-        script:
-          - export DOCKER_BUILDKIT=1
-          - echo "Building Docker image..."
-          - docker build -f Dockerfile_static -t phonebridge/sb-landingpages-2023-static:$BITBUCKET_BUILD_NUMBER .
-          - echo "Pushing to Docker Hub..."
-          - docker login --username $DOCKER_USERNAME --password $DOCKER_PASSWORD
-          - docker push phonebridge/sb-landingpages-2023-static:$BITBUCKET_BUILD_NUMBER
-        services:
-          - docker
-    - step:
         name: Build and push Docker image (Django)
         script:
           - export DOCKER_BUILDKIT=1
@@ -46,6 +35,19 @@ pipelines:
           - echo "Pushing to Docker Hub..."
           - docker login --username $DOCKER_USERNAME --password $DOCKER_PASSWORD
           - docker push phonebridge/sb-landingpages-2023:$BITBUCKET_BUILD_NUMBER
+        artifacts:
+          - staticfiles/**
+        services:
+          - docker
+    - step:
+        name: Build and push Docker image (Static files)
+        script:
+          - export DOCKER_BUILDKIT=1
+          - echo "Building Docker image..."
+          - docker build -f Dockerfile_static -t phonebridge/sb-landingpages-2023-static:$BITBUCKET_BUILD_NUMBER .
+          - echo "Pushing to Docker Hub..."
+          - docker login --username $DOCKER_USERNAME --password $DOCKER_PASSWORD
+          - docker push phonebridge/sb-landingpages-2023-static:$BITBUCKET_BUILD_NUMBER
         services:
           - docker
     - step:
