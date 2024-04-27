@@ -183,7 +183,7 @@ spec:
     spec:
       containers:
       - name: sb-landingpages-2023-static
-        image: phonebridge/sb-landingpages-2023-static:$BITBUCKET_BUILD_NUMBER
+        image: phonebridge/sb-landingpages-2023-static:{{BITBUCKET_BUILD_NUMBER}}
         ports:
         - containerPort: 80
       imagePullSecrets:
