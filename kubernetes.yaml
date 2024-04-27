@@ -122,17 +122,6 @@ spec:
   type: ClusterIP
 ---
 apiVersion: v1
-kind: Service
-metadata:
-  name: sb-landingpages-2023-static-service
-spec:
-  ports:
-  - port: 80
-  selector:
-    app: sb-landingpages-2023-static
-  type: ClusterIP
----
-apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: sb-landingpages-2023-db-pvc
@@ -199,3 +188,14 @@ spec:
         - containerPort: 80
       imagePullSecrets:
       - name: phonebridgedockerhubsecret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sb-landingpages-2023-static-service
+spec:
+  ports:
+  - port: 80
+  selector:
+    app: sb-landingpages-2023-static
+  type: ClusterIP

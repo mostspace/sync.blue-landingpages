@@ -35,6 +35,13 @@ pipelines:
           - echo "Pushing to Docker Hub..."
           - docker login --username $DOCKER_USERNAME --password $DOCKER_PASSWORD
           - docker push phonebridge/sb-landingpages-2023:$BITBUCKET_BUILD_NUMBER
+
+          # Start a container from the built image to access the static files
+          - docker run --name temp-container phonebridge/sb-landingpages-2023:$BITBUCKET_BUILD_NUMBER sleep 10
+          # Copy the static files from the container to the Bitbucket pipeline's current working directory
+          - docker cp temp-container:/app/staticfiles ./staticfiles
+          # Cleanup the container
+          - docker rm -f temp-container
         artifacts:
           - staticfiles/**
         services:
