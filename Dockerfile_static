@@ -2,4 +2,4 @@ FROM --platform=linux/amd64 nginx
 
 COPY staticfiles /usr/share/nginx/html
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/sites-enabled/sb-landingpages-2023-static
