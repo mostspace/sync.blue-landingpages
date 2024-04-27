@@ -58,3 +58,4 @@ settings.py
 *.dump
 staticfiles
 .gitconfig
+kubernetes_secrets.env
