@@ -1,5 +1,6 @@
 from django.contrib import admin
-from .models import App, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, SyncDescription, SyncGeneralAdvantage, SyncUseCase
+from .models import App, SyncCombinationAllowed, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, \
+    SyncDescription, SyncGeneralAdvantage, SyncUseCase
 
 
 @admin.register(App)
@@ -45,3 +46,8 @@ class SyncDescriptionAdmin(admin.ModelAdmin):
 class SyncUseCaseAdmin(admin.ModelAdmin):
     list_display = ['app1', 'app2', 'use_case']
     exclude = ['description']
+
+
+@admin.register(SyncCombinationAllowed)
+class SyncCombinationAllowedAdmin(admin.ModelAdmin):
+    list_display = ['app1', 'app2']

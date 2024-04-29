@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 
 {% load i18n %}
+{% load utils %}
+
 
 {% block title %}
 {% blocktrans with app_title=app.title %}Sync {{ app_title }} contacts easily & securely{% endblocktrans %}
@@ -118,14 +120,22 @@
             {% for related in related_app_links %}
                 <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex justify-content-center">
                     <div class="common-card d-flex flex-column h-100">
-                        <a href="/{{ LANGUAGE_CODE}}/sync/{{app.slug}}/{{ related.app.slug }}/" class="d-flex justify-content-center align-items-center">
+                        <a href="{{ related.link }}" class="d-flex justify-content-center align-items-center">
                             <div style="height: 100px; width: 100px; display: flex; justify-content: center; align-items: center; margin-top: 15px; margin-bottom: 15px;">
                                 <amp-img src="{{ related.app.logo.url }}" class="card-img-top" alt="{% trans 'Sync contacts between' %} {{ app.title }} {%trans "and " %} {{ related.app.title }}" width="100px" height="100px" layout="responsive"></amp-img>
                             </div>
                         </a>
                         <div class="card-body">
-                            <h5 class="card-title">{{ related.app.title }}</h5>
-                            <p class="card-text flex-grow-1">{{ related.app.short_description }}</p>
+                            <h5 class="card-title">
+                                {% blocktrans with app1_title=app.title app2_title=related.app.title %}Sync {{ app1_title }} contacts with {{ app2_title }} seamlessly{% endblocktrans %}
+                            </h5>
+                            {% with description=sync_descriptions|get_by_key:related.app.slug %}
+                                    {% if description %}
+                                        <p>{{ description }}</p>
+                                    {% else %}
+                                        <p class="card-text flex-grow-1">{{ related.app.short_description }}</p>
+                                    {% endif %}
+                                {% endwith %}
                         </div>
                     </div>
                 </div>
