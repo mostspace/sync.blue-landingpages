@@ -15,7 +15,7 @@
 <br/>
 <div class="container mt-5">
 
-    <div class="row d-flex align-items-center justify-content-center flex-nowrap" style="max-height: 100px;">
+    <div class="row d-flex align-items-center justify-content-center flex-nowrap" style="max-height: 30px;">
         <div id="1" class="col-auto mb-4 d-flex justify-content-end align-items-center">
             <div id="2" class="common-card logo-card d-flex justify-content-center align-items-center m-auto" style="max-width: 100px; max-height: 100px;">
                 <a href="../../../app/{{ app1.slug }}/">
@@ -45,7 +45,13 @@
         <p>
             {{ sync_description|safe }}
         </p>
+
+        <p>
+            <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
+        </p>
+
     </div>
+
 
     <h2 class="mt-5 text-center">
         {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} and {{ app2_title }} to your advantage{% endblocktrans %}
