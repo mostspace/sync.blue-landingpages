@@ -39,6 +39,7 @@ class SyncGeneralAdvantageAdmin(admin.ModelAdmin):
 
 @admin.register(SyncDescription)
 class SyncDescriptionAdmin(admin.ModelAdmin):
+    list_display = ['app1', 'app2']
     exclude = ['description']
 
 

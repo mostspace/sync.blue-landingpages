@@ -166,3 +166,36 @@ spec:
             kubernetes.io/os: linux
           imagePullSecrets:
           - name: phonebridgedockerhubsecret
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sb-landingpages-2023-static
+spec:
+  selector:
+    matchLabels:
+      app: sb-landingpages-2023-static
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: sb-landingpages-2023-static
+    spec:
+      containers:
+      - name: sb-landingpages-2023-static
+        image: phonebridge/sb-landingpages-2023-static:{{BITBUCKET_BUILD_NUMBER}}
+        ports:
+        - containerPort: 80
+      imagePullSecrets:
+      - name: phonebridgedockerhubsecret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sb-landingpages-2023-static-service
+spec:
+  ports:
+  - port: 80
+  selector:
+    app: sb-landingpages-2023-static
+  type: ClusterIP
