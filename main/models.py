@@ -93,13 +93,16 @@ class AppGeneralAdvantage(models.Model):
 
 
 class SyncDescription(models.Model):
-    app1 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_descriptions_as_app1')
-    app2 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_descriptions_as_app2')
+    app1 = models.ForeignKey('App', on_delete=models.CASCADE,
+                             related_name='sync_descriptions_as_app1')
+    app2 = models.ForeignKey('App', on_delete=models.CASCADE,
+                             related_name='sync_descriptions_as_app2')
     description = models.TextField(blank=True, default='')
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=['app1', 'app2'], name='unique_syncdescription_combination')
+            models.UniqueConstraint(fields=['app1', 'app2'],
+                                    name='unique_syncdescription_combination')
         ]
 
     def save(self, *args, **kwargs):
@@ -111,14 +114,20 @@ class SyncDescription(models.Model):
 
 
 class SyncGeneralAdvantage(models.Model):
-    app1 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_advantages_as_app1')
-    app2 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_advantages_as_app2')
-    general_advantage = models.ForeignKey(GeneralAdvantage, on_delete=models.CASCADE, blank=True, null=True)
+    app1 = models.ForeignKey('App', on_delete=models.CASCADE,
+                             related_name='sync_advantages_as_app1')
+    app2 = models.ForeignKey('App', on_delete=models.CASCADE,
+                             related_name='sync_advantages_as_app2')
+    general_advantage = models.ForeignKey(GeneralAdvantage,
+                                          on_delete=models.CASCADE, blank=True,
+                                          null=True)
     description = models.TextField(blank=True, default='')
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=['app1', 'app2', 'general_advantage'], name='unique_syncgeneraladvantage_combination')
+            models.UniqueConstraint(
+                fields=['app1', 'app2', 'general_advantage'],
+                name='unique_syncgeneraladvantage_combination')
         ]
 
     def save(self, *args, **kwargs):
@@ -130,14 +139,18 @@ class SyncGeneralAdvantage(models.Model):
 
 
 class SyncUseCase(models.Model):
-    app1 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_usecases_as_app1')
-    app2 = models.ForeignKey('App', on_delete=models.CASCADE, related_name='sync_usecasess_as_app2')
-    use_case = models.ForeignKey(UseCase, on_delete=models.CASCADE, blank=True, null=True)
+    app1 = models.ForeignKey('App', on_delete=models.CASCADE,
+                             related_name='sync_usecases_as_app1')
+    app2 = models.ForeignKey('App', on_delete=models.CASCADE,
+                             related_name='sync_usecasess_as_app2')
+    use_case = models.ForeignKey(UseCase, on_delete=models.CASCADE, blank=True,
+                                 null=True)
     description = models.TextField(blank=True, default='')
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=['app1', 'app2', 'use_case'], name='unique_syncusecase_combination')
+            models.UniqueConstraint(fields=['app1', 'app2', 'use_case'],
+                                    name='unique_syncusecase_combination')
         ]
 
     def save(self, *args, **kwargs):
@@ -146,3 +159,10 @@ class SyncUseCase(models.Model):
             self.app1, self.app2 = self.app2, self.app1
 
         super(SyncUseCase, self).save(*args, **kwargs)
+
+
+class SyncCombinationAllowed(models.Model):
+    app1 = models.ForeignKey('App', on_delete=models.CASCADE,
+                             related_name='sync_combination_allowed_app1')
+    app2 = models.ForeignKey('App', on_delete=models.CASCADE,
+                             related_name='sync_combination_allowed_app2')

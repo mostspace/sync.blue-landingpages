@@ -1,6 +1,6 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
-from main.models import App
+from main.models import App, SyncCombinationAllowed
 
 
 class StaticViewSitemap(Sitemap):
@@ -33,8 +33,11 @@ class SyncAppsDetailViewSitemap(Sitemap):
     protocol = "https"
 
     def items(self):
-        apps = App.objects.all()
-        return [(app1, app2) for app1 in apps for app2 in apps if app1.id < app2.id]
+        syncCombinationAllowed = SyncCombinationAllowed.objects.all()
+        obj = []
+        for combination in syncCombinationAllowed:
+            obj.append((combination.app1, combination.app2))
+        return obj
 
     def location(self, obj):
         app1, app2 = obj
