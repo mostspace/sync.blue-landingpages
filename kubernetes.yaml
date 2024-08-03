@@ -230,6 +230,13 @@ spec:
         image: phonebridge/sb-landingpages-2023-static:{{BITBUCKET_BUILD_NUMBER}}
         ports:
         - containerPort: 80
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "1m"
+          limits:
+            memory: "256Mi"
+            cpu: "3m"
       imagePullSecrets:
       - name: phonebridgedockerhubsecret
 ---
