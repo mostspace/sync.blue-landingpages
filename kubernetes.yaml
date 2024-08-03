@@ -107,6 +107,17 @@ spec:
                 value: www.sync.blue
           initialDelaySeconds: 30
           periodSeconds: 5
+        startupProbe:
+          httpGet:
+            path: /en/sblpadmin/login/
+            port: 8000
+            httpHeaders:
+              - name: Host
+                value: www.sync.blue
+          initialDelaySeconds: 60
+          failureThreshold: 10
+          periodSeconds: 10
+          timeoutSeconds: 20
         env:
         - name: DJANGO_SETTINGS_MODULE
           value: webapp.settings
