@@ -32,6 +32,23 @@ spec:
         volumeMounts:
         - name: postgres-storage
           mountPath: /var/lib/postgresql/data
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "25m"
+          limits:
+            memory: "1024Mi"
+            cpu: "75m"
+        livenessProbe:
+          exec:
+            command:
+              - sh
+              - -c
+              - pg_isready -U sblandingpages2023 -d sblandingpages2023
+        # startupProbe does not make sense with RWO PVC
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          failureThreshold: 3
       volumes:
       - name: postgres-storage
         persistentVolumeClaim:
