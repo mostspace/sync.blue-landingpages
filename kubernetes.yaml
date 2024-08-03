@@ -58,7 +58,7 @@ spec:
   selector:
     matchLabels:
       app: sb-landingpages-2023-app
-  replicas: 1
+  replicas: 2
   template:
     metadata:
       labels:
