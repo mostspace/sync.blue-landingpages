@@ -237,6 +237,19 @@ spec:
           limits:
             memory: "256Mi"
             cpu: "3m"
+        livenessProbe:
+          httpGet:
+            path: /static/img/sync-blue-logo.webp
+            port: 80
+          initialDelaySeconds: 30
+          periodSeconds: 5
+        startupProbe:
+          httpGet:
+            path: /static/img/sync-blue-logo.webp
+            port: 80
+          initialDelaySeconds: 30
+          failureThreshold: 30
+          periodSeconds: 10
       imagePullSecrets:
       - name: phonebridgedockerhubsecret
 ---
