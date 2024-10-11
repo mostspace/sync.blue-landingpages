@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: sb-landingpages-2023-db
-        image: postgres:latest
+        image: postgres:16.4-bookworm
         env:
         - name: POSTGRES_DB
           value: sblandingpages2023
