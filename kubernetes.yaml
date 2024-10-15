@@ -35,10 +35,10 @@ spec:
         resources:
           requests:
             memory: "512Mi"
-            cpu: "50m"
+            cpu: "100m"
           limits:
             memory: "1024Mi"
-            cpu: "100m"
+            cpu: "200m"
         livenessProbe:
           exec:
             command:
@@ -111,10 +111,10 @@ spec:
         resources:
           requests:
             memory: "200Mi"
-            cpu: "50m"
+            cpu: "100m"
           limits:
             memory: "500Mi"
-            cpu: "150m"
+            cpu: "300m"
         livenessProbe:
           httpGet:
             path: /en/sblpadmin/login/
