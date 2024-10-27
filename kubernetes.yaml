@@ -34,11 +34,11 @@ spec:
           mountPath: /var/lib/postgresql/data
         resources:
           requests:
-            memory: "512Mi"
-            cpu: "100m"
-          limits:
             memory: "1024Mi"
             cpu: "200m"
+          limits:
+            memory: "4096Mi"
+            cpu: "400m"
         livenessProbe:
           exec:
             command:
