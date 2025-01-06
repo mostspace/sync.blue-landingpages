@@ -113,8 +113,8 @@ spec:
             memory: "200Mi"
             cpu: "100m"
           limits:
-            memory: "1024Mi"
-            cpu: "500m"
+            memory: "2048Mi"
+            cpu: "800m"
         livenessProbe:
           httpGet:
             path: /en/sblpadmin/login/
