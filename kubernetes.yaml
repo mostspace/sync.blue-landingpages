@@ -16,8 +16,8 @@ spec:
       - name: sb-landingpages-2023-db
         image: postgres:16.4-bookworm
         # For debug only:
-        command: ["sleep"]
-        args: ["infinity"]
+        #command: ["sleep"]
+        #args: ["infinity"]
         env:
         - name: POSTGRES_DB
           value: sblandingpages2023
