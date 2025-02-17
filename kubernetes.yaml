@@ -7,6 +7,11 @@ spec:
     matchLabels:
       app: sb-landingpages-2023-db
   replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
   template:
     metadata:
       labels:
