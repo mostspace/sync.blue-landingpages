@@ -7,20 +7,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{% block meta-description %}{% trans "Synchronize your contacts seamlessly across countless apps and devices with sync.blue®. Try for free now." %}{% endblock %}">
-    <meta name="keywords" content="sync, {% trans "synchronize" %}, {% trans "contacts" %}, tool, {% trans "devices" %}">
-    <link rel="canonical" href="{{ BASE_URL }}{{ request.path }}" />
+    <meta name="description" content="
+            {% block meta-description %}{% trans "Synchronize your contacts seamlessly across countless apps and devices with sync.blue®. Try for free now." %}{% endblock %}">
+    <meta name="keywords"
+          content="sync, {% trans "synchronize" %}, {% trans "contacts" %}, tool, {% trans "devices" %}">
+    <link rel="canonical" href="{{ BASE_URL }}{{ request.path }}"/>
     <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
     <script src="https://cookiechimp.com/widget/x4NtKgy.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-M71HRN0VK2"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
-        function gtag(){ dataLayer.push(arguments); }
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
         gtag('js', new Date());
-        gtag('config', 'G-M71HRN0VK2', { 'debug_mode':true });
-        gtag('event', 'page_view', { 'referrer': document.referrer });
+        gtag('config', 'G-M71HRN0VK2', {'debug_mode': true});
+        gtag('event', 'page_view', {'referrer': document.referrer});
     </script>
     <script async src="/static/js/amp_v0.js"></script>
+
+    <style>
+        .test-badge-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #fb8c00;
+            color: #ffffff;
+            padding: 15px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .test-badge-widget:hover {
+            background: #00026A;
+            color: #ffffff;
+            transform: translateY(-5px);
+        }
+
+        @keyframes jump {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+
+    <a href="https://www.sync.blue/demo-vereinbaren?mid=www-sb-hover-button-demo-vereinbaren" class="test-badge-widget"
+       target="_blank" id="jumping-badge"></a>
+
+    <script>
+        function setBadgeText() {
+            const badge = document.getElementById('jumping-badge');
+            const currentURL = window.location.href;
+
+            if (currentURL.includes('/microsoft-gal-iphone-sync-testen')) {
+                badge.style.display = 'none';
+                return;
+            }
+
+            if (currentURL.includes('/demo-vereinbaren')) {
+                badge.style.display = 'none';
+                return;
+            }
+
+            const regex = /\/en(?:\/|\b)/;
+            badge.textContent = regex.test(currentURL) ? 'Book demo' : 'Jetzt Demo vereinbaren';
+        }
+
+        function startJumpAnimation() {
+            const badge = document.getElementById('jumping-badge');
+            setInterval(() => {
+                badge.style.animation = 'jump 0.6s ease';
+                setTimeout(() => {
+                    badge.style.animation = '';
+                }, 600);
+            }, 3000);
+        }
+
+        window.onload = function () {
+            setBadgeText();
+            startJumpAnimation();
+        };
+    </script>
+
     <link href="/static/css/bootstrap_5.1.0.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/static/css2TitilliumWebwght400700swap.css">
     <link rel="stylesheet" href="/static/css2PTSanswght400700swap.css">
@@ -29,84 +108,92 @@
 </head>
 
 <body>
-    <div class="page-container">
-        <nav class="navbar navbar-expand-lg navbar-light">
-            <div class="container-fluid">
-                <a href="/" class="order-0">
-                    <img src="/static/img/sync-blue-logo.webp" alt="sync.blue logo" height="33px" width="222px" style="padding-right: 15px;">
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                  </button>
-                <div class="collapse navbar-collapse" id="navbar-content">
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item"><a class="nav-link" href="/apps/">{% trans "Compatible apps" %}</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://www.sync.blue/preise/">{% trans "Price" %}</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://www.sync.blue/kontakt/">{% trans "Contact" %}</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://app.sync.blue/auth/login/">{% trans "Login" %}</a></li>
-                    </ul>
-                    <div style="">
-                        <a class="btn-highlight" href="https://www.sync.blue/demo-vereinbaren/?mid=sb-landingpages-2023">{% trans "Book demo" %}</a>
-                    </div>
-                </div>
-            </div>
-        </nav>    
-        {% block content %}{% endblock %}
-    </div>
-    <footer class="mt-5 pt-4 pb-3 footer-text">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-3">
-                    <h6>{% trans "About sync.blue®" %}</h6>
-                    <p>{% trans "Synchronize your contacts seamlessly across multiple platforms and devices with sync.blue®." %}</p>
-                
-                    <h6>{% trans "Advantages" %}</h6>
-                    <ul>
-                        {% for general_advantage in general_advantages %}
-                            <li>
-                                {{ general_advantage.title }}
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-
-                <div class="col-md-3">
-                    <h6>{% trans "Use cases" %}</h6>
-                    <ul>
-                        {% for use_case in use_cases %}
-                            <li>
-                                {{ use_case.title }}
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-
-                <div class="col-md-3">
-                    <h6>{% trans "Compatible apps and devices" %}</h6>
-                    <ul>
-                        {% for app in apps %}
-                            <li>
-                                <a href="/{{LANGUAGE_CODE}}/app/{{ app.slug }}/">{{ app.title }}</a>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-
-                <div class="col-md-3">
-                    <h6>{% trans "Useful links" %}</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="https://www.sync.blue/demo-vereinbaren/?mid=sb-landingpages-2023"><b>{% trans "Book demo" %}</b></a></li>
-                        <li><a href="https://www.sync.blue/impressum/">{% trans "Imprint" %}</a></li>
-                        <li><a href="https://www.sync.blue/avb/">{% trans "Terms of Service" %}</a></li>
-                        <li><a href="https://www.sync.blue/datenschutz/">{% trans "Privacy Policy" %}</a></li>
-                        <li><a href="https://help.sync.blue/hc/">{% trans "Help" %}</a></li>
-                    </ul>
+<div class="page-container">
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a href="/" class="order-0">
+                <img src="/static/img/sync-blue-logo.webp" alt="sync.blue logo" height="33px" width="222px"
+                     style="padding-right: 15px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-content"
+                    aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbar-content">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/apps/">{% trans "Compatible apps" %}</a></li>
+                    <li class="nav-item"><a class="nav-link"
+                                            href="https://www.sync.blue/preise/">{% trans "Price" %}</a></li>
+                    <li class="nav-item"><a class="nav-link"
+                                            href="https://www.sync.blue/kontakt/">{% trans "Contact" %}</a></li>
+                    <li class="nav-item"><a class="nav-link"
+                                            href="https://app.sync.blue/auth/login/">{% trans "Login" %}</a></li>
+                </ul>
+                <div style="">
+                    <a class="btn-highlight"
+                       href="https://www.sync.blue/demo-vereinbaren/?mid=sb-landingpages-2023">{% trans "Book demo" %}</a>
                 </div>
             </div>
         </div>
-    </footer>
-    <script src="/static/js/bootstrap_5.1.0.bundle.min.js"></script>
-    <script src="https://sb-webapp-2021-static1.sync.blue/static/js/sbpui.js"></script>
+    </nav>
+    {% block content %}{% endblock %}
+</div>
+<footer class="mt-5 pt-4 pb-3 footer-text">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <h6>{% trans "About sync.blue®" %}</h6>
+                <p>{% trans "Synchronize your contacts seamlessly across multiple platforms and devices with sync.blue®." %}</p>
+
+                <h6>{% trans "Advantages" %}</h6>
+                <ul>
+                    {% for general_advantage in general_advantages %}
+                        <li>
+                            {{ general_advantage.title }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+                <h6>{% trans "Use cases" %}</h6>
+                <ul>
+                    {% for use_case in use_cases %}
+                        <li>
+                            {{ use_case.title }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+                <h6>{% trans "Compatible apps and devices" %}</h6>
+                <ul>
+                    {% for app in apps %}
+                        <li>
+                            <a href="/{{ LANGUAGE_CODE }}/app/{{ app.slug }}/">{{ app.title }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+                <h6>{% trans "Useful links" %}</h6>
+                <ul class="list-unstyled">
+                    <li>
+                        <a href="https://www.sync.blue/demo-vereinbaren/?mid=sb-landingpages-2023"><b>{% trans "Book demo" %}</b></a>
+                    </li>
+                    <li><a href="https://www.sync.blue/impressum/">{% trans "Imprint" %}</a></li>
+                    <li><a href="https://www.sync.blue/avb/">{% trans "Terms of Service" %}</a></li>
+                    <li><a href="https://www.sync.blue/datenschutz/">{% trans "Privacy Policy" %}</a></li>
+                    <li><a href="https://help.sync.blue/hc/">{% trans "Help" %}</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="/static/js/bootstrap_5.1.0.bundle.min.js"></script>
+<script src="https://sb-webapp-2021-static1.sync.blue/static/js/sbpui.js"></script>
 </body>
 
 </html>
