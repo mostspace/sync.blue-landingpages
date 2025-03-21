@@ -81,7 +81,7 @@ msgstr ""
 
 #: templates/app_detail.html:73 templates/base.html:49 templates/base.html:98
 #: templates/sync_apps_detail.html:86
-msgid "Try for free"
+msgid "Book demo"
 msgstr ""
 
 #: templates/app_detail.html:77

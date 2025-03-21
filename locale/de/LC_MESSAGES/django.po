@@ -95,8 +95,8 @@ msgstr ""
 
 #: templates/app_detail.html:73 templates/base.html:49 templates/base.html:98
 #: templates/sync_apps_detail.html:86
-msgid "Try for free"
-msgstr "Kostenlos testen"
+msgid "Book demo"
+msgstr "Demo vereinbaren"
 
 #: templates/app_detail.html:77
 #, python-format
