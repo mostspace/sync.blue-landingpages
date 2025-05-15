@@ -166,7 +166,6 @@ LOCALE_PATHS = [
     os.path.join(BASE_DIR, 'locale'),
 ]
 
-OPENAI_API_KEY = "XXX"
 OPENAI_GPT_MODEL = "gpt-4"
 OPENAI_BASE_PROMPT = "Do not address the reader directly, but rather describe in an informative, passive manner. Write sync.blue® exactly that way, with the ® symbol. Even write with a small s when it is the first word in a sentence."
 
@@ -327,7 +326,6 @@ LOCALE_PATHS = [
     os.path.join(BASE_DIR, 'locale'),
 ]
 
-OPENAI_API_KEY = "XXX"
 OPENAI_GPT_MODEL = "gpt-4"
 OPENAI_BASE_PROMPT = "Do not address the reader directly, but rather describe in an informative, passive manner. Write sync.blue® exactly that way, with the ® symbol. Even write with a small s when it is the first word in a sentence."
 

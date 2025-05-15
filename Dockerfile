@@ -9,8 +9,6 @@ RUN apt-get -y install gettext
 WORKDIR /app
 COPY . /app/
 
-COPY webapp/settings.example.py webapp/settings.py
-
 RUN pip install --upgrade pip
 RUN pip install -r requirements.txt
 
