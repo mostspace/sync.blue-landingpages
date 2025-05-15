@@ -166,3 +166,23 @@ class SyncCombinationAllowed(models.Model):
                              related_name='sync_combination_allowed_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='sync_combination_allowed_app2')
+
+
+class Feature(models.Model):
+    title = models.CharField(max_length=255)
+    icon = models.ImageField(
+        upload_to='static/img/features_icons/',
+        null=False,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.title
+
+class Combination(models.Model):
+    app1 = models.ForeignKey('App', on_delete=models.CASCADE,
+                                related_name='combinations_app1')
+    app2 = models.ForeignKey('App', on_delete=models.CASCADE,
+                                related_name='combinations_app2')
+    feature = models.ForeignKey('Feature', on_delete=models.CASCADE,
+                                related_name='combinations')
