@@ -25,9 +25,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-85+$9-y#7!8mhs#+gtoii)-)*rz@*l$azyslc_(-z5k)_(10k4'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = os.getenv('DEBUG') == 'True'
 
-ALLOWED_HOSTS = ['www.sync.blue', 'sb-landingpages-2023-2.sync.blue']
+ALLOWED_HOSTS = ['www.sync.blue', 'sb-landingpages-2023-2.sync.blue'] if not DEBUG else []
 CSRF_TRUSTED_ORIGINS = ['https://www.sync.blue']
 BASE_URL = 'https://www.sync.blue'
 
@@ -111,6 +111,13 @@ DATABASES = {
     }
 }
 
+if DEBUG:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/3.2/ref/settings/#auth-password-validators
