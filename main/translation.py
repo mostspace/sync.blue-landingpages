@@ -1,5 +1,5 @@
 from modeltranslation.translator import register, TranslationOptions
-from .models import App, UseCase, AppUseCase, Combination
+from .models import App, UseCase, AppUseCase, Combination, Feature
 from .models import GeneralAdvantage, AppGeneralAdvantage, SyncDescription, SyncGeneralAdvantage, SyncUseCase
 
 
@@ -45,3 +45,7 @@ class SyncUseCaseTranslationOptions(TranslationOptions):
 @register(Combination)
 class CombinationTranslationOptions(TranslationOptions):
     fields = ('description', 'title')
+
+@register(Feature)
+class FeatureTranslationOptions(TranslationOptions):
+    fields = ('title', )
