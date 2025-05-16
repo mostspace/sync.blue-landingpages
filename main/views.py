@@ -129,11 +129,11 @@ def combination_detail(request, slug1, slug2, slug3=None):
         {
             'app1': app_a,
             'app2': app_b,
+            'feature': feature,
             'sync_description': combination.description,
             'apps': App.objects.all().order_by('title'),
             'use_cases': use_cases,
             'general_advantages': general_advantages,
-            #'sync_general_advantages': sync_general_advantages,
             #'sync_use_cases': sync_use_cases,
         }
     )
