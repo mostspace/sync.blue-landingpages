@@ -44,4 +44,4 @@ class SyncUseCaseTranslationOptions(TranslationOptions):
 
 @register(Combination)
 class CombinationTranslationOptions(TranslationOptions):
-    fields = ('description',)
+    fields = ('description', 'title')

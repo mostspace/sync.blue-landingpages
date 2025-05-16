@@ -187,3 +187,4 @@ class Combination(models.Model):
     feature = models.ForeignKey('Feature', on_delete=models.CASCADE,
                                 related_name='combinations')
     description = models.TextField(blank=True, default='')
+    title = models.CharField(max_length=255, blank=True, default='')

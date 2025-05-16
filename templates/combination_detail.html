@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+{% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with {{ app2_title }} easily & securely{% endblocktrans %}
+{% endblock %}
+
+{% block meta-description %}
+{% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts easily & securely with {{ app2_title }} and countless apps and devices.{% endblocktrans %} {% trans "Try for free now." %}
+{% endblock %}
+
+{% block content %}
+<br/>
+<br/>
+<div class="container mt-5">
+
+    <div class="row d-flex align-items-center justify-content-center flex-nowrap" style="max-height: 30px;">
+        <div id="1" class="col-auto mb-4 d-flex justify-content-end align-items-center">
+            <div id="2" class="common-card logo-card d-flex justify-content-center align-items-center m-auto" style="max-width: 100px; max-height: 100px;">
+                <a href="../../../app/{{ app1.slug }}/">
+                    <img src="{{ app1.logo.url }}" class="card-img-top m-auto" alt="{{ app1.title }}" style="width: 75px; height: 75px;"/>
+                </a>
+            </div>
+        </div>
+    
+        <div class="col-auto mb-4 d-flex align-items-center justify-content-center" style="max-width: 100px; max-height: 100px; padding-left: 15px; padding-right: 15px;">
+            <span style="font-size: 5rem; line-height: 1; max-height: 100px;" class="m-auto">+</span>
+        </div>
+    
+        <div class="col-auto mb-4 d-flex justify-content-start align-items-center">
+            <div class="common-card logo-card d-flex justify-content-center align-items-center m-auto" style="max-width: 100px; max-height: 100px;">
+                <a href="../../../app/{{ app2.slug }}/">
+                    <img src="{{ app2.logo.url }}" class="card-img-top m-auto" alt="{{ app2.title }}" style="width: 75px; height: 75px;"/>
+                </a>
+            </div>
+        </div>
+    </div>    
+    
+    <h1 class="mt-5 text-center">
+        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with {{ app2_title }} seamlessly{% endblocktrans %}
+    </h1>
+
+    <div class="text-center mx-auto" style="max-width: 750px;">
+        <p>
+            {{ sync_description|safe }}
+        </p>
+
+        <p>
+            <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
+        </p>
+
+    </div>
+
+
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} and {{ app2_title }} to your advantage{% endblocktrans %}
+    </h2>
+
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+            {% blocktrans with app1_title=app1.title app2_title=app2.title %}Enjoy all these advantages when syncing your {{ app1_title }} contacts with {{ app2_title }} using sync.blue®.{% endblocktrans %}
+        </p>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row d-flex justify-content-center">
+            {% for advantage in sync_general_advantages %}
+                <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex justify-content-center">
+                    <div class="common-card d-flex flex-column h-100">
+                        <div class="d-flex justify-content-center">
+                            <amp-img src="{{ advantage.general_advantage.icon.url }}" class="card-img-top" alt="{{ advantage.general_advantage.title }} {% trans 'Icon' %}" style="margin-top: 15px; max-height: 75px; max-width: 75px;" width="75px" height="75px" layout="responsive"/>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ advantage.general_advantage.title }}</h5>
+                            <p class="card-text flex-grow-1">{{ advantage.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Try syncing {{ app1_title }} and {{ app2_title }} for free{% endblocktrans %}
+    </h2>
+
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+            {% blocktrans with app1_title=app1.title app2_title=app2.title %}Create your free sync.blue® account now and sync contacts between {{ app1_title }} and {{ app2_title }} immediately. No credit card required.{% endblocktrans %}
+        </p>
+        <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
+    </div>
+
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Popular use cases when syncing {{ app1_title }} and {{ app2_title }}{% endblocktrans %}
+    </h2>
+
+    <div class="text-center mx-auto" style="max-width: 600px;">
+        <p>
+            {% blocktrans with app1_title=app1.title app2_title=app2.title %}Did you know all these interesting use cases when when syncing your {{ app1_title }} contacts with {{ app2_title }} using sync.blue®?{% endblocktrans %}
+        </p>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row d-flex justify-content-center">
+            {% for sync_use_case in sync_use_cases %}
+                <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex justify-content-center">
+                    <div class="common-card d-flex flex-column h-100">
+                        <div class="d-flex justify-content-center">
+                            <amp-img src="{{ sync_use_case.use_case.icon.url }}" class="card-img-top" alt="{{ sync_use_case.use_case.title }} {% trans 'Icon' %}" style="margin-top: 15px; max-height: 75px; max-width: 75px;" width="75px" height="75px" layout="responsive"/>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ sync_use_case.use_case.title }}</h5>
+                            <p class="card-text flex-grow-1">{{ sync_use_case.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app1_title=app1.title %}About {{ app1_title }}{% endblocktrans %}
+    </h2>
+    <div class="text-center mx-auto" style="max-width: 800px;">
+        <p>
+            {{ app1.long_description }}
+        </p>
+    </div>
+
+    <h2 class="mt-5 text-center">
+        {% blocktrans with app2_title=app2.title %}About {{ app2_title }}{% endblocktrans %}
+    </h2>
+    <div class="text-center mx-auto" style="max-width: 800px;">
+        <p>
+            {{ app2.long_description }}
+        </p>
+    </div>
+
+</div>
+{% endblock %}
