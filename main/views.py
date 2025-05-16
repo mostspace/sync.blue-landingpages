@@ -72,33 +72,7 @@ def app_detail(request, slug):
     )
 
 
-def sync_apps_detail(request, slug1, slug2, slug3=None):
-    app_a = get_object_or_404(App, slug=slug1)
-    app_b = get_object_or_404(App, slug=slug2) if slug3 is None else None
-    feature = get_object_or_404(Feature, slug=slug3) if slug3 else None
-
-    combination = get_object_or_404(Combination, app1=app_a, app2=app_b, feature=feature)
-
-    if not combination:
-        return redirect('app_detail', slug=app_a.slug, permanent=True)
-
-    return render(
-        request,
-        'combination_detail.html',
-        {
-            'app1': app_a,
-            'app2': app_b,
-            'sync_description': combination.description,
-            'apps': App.objects.all().order_by('title'),
-            'use_cases': use_cases,
-            'general_advantages': general_advantages,
-            #'sync_general_advantages': sync_general_advantages,
-            #'sync_use_cases': sync_use_cases,
-        }
-    )
-
-
-def combination_detail(request, slug1, slug2):
+def sync_apps_detail(request, slug1, slug2):
     app_a = get_object_or_404(App, slug=slug1)
     app_b = get_object_or_404(App, slug=slug2)
 
@@ -135,5 +109,31 @@ def combination_detail(request, slug1, slug2):
             'general_advantages': general_advantages,
             'sync_general_advantages': sync_general_advantages,
             'sync_use_cases': sync_use_cases,
+        }
+    )
+
+
+def combination_detail(request, slug1, slug2, slug3=None):
+    app_a = get_object_or_404(App, slug=slug1)
+    app_b = get_object_or_404(App, slug=slug2) if slug3 is None else None
+    feature = get_object_or_404(Feature, slug=slug3) if slug3 else None
+
+    combination = get_object_or_404(Combination, app1=app_a, app2=app_b, feature=feature)
+
+    if not combination:
+        return redirect('app_detail', slug=app_a.slug, permanent=True)
+
+    return render(
+        request,
+        'combination_detail.html',
+        {
+            'app1': app_a,
+            'app2': app_b,
+            'sync_description': combination.description,
+            'apps': App.objects.all().order_by('title'),
+            'use_cases': use_cases,
+            'general_advantages': general_advantages,
+            #'sync_general_advantages': sync_general_advantages,
+            #'sync_use_cases': sync_use_cases,
         }
     )
