@@ -116,7 +116,7 @@ def sync_apps_detail(request, slug1, slug2):
 def combination_detail(request, slug1, slug2, slug3=None):
     app_a = get_object_or_404(App, slug=slug1)
     app_b = get_object_or_404(App, slug=slug2) if slug3 is None else None
-    feature = get_object_or_404(Feature, slug=slug3) if slug3 else None
+    feature = get_object_or_404(Feature, slug=slug3) if slug3 else get_object_or_404(Feature, slug=slug2)
 
     combination = get_object_or_404(Combination, app1=app_a, app2=app_b, feature=feature)
 
