@@ -61,3 +61,4 @@ class FeatureAdmin(admin.ModelAdmin):
 @admin.register(Combination)
 class CombinationAdmin(admin.ModelAdmin):
     list_display = ['app1', 'app2', 'feature']
+    exclude = ['description']
