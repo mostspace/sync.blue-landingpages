@@ -170,6 +170,7 @@ class SyncCombinationAllowed(models.Model):
 
 class Feature(models.Model):
     title = models.CharField(max_length=255)
+    slug = models.CharField(max_length=255, null=False, unique=True)
     icon = models.ImageField(
         upload_to='static/img/features_icons/',
         null=False,
