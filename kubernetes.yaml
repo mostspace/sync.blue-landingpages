@@ -110,11 +110,6 @@ spec:
             secretKeyRef:
               name: sb-landingpages-2023-db-secret
               key: password
-        - name: OPENAI_API_KEY
-          valueFrom:
-            secretKeyRef:
-              name: sb-landingpages-2023-db-secret
-              key: openai_api_key
       containers:
       - name: sb-landingpages-2023-app
         image: phonebridge/sb-landingpages-2023:{{BITBUCKET_BUILD_NUMBER}}
@@ -164,6 +159,11 @@ spec:
             secretKeyRef:
               name: sb-landingpages-2023-db-secret
               key: password
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: sb-landingpages-2023-db-secret
+              key: openai_api_key
       imagePullSecrets:
       - name: phonebridgedockerhubsecret
 ---
