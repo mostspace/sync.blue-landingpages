@@ -3,68 +3,84 @@
 {% load i18n %}
 
 {% block title %}
-{% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with {{ app2_title }} easily & securely{% endblocktrans %}
+    {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with
+        {{ app2_title }} easily & securely{% endblocktrans %}
 {% endblock %}
 
 {% block meta-description %}
-{% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts easily & securely with {{ app2_title }} and countless apps and devices.{% endblocktrans %} {% trans "Try for free now." %}
+    {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts easily & securely
+        with {{ app2_title }} and countless apps and devices.{% endblocktrans %} {% trans "Try for free now." %}
 {% endblock %}
 
 {% block content %}
-<br/>
-<br/>
-<div class="container mt-5">
+    <br/>
+    <br/>
+    <div class="container mt-5">
 
-    <div class="row d-flex align-items-center justify-content-center flex-nowrap" style="max-height: 30px;">
-        <div id="1" class="col-auto mb-4 d-flex justify-content-end align-items-center">
-            <div id="2" class="common-card logo-card d-flex justify-content-center align-items-center m-auto" style="max-width: 100px; max-height: 100px;">
-                <a href="../../../app/{{ app1.slug }}/">
-                    <img src="{{ app1.logo.url }}" class="card-img-top m-auto" alt="{{ app1.title }}" style="width: 75px; height: 75px;"/>
-                </a>
+        <div class="row d-flex align-items-center justify-content-center flex-nowrap" style="max-height: 30px;">
+            <div id="1" class="col-auto mb-4 d-flex justify-content-end align-items-center">
+                <div id="2" class="common-card logo-card d-flex justify-content-center align-items-center m-auto"
+                     style="max-width: 100px; max-height: 100px;">
+                    <a href="../../../app/{{ app1.slug }}/">
+                        <img src="{{ app1.logo.url }}" class="card-img-top m-auto" alt="{{ app1.title }}"
+                             style="width: 75px; height: 75px;"/>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-auto mb-4 d-flex align-items-center justify-content-center"
+                 style="max-width: 100px; max-height: 100px; padding-left: 15px; padding-right: 15px;">
+                <span style="font-size: 5rem; line-height: 1; max-height: 100px;" class="m-auto">+</span>
+            </div>
+
+            <div class="col-auto mb-4 d-flex justify-content-start align-items-center">
+                <div class="common-card logo-card d-flex justify-content-center align-items-center m-auto"
+                     style="max-width: 100px; max-height: 100px;">
+                    <a href="../../../app/{{ app2.slug }}/">
+                        <img src="{{ app2.logo.url }}" class="card-img-top m-auto" alt="{{ app2.title }}"
+                             style="width: 75px; height: 75px;"/>
+                    </a>
+                </div>
             </div>
         </div>
-    
-        <div class="col-auto mb-4 d-flex align-items-center justify-content-center" style="max-width: 100px; max-height: 100px; padding-left: 15px; padding-right: 15px;">
-            <span style="font-size: 5rem; line-height: 1; max-height: 100px;" class="m-auto">+</span>
-        </div>
-    
-        <div class="col-auto mb-4 d-flex justify-content-start align-items-center">
-            <div class="common-card logo-card d-flex justify-content-center align-items-center m-auto" style="max-width: 100px; max-height: 100px;">
-                <a href="../../../app/{{ app2.slug }}/">
-                    <img src="{{ app2.logo.url }}" class="card-img-top m-auto" alt="{{ app2.title }}" style="width: 75px; height: 75px;"/>
+
+        <h1 class="mt-5 text-center">
+            {{ title|safe }}
+        </h1>
+
+        <div class="text-center mx-auto" style="max-width: 750px;">
+            <p>
+                {{ description|safe }}
+            </p>
+
+            <p>
+                <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023-lp">
+                    <button class="btn btn-highlight">{% trans "Try for free" %}</button>
                 </a>
-            </div>
+            </p>
         </div>
-    </div>    
-    
-    <h1 class="mt-5 text-center">
-        {{ title|safe }}
-    </h1>
 
-    <div class="text-center mx-auto" style="max-width: 750px;">
-        <p>
-            {{ description|safe }}
-        </p>
+        {% for paragraph in paragraphs %}
+            <h2 class="mt-5 text-center">{{ paragraph.title }}</h2>
+            <div class="text-center mx-auto" style="max-width: 750px;">
+                <p>{{ paragraph.paragraph }}</p>
+            </div>
+        {% endfor %}
 
-        <p>
-            <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023-lp"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
-        </p>
+        <h2 class="mt-5 text-center">
+            {% blocktrans with app1_title=app1.title app2_title=app2.title %}Try syncing {{ app1_title }} and
+                {{ app2_title }} for free{% endblocktrans %}
+        </h2>
+
+        <div class="text-center mx-auto" style="max-width: 600px;">
+            <p>
+                {% blocktrans with app1_title=app1.title app2_title=app2.title %}Create your free sync.blue® account now
+                    and sync contacts between {{ app1_title }} and {{ app2_title }} immediately. No credit card
+                    required.{% endblocktrans %}
+            </p>
+            <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023-lp">
+                <button class="btn btn-highlight">{% trans "Try for free" %}</button>
+            </a>
+        </div>
     </div>
-
-    {% for paragraph in paragraphs %}
-        <h2 class="mt-5 text-center">{{ paragraph.title }}</h2>
-        <p>{{ paragraph.paragraph }}</p>
-    {% endfor %}
-
-    <h2 class="mt-5 text-center">
-        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Try syncing {{ app1_title }} and {{ app2_title }} for free{% endblocktrans %}
-    </h2>
-
-    <div class="text-center mx-auto" style="max-width: 600px;">
-        <p>
-            {% blocktrans with app1_title=app1.title app2_title=app2.title %}Create your free sync.blue® account now and sync contacts between {{ app1_title }} and {{ app2_title }} immediately. No credit card required.{% endblocktrans %}
-        </p>
-        <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023-lp"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
-    </div>
-</div>
 {% endblock %}
