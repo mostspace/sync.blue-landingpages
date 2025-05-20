@@ -130,6 +130,7 @@ def combination_detail(request, slug1, slug2, slug3=None):
             'feature': feature,
             'title': combination.title,
             'description': combination.description,
+            'paragraphs': combination.paragraphs.all(),
             'apps': App.objects.all().order_by('title'),
             'use_cases': use_cases,
             'general_advantages': general_advantages,

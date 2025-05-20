@@ -200,3 +200,14 @@ class Combination(models.Model):
         else:
             # Fallback to a default string if any of the fields are None
             return f"Combination {self.id} - Missing fields"
+
+
+class CombinationParagraph(models.Model):
+    combination = models.ForeignKey('Combination', on_delete=models.CASCADE,
+                                    related_name='paragraphs')
+    position = models.IntegerField(default=0)
+    title = models.CharField(max_length=255, blank=True, default='')
+    paragraph = models.TextField(blank=True, default='')
+
+    def __str__(self):
+        return f"Paragraph for {self.combination}"

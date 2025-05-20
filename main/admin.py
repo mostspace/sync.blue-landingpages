@@ -1,6 +1,8 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationTabularInline
+
 from .models import App, SyncCombinationAllowed, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, \
-    SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination
+    SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination, CombinationParagraph
 
 
 @admin.register(App)
@@ -58,7 +60,14 @@ class FeatureAdmin(admin.ModelAdmin):
     list_display = ['title']
 
 
+class CombinationParagraphInline(TranslationTabularInline):
+    model = CombinationParagraph
+    extra = 1
+    fields = ('position', 'title', 'paragraph')
+    ordering = ('position',)
+
 @admin.register(Combination)
 class CombinationAdmin(admin.ModelAdmin):
+    inlines = [CombinationParagraphInline]
     list_display = ['app1', 'app2', 'feature']
     exclude = ['description']
