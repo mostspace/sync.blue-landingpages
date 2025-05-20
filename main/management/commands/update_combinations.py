@@ -17,7 +17,7 @@ class Command(BaseCommand):
                 existing_title = getattr(combination, f"title_{language_code}", None)
                 if existing_title is None or existing_title == "":
                     prompt_content = f"Write a {language_code} title (h1) for first app {combination.app1.title} with second app {combination.app2.title}, especially highlight {combination.feature.title}."
-                    generated_text = generate_content(prompt_content)
+                    generated_text = generate_content(prompt_content, language=language_code)
                     setattr(combination, f"title_{language_code}", generated_text)
                     combination.save()
                     self.stdout.write(self.style.SUCCESS(
