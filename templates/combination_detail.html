@@ -62,7 +62,8 @@
         <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023-lp"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
     </div>
 
-    <h2 class="mt-5 text-center">
+  {# avoid duplicate content #}
+  {#  <h2 class="mt-5 text-center">
         {% blocktrans with app1_title=app1.title %}About {{ app1_title }}{% endblocktrans %}
     </h2>
     <div class="text-center mx-auto" style="max-width: 800px;">
@@ -78,7 +79,7 @@
         <p>
             {{ app2.long_description }}
         </p>
-    </div>
+    </div>#}
 
 </div>
 {% endblock %}
