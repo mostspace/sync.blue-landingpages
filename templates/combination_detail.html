@@ -38,33 +38,23 @@
     </div>    
     
     <h1 class="mt-5 text-center">
-        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with {{ app2_title }} seamlessly{% endblocktrans %}
+        {{ title|safe }}
     </h1>
 
     <div class="text-center mx-auto" style="max-width: 750px;">
         <p>
-            {{ sync_description|safe }}
+            {{ description|safe }}
         </p>
 
         <p>
-            <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
+            <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023-lp"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
         </p>
-
     </div>
-
 
     <h2 class="mt-5 text-center">
         {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} and {{ app2_title }} to your advantage{% endblocktrans %}
     </h2>
 
-    <div class="text-center mx-auto" style="max-width: 600px;">
-        <p>
-            {% blocktrans with app1_title=app1.title app2_title=app2.title %}Enjoy all these advantages when syncing your {{ app1_title }} contacts with {{ app2_title }} using sync.blue®.{% endblocktrans %}
-        </p>
-    </div>
-
-    </div>
-    
     <h2 class="mt-5 text-center">
         {% blocktrans with app1_title=app1.title app2_title=app2.title %}Try syncing {{ app1_title }} and {{ app2_title }} for free{% endblocktrans %}
     </h2>
@@ -73,18 +63,12 @@
         <p>
             {% blocktrans with app1_title=app1.title app2_title=app2.title %}Create your free sync.blue® account now and sync contacts between {{ app1_title }} and {{ app2_title }} immediately. No credit card required.{% endblocktrans %}
         </p>
-        <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
+        <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023-lp"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
     </div>
 
     <h2 class="mt-5 text-center">
         {% blocktrans with app1_title=app1.title app2_title=app2.title %}Popular use cases when syncing {{ app1_title }} and {{ app2_title }}{% endblocktrans %}
     </h2>
-
-    <div class="text-center mx-auto" style="max-width: 600px;">
-        <p>
-            {% blocktrans with app1_title=app1.title app2_title=app2.title %}Did you know all these interesting use cases when when syncing your {{ app1_title }} contacts with {{ app2_title }} using sync.blue®?{% endblocktrans %}
-        </p>
-    </div>
 
     <h2 class="mt-5 text-center">
         {% blocktrans with app1_title=app1.title %}About {{ app1_title }}{% endblocktrans %}
