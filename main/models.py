@@ -189,3 +189,14 @@ class Combination(models.Model):
                                 related_name='combinations')
     description = models.TextField(blank=True, default='')
     title = models.CharField(max_length=255, blank=True, default='')
+
+
+    def __str__(self):
+        # ensure that the title exists
+        if self.title:
+            return self.title
+        if self.app1 and self.app2 and self.feature:
+            return f"{self.app1.title} - {self.app2.title} - {self.feature.title}"
+        else:
+            # Fallback to a default string if any of the fields are None
+            return f"Combination {self.id} - Missing fields"
