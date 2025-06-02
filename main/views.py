@@ -2,8 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
 
 from .models import App, SyncCombinationAllowed, UseCase, GeneralAdvantage, \
-    SyncDescription, SyncGeneralAdvantage, SyncUseCase
-
+    SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination
 
 apps = App.objects.all().order_by('title')
 use_cases = UseCase.objects.all()
@@ -110,5 +109,31 @@ def sync_apps_detail(request, slug1, slug2):
             'general_advantages': general_advantages,
             'sync_general_advantages': sync_general_advantages,
             'sync_use_cases': sync_use_cases,
+        }
+    )
+
+
+def combination_detail(request, slug1, slug2, slug3=None):
+    app_a = get_object_or_404(App, slug=slug1)
+    app_b = get_object_or_404(App, slug=slug2) if slug3 else None
+    feature = get_object_or_404(Feature, slug=slug3) if slug3 else get_object_or_404(Feature, slug=slug2)
+
+    combination = get_object_or_404(Combination, app1=app_a, app2=app_b, feature=feature)
+    assert combination is not None, "Combination not found"
+
+    return render(
+        request,
+        'combination_detail.html',
+        {
+            'app1': app_a,
+            'app2': app_b,
+            'feature': feature,
+            'title': combination.title,
+            'description': combination.description,
+            'paragraphs': combination.paragraphs.all(),
+            'apps': App.objects.all().order_by('title'),
+            'use_cases': use_cases,
+            'general_advantages': general_advantages,
+            #'sync_use_cases': sync_use_cases,
         }
     )

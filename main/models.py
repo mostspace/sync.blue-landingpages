@@ -166,3 +166,48 @@ class SyncCombinationAllowed(models.Model):
                              related_name='sync_combination_allowed_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='sync_combination_allowed_app2')
+
+
+class Feature(models.Model):
+    title = models.CharField(max_length=255)
+    slug = models.CharField(max_length=255, null=False, unique=True)
+    icon = models.ImageField(
+        upload_to='static/img/features_icons/',
+        null=False,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.title
+
+class Combination(models.Model):
+    app1 = models.ForeignKey('App', on_delete=models.CASCADE,
+                                related_name='combinations_app1')
+    app2 = models.ForeignKey('App', on_delete=models.CASCADE,
+                                related_name='combinations_app2')
+    feature = models.ForeignKey('Feature', on_delete=models.CASCADE,
+                                related_name='combinations')
+    description = models.TextField(blank=True, default='')
+    title = models.CharField(max_length=255, blank=True, default='')
+
+
+    def __str__(self):
+        # ensure that the title exists
+        if self.title:
+            return self.title
+        if self.app1 and self.app2 and self.feature:
+            return f"{self.app1.title} - {self.app2.title} - {self.feature.title}"
+        else:
+            # Fallback to a default string if any of the fields are None
+            return f"Combination {self.id} - Missing fields"
+
+
+class CombinationParagraph(models.Model):
+    combination = models.ForeignKey('Combination', on_delete=models.CASCADE,
+                                    related_name='paragraphs')
+    position = models.IntegerField(default=0)
+    title = models.CharField(max_length=255, blank=True, default='')
+    paragraph = models.TextField(blank=True, default='')
+
+    def __str__(self):
+        return f"Paragraph for {self.combination}"

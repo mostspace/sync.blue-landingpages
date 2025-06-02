@@ -1,3 +1,7 @@
+# Update App Images
+Create folder logo and add png file than use convert_png_to_webp_and_remove_bg.py than move webp file to main/staitc/img/app_logos commit and let pipeline run than upload webp file to corresponding app in admin
+
+
 # Setup database
 apt-get install postgresql
 su postgres

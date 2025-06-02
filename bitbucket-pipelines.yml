@@ -59,6 +59,10 @@ pipelines:
           - docker
     - step:
         name: Deploy to Kubernetes
+        runs-on:
+          - self.hosted
+          - linux
+          - jumphost
         deployment: production
         script:
           - echo "Deploying to Kubernetes..."

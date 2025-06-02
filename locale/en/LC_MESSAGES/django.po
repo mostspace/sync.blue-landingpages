@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-11-22 14:35+0000\n"
+"POT-Creation-Date: 2025-03-27 11:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -10,35 +10,28 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: main/models.py:28
 msgid "planned"
 msgstr ""
 
-#: main/models.py:29
 msgid "in development"
 msgstr ""
 
-#: main/models.py:30
 msgid "available"
 msgstr ""
 
-#: templates/app_detail.html:6 templates/app_detail.html:25
 #, python-format
 msgid "Sync %(app_title)s contacts easily & securely"
 msgstr ""
 
-#: templates/app_detail.html:10
 #, python-format
 msgid ""
 "Sync %(app_title)s contacts easily & securely with countless apps and "
 "devices."
 msgstr ""
 
-#: templates/app_detail.html:10 templates/sync_apps_detail.html:10
 msgid "Try for free now."
 msgstr ""
 
-#: templates/app_detail.html:30
 #, python-format
 msgid ""
 "Sync all your %(app_title)s contacts across countless other apps and "
@@ -46,261 +39,192 @@ msgid ""
 "with just a few clicks. No software installation required."
 msgstr ""
 
-#: templates/app_detail.html:33
+msgid "Try for free"
+msgstr ""
+
 msgid "This integration is"
 msgstr ""
 
-#: templates/app_detail.html:38
 #, python-format
 msgid "Amazing advantages for %(app_title)s contact sync"
 msgstr ""
 
-#: templates/app_detail.html:43
 #, python-format
 msgid ""
 "Enjoy all these advantages when syncing your %(app_title)s contacts using "
 "sync.blue®."
 msgstr ""
 
-#: templates/app_detail.html:53 templates/app_detail.html:92
-#: templates/sync_apps_detail.html:66 templates/sync_apps_detail.html:105
 msgid "Icon"
 msgstr ""
 
-#: templates/app_detail.html:66
 #, python-format
 msgid "Try syncing %(app_title)s for free"
 msgstr ""
 
-#: templates/app_detail.html:71
 #, python-format
 msgid ""
 "Create your free sync.blue® account now and sync %(app_title)s contacts with "
 "countless other apps and devices. No credit card required."
 msgstr ""
 
-#: templates/app_detail.html:73 templates/base.html:49 templates/base.html:98
-#: templates/sync_apps_detail.html:86
-msgid "Try for free"
-msgstr ""
-
-#: templates/app_detail.html:77
 #, python-format
 msgid "Popular use cases when syncing %(app_title)s contacts"
 msgstr ""
 
-#: templates/app_detail.html:82
 #, python-format
 msgid ""
 "If your %(app_title)s contacts are in sync, there are so many use cases. "
 "Just to name the most popular of them:"
 msgstr ""
 
-#: templates/app_detail.html:105
 #, python-format
 msgid "Sync %(app_title)s contacts with these apps and devices"
 msgstr ""
 
-#: templates/app_detail.html:109
 #, python-format
 msgid ""
 "Your %(app_title)s contacts can easily be synced with countless other apps "
 "and devices like these."
 msgstr ""
 
-#: templates/app_detail.html:120
 msgid "Sync contacts between"
 msgstr ""
 
-#: templates/app_detail.html:120
 msgid "and "
 msgstr ""
 
-#: templates/app_detail.html:134
+#, python-format
+msgid "Sync %(app1_title)s contacts with %(app2_title)s seamlessly"
+msgstr ""
+
 #, python-format
 msgid "About %(app_title)s"
 msgstr ""
 
-#: templates/app_list.html:6
 msgid "Synchronize contacts easily & securely"
 msgstr ""
 
-#: templates/app_list.html:9
 msgid ""
-"Sync all your contacts across countless apps and devices. The secure sync."
-"blue® cloud platform helps you to get this done with just a few clicks. No "
-"software installation required."
+"Sync all your contacts across countless apps and devices. The secure "
+"sync.blue® cloud platform helps you to get this done with just a few clicks. "
+"No software installation required."
 msgstr ""
 
-#: templates/app_list.html:20 templates/sync_apps_detail.html:133
 msgid "Sync contacts with"
 msgstr ""
 
-#: templates/base.html:10
 msgid ""
 "Synchronize your contacts seamlessly across countless apps and devices with "
 "sync.blue®. Try for free now."
 msgstr ""
 
-#: templates/base.html:11
 msgid "synchronize"
 msgstr ""
 
-#: templates/base.html:11
 msgid "contacts"
 msgstr ""
 
-#: templates/base.html:11
 msgid "devices"
 msgstr ""
 
-#: templates/base.html:26
 msgid "Sync contacts with countless apps and devices"
 msgstr ""
 
-#: templates/base.html:43
 msgid "Compatible apps"
 msgstr ""
 
-#: templates/base.html:44
 msgid "Price"
 msgstr ""
 
-#: templates/base.html:45
 msgid "Contact"
 msgstr ""
 
-#: templates/base.html:46
 msgid "Login"
 msgstr ""
 
-#: templates/base.html:60
 msgid "About sync.blue®"
 msgstr ""
 
-#: templates/base.html:61
 msgid ""
 "Synchronize your contacts seamlessly across multiple platforms and devices "
 "with sync.blue®."
 msgstr ""
 
-#: templates/base.html:63
 msgid "Advantages"
 msgstr ""
 
-#: templates/base.html:74
 msgid "Use cases"
 msgstr ""
 
-#: templates/base.html:85
 msgid "Compatible apps and devices"
 msgstr ""
 
-#: templates/base.html:96
 msgid "Useful links"
 msgstr ""
 
-#: templates/base.html:99
 msgid "Imprint"
 msgstr ""
 
-#: templates/base.html:100
 msgid "Terms of Service"
 msgstr ""
 
-#: templates/base.html:101
 msgid "Privacy Policy"
 msgstr ""
 
-#: templates/base.html:102
 msgid "Help"
 msgstr ""
 
-#: templates/sync_apps_detail.html:6
 #, python-format
 msgid "Sync %(app1_title)s contacts with %(app2_title)s easily & securely"
 msgstr ""
 
-#: templates/sync_apps_detail.html:10
 #, python-format
 msgid ""
 "Sync %(app1_title)s contacts easily & securely with %(app2_title)s and "
 "countless apps and devices."
 msgstr ""
 
-#: templates/sync_apps_detail.html:41
-#, python-format
-msgid "Sync %(app1_title)s contacts with %(app2_title)s seamlessly"
-msgstr ""
-
-#: templates/sync_apps_detail.html:51
 #, python-format
 msgid "Sync %(app1_title)s and %(app2_title)s to your advantage"
 msgstr ""
 
-#: templates/sync_apps_detail.html:56
 #, python-format
 msgid ""
 "Enjoy all these advantages when syncing your %(app1_title)s contacts with "
 "%(app2_title)s using sync.blue®."
 msgstr ""
 
-#: templates/sync_apps_detail.html:79
 #, python-format
 msgid "Try syncing %(app1_title)s and %(app2_title)s for free"
 msgstr ""
 
-#: templates/sync_apps_detail.html:84
 #, python-format
 msgid ""
 "Create your free sync.blue® account now and sync contacts between "
 "%(app1_title)s and %(app2_title)s immediately. No credit card required."
 msgstr ""
 
-#: templates/sync_apps_detail.html:90
 #, python-format
 msgid "Popular use cases when syncing %(app1_title)s and %(app2_title)s"
 msgstr ""
 
-#: templates/sync_apps_detail.html:95
 #, python-format
 msgid ""
 "Did you know all these interesting use cases when when syncing your "
 "%(app1_title)s contacts with %(app2_title)s using sync.blue®?"
 msgstr ""
 
-#: templates/sync_apps_detail.html:118
-#, python-format
-msgid ""
-"Sync %(app1_title)s or %(app2_title)s contacts also with these other apps "
-"and devices"
-msgstr ""
-
-#: templates/sync_apps_detail.html:122
-#, python-format
-msgid ""
-"Your %(app1_title)s contacts or %(app2_title)s contacts can also easily & "
-"securely synced with countless other apps and devices like these."
-msgstr ""
-
-#: templates/sync_apps_detail.html:147
 #, python-format
 msgid "About %(app1_title)s"
 msgstr ""
 
-#: templates/sync_apps_detail.html:156
 #, python-format
 msgid "About %(app2_title)s"
 msgstr ""
 
-#: webapp/settings.example.py:161 webapp/settings.example.py:325
-#: webapp/settings.py:165 webapp/settings_tests.py:150
-#: webapp/settings_tests.py:314
 msgid "English"
 msgstr ""
 
-#: webapp/settings.example.py:162 webapp/settings.example.py:326
-#: webapp/settings.py:166 webapp/settings_tests.py:151
-#: webapp/settings_tests.py:315
 msgid "German"
 msgstr ""

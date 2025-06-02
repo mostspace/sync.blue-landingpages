@@ -1,6 +1,8 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationTabularInline
+
 from .models import App, SyncCombinationAllowed, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, \
-    SyncDescription, SyncGeneralAdvantage, SyncUseCase
+    SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination, CombinationParagraph
 
 
 @admin.register(App)
@@ -17,8 +19,7 @@ class UseCaseAdmin(admin.ModelAdmin):
 
 @admin.register(AppUseCase)
 class AppUseCaseAdmin(admin.ModelAdmin):
-    exclude = ['description']
-    # list_display = ['app', 'use_case__title', 'description']
+    exclude = ['description']  # list_display = ['app', 'use_case__title', 'description']
 
 
 @admin.register(GeneralAdvantage)
@@ -52,3 +53,21 @@ class SyncUseCaseAdmin(admin.ModelAdmin):
 @admin.register(SyncCombinationAllowed)
 class SyncCombinationAllowedAdmin(admin.ModelAdmin):
     list_display = ['app1', 'app2']
+
+
+@admin.register(Feature)
+class FeatureAdmin(admin.ModelAdmin):
+    list_display = ['title']
+
+
+class CombinationParagraphInline(TranslationTabularInline):
+    model = CombinationParagraph
+    extra = 1
+    fields = ('position', 'title', 'paragraph')
+    ordering = ('position',)
+
+@admin.register(Combination)
+class CombinationAdmin(admin.ModelAdmin):
+    inlines = [CombinationParagraphInline]
+    list_display = ['app1', 'app2', 'feature']
+    exclude = ['description']

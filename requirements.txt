@@ -4,7 +4,7 @@ django-modeltranslation
 psycopg2-binary
 Pillow
 requests
-openai
+openai==0.28
 gunicorn
 django-amp-renderer
 langdetect
