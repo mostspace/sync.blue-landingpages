@@ -56,7 +56,7 @@ class Command(BaseCommand):
                 for paragraph in combination.paragraphs.all():
                     existing_paragraph = getattr(paragraph, f"paragraph_en", None)
                     if existing_paragraph is None or existing_paragraph == "":
-                        prompt_content = f"Write a paragraph for first app {combination.app1.title} with second app {combination.app2.title}, especially highlight {combination.feature.title}. The secondary headline (h2) is {paragraph.title}. Write a maximum of 500 characters. The paragraph should be concise and informative and not include line breaks."
+                        prompt_content = f"Write a paragraph for first app {combination.app1.title} with second app {combination.app2.title}, especially highlight {combination.feature.title}. The secondary headline (h2) is {paragraph.title}. Write a maximum of 500 characters. The paragraph should be concise and informative and not include line breaks. Do not include headline into generated paragraph."
                         generated_text = generate_content(prompt_content, language="en")
                         setattr(paragraph, f"paragraph_en", generated_text)
                         paragraph.save()
@@ -69,7 +69,7 @@ class Command(BaseCommand):
                 existing_title_en = getattr(paragraph, f"title_en", None)
                 existing_title_lang = getattr(paragraph, f"title_{language_code}", None)
                 if existing_title_en is not None and (existing_title_lang is None or existing_title_lang == ""):
-                    prompt_content = f"Translate the headline '{existing_title_en}' to {language_name}."
+                    prompt_content = f"Translate the headline '{existing_title_en}' to {language_name}. Do not include any additional text, just the translated headline."
                     generated_text = generate_content(prompt_content, language=language_code)
                     setattr(paragraph, f"title_{language_code}", generated_text)
                     paragraph.save()
@@ -79,7 +79,7 @@ class Command(BaseCommand):
                 existing_paragraph_en = getattr(paragraph, f"paragraph_en", None)
                 existing_paragraph_lang = getattr(paragraph, f"paragraph_{language_code}", None)
                 if existing_paragraph_en is not None and (existing_paragraph_lang is None or existing_paragraph_lang == ""):
-                    prompt_content = f"Translate the paragraph '{existing_paragraph_en}' to {language_name}."
+                    prompt_content = f"Translate the paragraph '{existing_paragraph_en}' to {language_name}. Do not include any additional text, just the translated paragraph."
                     generated_text = generate_content(prompt_content, language=language_code)
                     setattr(paragraph, f"paragraph_{language_code}", generated_text)
                     paragraph.save()

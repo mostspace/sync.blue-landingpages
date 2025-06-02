@@ -7,7 +7,7 @@ from django.views.generic.base import RedirectView
 from django.contrib.sitemaps.views import sitemap
 
 from main import views
-from main.sitemaps import StaticViewSitemap, AppDetailViewSitemap, SyncAppsDetailViewSitemap
+from main.sitemaps import StaticViewSitemap, AppDetailViewSitemap, SyncAppsDetailViewSitemap, CombinationDetailViewSitemap
 
 apps_sitemaps = {
     'static': StaticViewSitemap,
@@ -30,6 +30,16 @@ urlpatterns = i18n_patterns(
     ),
     #path('lp/<slug:slug1>/<slug:slug2>/', views.combination_detail, name='lp_view'),
     path('lp/<slug:slug1>/<slug:slug2>/<slug:slug3>/', views.combination_detail, name='lp_view'),
+    path(
+        'lp/sitemap.xml',
+        sitemap,
+        {
+            'sitemaps': {
+                'combination_detail': CombinationDetailViewSitemap
+            }
+        },
+        name='django.contrib.sitemaps.views.sitemap'
+    ),
     path(
         'apps/sitemap.xml',
         sitemap,
