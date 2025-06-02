@@ -56,7 +56,7 @@ class Command(BaseCommand):
                 for paragraph in combination.paragraphs.all():
                     existing_paragraph = getattr(paragraph, f"paragraph_en", None)
                     if existing_paragraph is None or existing_paragraph == "":
-                        prompt_content = f"Write a paragraph for first app {combination.app1.title} with second app {combination.app2.title}, especially highlight {combination.feature.title}. The secondary headline (h2) is {paragraph.title}. Write a maximum of 500 characters. The paragraph should be concise and informative and not include line breaks."
+                        prompt_content = f"Write a paragraph for first app {combination.app1.title} with second app {combination.app2.title}, especially highlight {combination.feature.title}. The secondary headline (h2) is {paragraph.title}. Write a maximum of 500 characters. The paragraph should be concise and informative and not include line breaks. Do not include headline into generated paragraph."
                         generated_text = generate_content(prompt_content, language="en")
                         setattr(paragraph, f"paragraph_en", generated_text)
                         paragraph.save()
