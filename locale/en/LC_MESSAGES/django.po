@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-27 11:29+0000\n"
+"POT-Creation-Date: 2025-06-02 14:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -173,6 +173,32 @@ msgid "Privacy Policy"
 msgstr ""
 
 msgid "Help"
+msgstr ""
+
+#, python-format
+msgid ""
+"Sync %(app1_title)s contacts with\n"
+"        %(app2_title)s easily & securely"
+msgstr ""
+
+#, python-format
+msgid ""
+"Sync %(app1_title)s contacts easily & securely\n"
+"        with %(app2_title)s and countless apps and devices."
+msgstr ""
+
+#, python-format
+msgid ""
+"Try syncing %(app1_title)s and\n"
+"                %(app2_title)s for free"
+msgstr ""
+
+#, python-format
+msgid ""
+"Create your free sync.blue® account now\n"
+"                    and sync contacts between %(app1_title)s and "
+"%(app2_title)s immediately. No credit card\n"
+"                    required."
 msgstr ""
 
 #, python-format
