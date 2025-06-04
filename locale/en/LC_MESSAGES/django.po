@@ -154,7 +154,7 @@ msgstr ""
 msgid "Advantages"
 msgstr ""
 
-msgid "Use cases"
+msgid "Benefits"
 msgstr ""
 
 msgid "Compatible apps and devices"

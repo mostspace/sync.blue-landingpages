@@ -183,7 +183,7 @@ msgstr ""
 msgid "Advantages"
 msgstr "Vorteile"
 
-msgid "Use cases"
+msgid "Benefits"
 msgstr "Nutzen"
 
 msgid "Compatible apps and devices"
