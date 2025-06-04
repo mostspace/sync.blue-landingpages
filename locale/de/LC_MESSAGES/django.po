@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-02 14:45+0000\n"
+"POT-Creation-Date: 2025-06-04 17:44+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -188,6 +188,9 @@ msgstr "Nutzen"
 
 msgid "Compatible apps and devices"
 msgstr "Kompatible Apps und Geräte"
+
+msgid "Use cases"
+msgstr "Anwendungsfälle"
 
 msgid "Useful links"
 msgstr "Nützliche Links"
