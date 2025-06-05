@@ -7,6 +7,7 @@ from .models import App, SyncCombinationAllowed, UseCase, GeneralAdvantage, \
 apps = App.objects.all().order_by('title')
 use_cases = UseCase.objects.all()
 general_advantages = GeneralAdvantage.objects.all()
+combinations = Combination.objects.all()
 
 
 def app_list(request):
@@ -16,7 +17,8 @@ def app_list(request):
         {
             'apps': apps,
             'use_cases': use_cases,
-            'general_advantages': general_advantages
+            'general_advantages': general_advantages,
+            'combinations': combinations
         }
     )
 
@@ -67,7 +69,8 @@ def app_detail(request, slug):
             'apps': apps,
             'use_cases': use_cases,
             'general_advantages': general_advantages,
-            'sync_descriptions': sync_descriptions_texts
+            'sync_descriptions': sync_descriptions_texts,
+            'combinations': combinations
         }
     )
 
@@ -109,6 +112,7 @@ def sync_apps_detail(request, slug1, slug2):
             'general_advantages': general_advantages,
             'sync_general_advantages': sync_general_advantages,
             'sync_use_cases': sync_use_cases,
+            'combinations': combinations
         }
     )
 
@@ -134,6 +138,7 @@ def combination_detail(request, slug1, slug2, slug3=None):
             'apps': App.objects.all().order_by('title'),
             'use_cases': use_cases,
             'general_advantages': general_advantages,
+            'combinations': combinations
             #'sync_use_cases': sync_use_cases,
         }
     )
