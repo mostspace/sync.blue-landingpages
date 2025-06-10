@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
+from django.http import Http404
 
 from .models import App, SyncCombinationAllowed, UseCase, GeneralAdvantage, \
     SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination
@@ -122,8 +123,9 @@ def combination_detail(request, slug1, slug2, slug3=None):
     app_b = get_object_or_404(App, slug=slug2) if slug3 else None
     feature = get_object_or_404(Feature, slug=slug3) if slug3 else get_object_or_404(Feature, slug=slug2)
 
-    combination = get_object_or_404(Combination, app1=app_a, app2=app_b, feature=feature)
-    assert combination is not None, "Combination not found"
+    combination = Combination.objects.filter(app1=app_a, app2=app_b, feature=feature).order_by('-version').first()
+    if not combination:
+        raise Http404("Combination not found")
 
     return render(
         request,
