@@ -1,4 +1,8 @@
-from django.contrib import admin
+from django.contrib import admin, messages
+from django.shortcuts import redirect
+from django.urls import path, reverse
+from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 from modeltranslation.admin import TranslationTabularInline
 
 from .models import App, SyncCombinationAllowed, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, \
@@ -70,6 +74,76 @@ class CombinationParagraphInline(TranslationTabularInline):
 @admin.register(Combination)
 class CombinationAdmin(admin.ModelAdmin):
     inlines = [CombinationParagraphInline]
-    list_display = ['app1', 'app2', 'feature']
+    list_display = ['app1', 'app2', 'feature', 'version']
     exclude = ['description']
     readonly_fields = ['version']
+    change_form_template = 'admin/combination_change_form.html'
+    
+    def get_urls(self):
+        urls = super().get_urls()
+        custom_urls = [
+            path(
+                '<int:combination_id>/duplicate/',
+                self.admin_site.admin_view(self.duplicate_combination),
+                name='duplicate_combination',
+            ),
+        ]
+        return custom_urls + urls
+    
+    def duplicate_combination(self, request, combination_id):
+        """Duplicate a combination and its paragraphs with incremented version"""
+        try:
+            original_combination = Combination.objects.get(pk=combination_id)
+            
+            # Get the highest version for this combination type
+            highest_version_obj = Combination.objects.filter(
+                app1=original_combination.app1,
+                app2=original_combination.app2,
+                feature=original_combination.feature
+            ).order_by('-version').first()
+            
+            highest_version = highest_version_obj.version if highest_version_obj else 0
+            
+            # Create new combination with incremented version
+            new_combination = Combination.objects.create(
+                app1=original_combination.app1,
+                app2=original_combination.app2,
+                feature=original_combination.feature,
+                description=original_combination.description,
+                description_de=getattr(original_combination, 'description_de', ''),
+                description_en=getattr(original_combination, 'description_en', ''),
+                title=original_combination.title,
+                title_de=getattr(original_combination, 'title_de', ''),
+                title_en=getattr(original_combination, 'title_en', ''),
+                version=highest_version + 1
+            )
+            
+            # Duplicate all related paragraphs
+            for paragraph in original_combination.paragraphs.all():
+                CombinationParagraph.objects.create(
+                    combination=new_combination,
+                    position=paragraph.position,
+                    title=paragraph.title,
+                    title_de=getattr(paragraph, 'title_de', ''),
+                    title_en=getattr(paragraph, 'title_en', ''),
+                    paragraph=paragraph.paragraph,
+                    paragraph_de=getattr(paragraph, 'paragraph_de', ''),
+                    paragraph_en=getattr(paragraph, 'paragraph_en', ''),
+                    version=highest_version + 1
+                )
+            
+            self.message_user(
+                request,
+                f'Combination successfully duplicated with version {highest_version + 1}. '
+                f'New combination ID: {new_combination.pk}'
+            )
+            
+            # Redirect to the edit page of the new combination
+            return redirect(reverse('admin:main_combination_change', args=[new_combination.pk]))
+            
+        except Combination.DoesNotExist:
+            self.message_user(request, 'Combination not found.', level=messages.ERROR)
+            return redirect(reverse('admin:main_combination_changelist'))
+        except Exception as e:
+            self.message_user(request, f'Error duplicating combination: {str(e)}', level=messages.ERROR)
+            return redirect(reverse('admin:main_combination_changelist'))
