@@ -63,11 +63,13 @@ class FeatureAdmin(admin.ModelAdmin):
 class CombinationParagraphInline(TranslationTabularInline):
     model = CombinationParagraph
     extra = 1
-    fields = ('position', 'title', 'paragraph')
+    fields = ('position', 'title', 'paragraph', 'version')
     ordering = ('position',)
+    readonly_fields = ('version',)
 
 @admin.register(Combination)
 class CombinationAdmin(admin.ModelAdmin):
     inlines = [CombinationParagraphInline]
     list_display = ['app1', 'app2', 'feature']
     exclude = ['description']
+    readonly_fields = ['version']
