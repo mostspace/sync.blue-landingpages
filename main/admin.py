@@ -69,10 +69,42 @@ class CombinationParagraphInline(TranslationTabularInline):
     ordering = ('position',)
     readonly_fields = ('version',)
 
+
+class LatestVersionFilter(admin.SimpleListFilter):
+    title = 'version filter'
+    parameter_name = 'version_filter'
+
+    def lookups(self, request, model_admin):
+        return [
+            ('latest', 'Latest versions only'),
+        ]
+
+    def queryset(self, request, queryset):
+        if self.value() == 'latest':
+            latest_combinations = []
+            
+            unique_combinations = queryset.values('app1', 'app2', 'feature').distinct()
+            
+            for combo in unique_combinations:
+                # Get the latest version for this specific combination
+                latest = queryset.filter(
+                    app1=combo['app1'],
+                    app2=combo['app2'], 
+                    feature=combo['feature']
+                ).order_by('-version').first()
+                
+                if latest:
+                    latest_combinations.append(latest.pk)
+            
+            return queryset.filter(pk__in=latest_combinations)
+        
+        return queryset
+
 @admin.register(Combination)
 class CombinationAdmin(admin.ModelAdmin):
     inlines = [CombinationParagraphInline]
     list_display = ['app1', 'app2', 'feature', 'version']
+    list_filter = [LatestVersionFilter]
     exclude = ['description']
     readonly_fields = ['version']
     change_form_template = 'admin/combination_change_form.html'
