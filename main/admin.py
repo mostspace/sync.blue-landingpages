@@ -1,8 +1,6 @@
 from django.contrib import admin, messages
 from django.shortcuts import redirect
 from django.urls import path, reverse
-from django.utils.html import format_html
-from django.utils.safestring import mark_safe
 from modeltranslation.admin import TranslationTabularInline
 
 from .models import App, SyncCombinationAllowed, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, \
