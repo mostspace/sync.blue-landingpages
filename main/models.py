@@ -180,7 +180,17 @@ class Feature(models.Model):
     def __str__(self):
         return self.title
 
-class Combination(models.Model):
+class RevisionableModel(models.Model):
+    """
+    Abstract model to add revisioning capabilities to models.
+    """
+    version = models.IntegerField(default=1, editable=False)
+
+    class Meta:
+        abstract = True
+        ordering = ['-version']
+
+class Combination(RevisionableModel):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE,
                                 related_name='combinations_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
@@ -202,7 +212,7 @@ class Combination(models.Model):
             return f"Combination {self.id} - Missing fields"
 
 
-class CombinationParagraph(models.Model):
+class CombinationParagraph(RevisionableModel):
     combination = models.ForeignKey('Combination', on_delete=models.CASCADE,
                                     related_name='paragraphs')
     position = models.IntegerField(default=0)
