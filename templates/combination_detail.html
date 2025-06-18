@@ -61,9 +61,9 @@
         </div>
 
         {% for paragraph in paragraphs %}
-            <h2 class="mt-5 text-center">{{ paragraph.title }}</h2>
+            <h2 class="mt-5 text-center">{{ paragraph.title|safe }}</h2>
             <div class="text-center mx-auto" style="max-width: 750px;">
-                <p>{{ paragraph.paragraph }}</p>
+                <p>{{ paragraph.paragraph|safe }}</p>
             </div>
         {% endfor %}
 
