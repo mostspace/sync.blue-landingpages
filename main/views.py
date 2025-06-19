@@ -141,6 +141,6 @@ def combination_detail(request, slug1, slug2, slug3=None):
             'use_cases': use_cases,
             'general_advantages': general_advantages,
             'combinations': combinations
-            #'sync_use_cases': sync_use_cases,
+            # 'sync_use_cases': sync_use_cases,
         }
     )
