@@ -23,7 +23,7 @@ pipelines:
             - apt-get update && apt-get install -y --no-install-recommends gettext
             - pip install --upgrade pip
             - pip install -r requirements.txt
-            - python manage.py test -v3 --settings=webapp.settings_tests
+            - python manage.py test -v3 --settings=webapp.settings
   branches:
     main:
     - step:
