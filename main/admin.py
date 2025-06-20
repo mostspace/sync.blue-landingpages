@@ -82,23 +82,24 @@ class LatestVersionFilter(admin.SimpleListFilter):
     def queryset(self, request, queryset):
         if self.value() == 'latest':
             latest_combinations = []
-            
+
             unique_combinations = queryset.values('app1', 'app2', 'feature').distinct()
-            
+
             for combo in unique_combinations:
                 # Get the latest version for this specific combination
                 latest = queryset.filter(
                     app1=combo['app1'],
-                    app2=combo['app2'], 
+                    app2=combo['app2'],
                     feature=combo['feature']
                 ).order_by('-version').first()
-                
+
                 if latest:
                     latest_combinations.append(latest.pk)
-            
+
             return queryset.filter(pk__in=latest_combinations)
-        
+
         return queryset
+
 
 @admin.register(Combination)
 class CombinationAdmin(admin.ModelAdmin):
@@ -108,7 +109,7 @@ class CombinationAdmin(admin.ModelAdmin):
     exclude = ['description']
     readonly_fields = ['version']
     change_form_template = 'admin/combination_change_form.html'
-    
+
     def get_urls(self):
         urls = super().get_urls()
         custom_urls = [
@@ -119,21 +120,21 @@ class CombinationAdmin(admin.ModelAdmin):
             ),
         ]
         return custom_urls + urls
-    
+
     def duplicate_combination(self, request, combination_id):
         """Duplicate a combination and its paragraphs with incremented version"""
         try:
             original_combination = Combination.objects.get(pk=combination_id)
-            
+
             # Get the highest version for this combination type
             highest_version_obj = Combination.objects.filter(
                 app1=original_combination.app1,
                 app2=original_combination.app2,
                 feature=original_combination.feature
             ).order_by('-version').first()
-            
+
             highest_version = highest_version_obj.version if highest_version_obj else 0
-            
+
             # Create new combination with incremented version
             new_combination = Combination.objects.create(
                 app1=original_combination.app1,
@@ -147,7 +148,7 @@ class CombinationAdmin(admin.ModelAdmin):
                 title_en=getattr(original_combination, 'title_en', ''),
                 version=highest_version + 1
             )
-            
+
             # Duplicate all related paragraphs
             for paragraph in original_combination.paragraphs.all():
                 CombinationParagraph.objects.create(
@@ -161,16 +162,16 @@ class CombinationAdmin(admin.ModelAdmin):
                     paragraph_en=getattr(paragraph, 'paragraph_en', ''),
                     version=highest_version + 1
                 )
-            
+
             self.message_user(
                 request,
                 f'Combination successfully duplicated with version {highest_version + 1}. '
                 f'New combination ID: {new_combination.pk}'
             )
-            
+
             # Redirect to the edit page of the new combination
             return redirect(reverse('admin:main_combination_change', args=[new_combination.pk]))
-            
+
         except Combination.DoesNotExist:
             self.message_user(request, 'Combination not found.', level=messages.ERROR)
             return redirect(reverse('admin:main_combination_changelist'))

@@ -180,6 +180,7 @@ class Feature(models.Model):
     def __str__(self):
         return self.title
 
+
 class RevisionableModel(models.Model):
     """
     Abstract model to add revisioning capabilities to models.
@@ -190,16 +191,16 @@ class RevisionableModel(models.Model):
         abstract = True
         ordering = ['-version']
 
+
 class Combination(RevisionableModel):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE,
-                                related_name='combinations_app1')
+                             related_name='combinations_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
-                                related_name='combinations_app2')
+                             related_name='combinations_app2')
     feature = models.ForeignKey('Feature', on_delete=models.CASCADE,
                                 related_name='combinations')
     description = models.TextField(blank=True, default='')
     title = models.CharField(max_length=255, blank=True, default='')
-
 
     def __str__(self):
         # ensure that the title exists
