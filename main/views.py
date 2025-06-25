@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
 from django.http import Http404
@@ -19,7 +20,8 @@ def app_list(request):
             'apps': apps,
             'use_cases': use_cases,
             'general_advantages': general_advantages,
-            'combinations': combinations
+            'combinations': combinations,
+            'seo_markup': settings.GLOBAL_SEO_MARKUP
         }
     )
 
