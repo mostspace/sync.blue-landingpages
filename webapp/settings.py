@@ -168,3 +168,5 @@ OPENAI_GPT_MODEL = "gpt-4.1"
 OPENAI_BASE_PROMPT = "The content describes services offered by sync.blue®, a platform for contact data synchronization. The target audience consists of enterprise businesses. Use a professional, concise, and informative tone appropriate for this persona. Do not address the reader directly, but rather describe in an informative, passive manner. Write sync.blue® exactly that way, with the ® symbol. Even write with a small s when it is the first word in a sentence. When referencing features, do not enclose them in quotation marks or treat them as fixed terms. Ensure content is optimized for search engines through the strategic use of relevant keywords and clear, concise phrasing. Do not include html tags."
 
 SITE_ID = 1
+
+GLOBAL_SEO_MARKUP = ""
