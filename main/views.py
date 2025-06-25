@@ -73,7 +73,8 @@ def app_detail(request, slug):
             'use_cases': use_cases,
             'general_advantages': general_advantages,
             'sync_descriptions': sync_descriptions_texts,
-            'combinations': combinations
+            'combinations': combinations,
+            'seo_markup': current_app.get_seo_markup(),
         }
     )
 
