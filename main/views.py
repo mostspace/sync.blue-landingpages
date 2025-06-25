@@ -116,7 +116,8 @@ def sync_apps_detail(request, slug1, slug2):
             'general_advantages': general_advantages,
             'sync_general_advantages': sync_general_advantages,
             'sync_use_cases': sync_use_cases,
-            'combinations': combinations
+            'combinations': combinations,
+            'seo_markup': sync_description.get_seo_markup() if sync_description else settings.GLOBAL_SEO_MARKUP
         }
     )
 
