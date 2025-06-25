@@ -144,7 +144,8 @@ def combination_detail(request, slug1, slug2, slug3=None):
             'apps': App.objects.all().order_by('title'),
             'use_cases': use_cases,
             'general_advantages': general_advantages,
-            'combinations': combinations
+            'combinations': combinations,
+            'seo_markup': combination.get_seo_markup(),
             # 'sync_use_cases': sync_use_cases,
         }
     )
