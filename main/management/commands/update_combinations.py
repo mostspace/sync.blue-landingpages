@@ -13,7 +13,7 @@ class Command(BaseCommand):
             self.stdout.write(f"Processing language: {language_name} ({language_code})")
 
             for combination in Combination.objects.all():
-                print("Processing app: " + str(combination) +  "...")
+                print("Processing app: " + str(combination) + "...")
                 # check title
                 existing_title = getattr(combination, f"title_{language_code}", None)
                 if existing_title is None or existing_title == "":
@@ -54,11 +54,11 @@ class Command(BaseCommand):
 
                 # fill with content
                 for paragraph in combination.paragraphs.all():
-                    existing_paragraph = getattr(paragraph, f"paragraph_en", None)
+                    existing_paragraph = getattr(paragraph, "paragraph_en", None)
                     if existing_paragraph is None or existing_paragraph == "":
                         prompt_content = f"Write a paragraph for first app {combination.app1.title} with second app {combination.app2.title}, especially highlight {combination.feature.title}. The secondary headline (h2) is {paragraph.title}. Write a maximum of 500 characters. The paragraph should be concise and informative and not include line breaks. Do not include headline into generated paragraph."
                         generated_text = generate_content(prompt_content, language="en")
-                        setattr(paragraph, f"paragraph_en", generated_text)
+                        setattr(paragraph, "paragraph_en", generated_text)
                         paragraph.save()
                         self.stdout.write(self.style.SUCCESS(
                             f'Updated paragraph "{paragraph}" in {language_name}.'))
@@ -66,7 +66,7 @@ class Command(BaseCommand):
             # paragraphs
             for paragraph in CombinationParagraph.objects.all():
                 # create content for paragraphs
-                existing_title_en = getattr(paragraph, f"title_en", None)
+                existing_title_en = getattr(paragraph, "title_en", None)
                 existing_title_lang = getattr(paragraph, f"title_{language_code}", None)
                 if existing_title_en is not None and (existing_title_lang is None or existing_title_lang == ""):
                     prompt_content = f"Translate the headline '{existing_title_en}' to {language_name}. Do not include any additional text, just the translated headline."
@@ -76,7 +76,7 @@ class Command(BaseCommand):
                     self.stdout.write(self.style.SUCCESS(
                         f'Updated paragraph title "{paragraph}" in {language_name}.'))
 
-                existing_paragraph_en = getattr(paragraph, f"paragraph_en", None)
+                existing_paragraph_en = getattr(paragraph, "paragraph_en", None)
                 existing_paragraph_lang = getattr(paragraph, f"paragraph_{language_code}", None)
                 if existing_paragraph_en is not None and (existing_paragraph_lang is None or existing_paragraph_lang == ""):
                     prompt_content = f"Translate the paragraph '{existing_paragraph_en}' to {language_name}. Do not include any additional text, just the translated paragraph."

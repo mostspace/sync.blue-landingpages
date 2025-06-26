@@ -1,6 +1,7 @@
 from PIL import Image
 import os
 
+
 def convert_png_to_webp(folder_path='logos'):
     if not os.path.exists(folder_path):
         print(f'Error: Folder does not exist: {folder_path}')
@@ -37,6 +38,7 @@ def convert_png_to_webp(folder_path='logos'):
                     print(f'Successfully converted: {img_path}')
                 except Exception as e:
                     print(f'Error processing image: {img_path} - {e}')
+
 
 if __name__ == "__main__":
     convert_png_to_webp()
