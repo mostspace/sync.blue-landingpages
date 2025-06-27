@@ -1,10 +1,24 @@
+from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_extensions.db.models import TimeStampedModel
 from django_extensions.db.fields import CreationDateTimeField
 
 
-class App(TimeStampedModel):
+class SeoMarkupMixin(models.Model):
+    """
+    Abstract model to add SEO markup functionality to models.
+    """
+    seo_markup = models.TextField(null=True, blank=True, default='')
+
+    class Meta:
+        abstract = True
+
+    def get_seo_markup(self):
+        return self.seo_markup if self.seo_markup else getattr(settings, 'GLOBAL_SEO_MARKUP', '')
+
+
+class App(TimeStampedModel, SeoMarkupMixin):
     created = CreationDateTimeField()
     slug = models.CharField(max_length=255, null=False,
                             blank=False, default='')
@@ -92,7 +106,7 @@ class AppGeneralAdvantage(models.Model):
         return f"{self.app.title} - {self.general_advantage.title}"
 
 
-class SyncDescription(models.Model):
+class SyncDescription(SeoMarkupMixin):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='sync_descriptions_as_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
@@ -192,7 +206,7 @@ class RevisionableModel(models.Model):
         ordering = ['-version']
 
 
-class Combination(RevisionableModel):
+class Combination(RevisionableModel, SeoMarkupMixin):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='combinations_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
