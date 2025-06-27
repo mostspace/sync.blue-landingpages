@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
 from django.http import Http404
@@ -19,7 +20,8 @@ def app_list(request):
             'apps': apps,
             'use_cases': use_cases,
             'general_advantages': general_advantages,
-            'combinations': combinations
+            'combinations': combinations,
+            'seo_markup': settings.GLOBAL_SEO_MARKUP
         }
     )
 
@@ -71,7 +73,8 @@ def app_detail(request, slug):
             'use_cases': use_cases,
             'general_advantages': general_advantages,
             'sync_descriptions': sync_descriptions_texts,
-            'combinations': combinations
+            'combinations': combinations,
+            'seo_markup': current_app.get_seo_markup(),
         }
     )
 
@@ -113,7 +116,8 @@ def sync_apps_detail(request, slug1, slug2):
             'general_advantages': general_advantages,
             'sync_general_advantages': sync_general_advantages,
             'sync_use_cases': sync_use_cases,
-            'combinations': combinations
+            'combinations': combinations,
+            'seo_markup': sync_description.get_seo_markup() if sync_description else settings.GLOBAL_SEO_MARKUP
         }
     )
 
@@ -140,7 +144,8 @@ def combination_detail(request, slug1, slug2, slug3=None):
             'apps': App.objects.all().order_by('title'),
             'use_cases': use_cases,
             'general_advantages': general_advantages,
-            'combinations': combinations
+            'combinations': combinations,
+            'seo_markup': combination.get_seo_markup(),
             # 'sync_use_cases': sync_use_cases,
         }
     )
