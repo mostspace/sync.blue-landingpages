@@ -57,6 +57,8 @@ class SyncGeneralAdvantageAdmin(admin.ModelAdmin):
 class SyncDescriptionAdmin(SeoMarkupAdmin):
     list_display = ['app1', 'app2']
     exclude = ['description']
+    search_fields = ['app1__title', 'app2__title']
+    list_filter = ['app1', 'app2']
 
 
 @admin.register(SyncUseCase)
