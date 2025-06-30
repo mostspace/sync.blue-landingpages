@@ -7,8 +7,21 @@ from .models import App, SyncCombinationAllowed, UseCase, AppUseCase, GeneralAdv
     SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination, CombinationParagraph
 
 
+class SeoMarkupAdmin(admin.ModelAdmin):
+    def get_fields(self, request, obj=None):
+        fields = list(super().get_fields(request, obj))
+        read_only_fields = self.get_readonly_fields(request, obj)
+
+        field = "seo_markup"
+        fields.remove(field)
+        insert_index = fields.index(read_only_fields[0]) if read_only_fields else len(fields)
+        fields.insert(insert_index, field)  # Insert before the first read-only field
+
+        return fields
+
+
 @admin.register(App)
-class AppAdmin(admin.ModelAdmin):
+class AppAdmin(SeoMarkupAdmin):
     list_display = ['title', 'is_sync_source', 'is_sync_target', 'status', 'logo']
     exclude = ['short_description', 'long_description']
     ordering = ['title']
@@ -41,9 +54,11 @@ class SyncGeneralAdvantageAdmin(admin.ModelAdmin):
 
 
 @admin.register(SyncDescription)
-class SyncDescriptionAdmin(admin.ModelAdmin):
+class SyncDescriptionAdmin(SeoMarkupAdmin):
     list_display = ['app1', 'app2']
     exclude = ['description']
+    search_fields = ['app1__title', 'app2__title']
+    list_filter = ['app1', 'app2']
 
 
 @admin.register(SyncUseCase)
@@ -102,10 +117,11 @@ class LatestVersionFilter(admin.SimpleListFilter):
 
 
 @admin.register(Combination)
-class CombinationAdmin(admin.ModelAdmin):
+class CombinationAdmin(SeoMarkupAdmin):
     inlines = [CombinationParagraphInline]
     list_display = ['app1', 'app2', 'feature', 'version']
-    list_filter = [LatestVersionFilter]
+    list_filter = ['app1', 'app2', LatestVersionFilter]
+    search_fields = ['app1__title', 'app2__title']
     exclude = ['description']
     readonly_fields = ['version']
     change_form_template = 'admin/combination_change_form.html'
