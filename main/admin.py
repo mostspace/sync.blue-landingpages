@@ -57,6 +57,8 @@ class SyncGeneralAdvantageAdmin(admin.ModelAdmin):
 class SyncDescriptionAdmin(SeoMarkupAdmin):
     list_display = ['app1', 'app2']
     exclude = ['description']
+    search_fields = ['app1__title', 'app2__title']
+    list_filter = ['app1', 'app2']
 
 
 @admin.register(SyncUseCase)
@@ -118,7 +120,8 @@ class LatestVersionFilter(admin.SimpleListFilter):
 class CombinationAdmin(SeoMarkupAdmin):
     inlines = [CombinationParagraphInline]
     list_display = ['app1', 'app2', 'feature', 'version']
-    list_filter = [LatestVersionFilter]
+    list_filter = ['app1', 'app2', LatestVersionFilter]
+    search_fields = ['app1__title', 'app2__title']
     exclude = ['description']
     readonly_fields = ['version']
     change_form_template = 'admin/combination_change_form.html'
