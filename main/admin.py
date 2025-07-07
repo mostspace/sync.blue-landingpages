@@ -1,4 +1,5 @@
 from django.contrib import admin, messages
+from django.db.models import Q
 from django.shortcuts import redirect
 from django.urls import path, reverse
 from modeltranslation.admin import TranslationTabularInline
@@ -53,12 +54,34 @@ class SyncGeneralAdvantageAdmin(admin.ModelAdmin):
     exclude = ['description']
 
 
+class AllowedCombinationFilter(admin.SimpleListFilter):
+    title = 'Allowed Combinations'
+    parameter_name = 'allowed_combinations'
+
+    def lookups(self, request, model_admin):
+        return [
+            ('yes', 'Yes'),
+        ]
+
+    def queryset(self, request, queryset):
+        if self.value() == 'yes':
+            allowed_combinations = SyncCombinationAllowed.objects.values_list('app1_id', 'app2_id')
+
+            q_objects = Q()
+            for app1_id, app2_id in allowed_combinations:
+                q_objects |= Q(app1_id=app1_id, app2_id=app2_id)
+                q_objects |= Q(app1_id=app2_id, app2_id=app1_id)  # check both ways as in SyncDescription app1 always has lower id, while in SyncCombinationAllowed it can be either way
+
+            return queryset.filter(q_objects) if allowed_combinations else queryset.none()
+        return queryset
+
+
 @admin.register(SyncDescription)
 class SyncDescriptionAdmin(SeoMarkupAdmin):
     list_display = ['app1', 'app2']
     exclude = ['description']
     search_fields = ['app1__title', 'app2__title']
-    list_filter = ['app1', 'app2']
+    list_filter = ['app1', 'app2', AllowedCombinationFilter]
 
 
 @admin.register(SyncUseCase)
