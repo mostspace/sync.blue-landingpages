@@ -45,7 +45,11 @@
         <p>
             {{ sync_description|safe }}
         </p>
+    </div>
 
+    {% include "trust_signals.html" %}
+
+    <div class="text-center mx-auto" style="max-width: 750px;">
         <p>
             <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
         </p>
