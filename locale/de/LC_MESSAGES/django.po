@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-10 10:51+0000\n"
+"POT-Creation-Date: 2025-07-10 13:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -257,6 +257,15 @@ msgstr ""
 "%(app1_title)s Kontakte mit %(app2_title)s ohne Wartezeit. Keine Kreditkarte "
 "erforderlich."
 
+msgid "Proud of our customers"
+msgstr "Stolz auf unsere Kunden"
+
+msgid ""
+"is successfully used worldwide by renowned customers from various industries."
+msgstr ""
+"wird weltweit erfolgreich von namhaften Kunden aus verschiedenen Branchen "
+"eingesetzt."
+
 #, python-format
 msgid "Sync %(app1_title)s contacts with %(app2_title)s easily & securely"
 msgstr "Synchronisiere %(app1_title)s Kontakte nahtlos mit %(app2_title)s"
@@ -324,6 +333,12 @@ msgstr "Über %(app1_title)s"
 msgid "About %(app2_title)s"
 msgstr "Über %(app2_title)s"
 
+msgid "Made in Germany"
+msgstr "Made in Germany"
+
+msgid "GDPR compliant"
+msgstr "DSGVO-konform"
+
 msgid "English"
 msgstr "Englisch"
 
@@ -357,9 +372,3 @@ msgstr "Deutsch"
 
 #~ msgid "All details are given without warranty."
 #~ msgstr "Alle Angaben ohne Gewähr."
-
-msgid "Proud of our customers"
-msgstr "Stolz auf unsere Kunden"
-
-msgid "is successfully used worldwide by renowned customers from various industries."
-msgstr "wird weltweit erfolgreich von namhaften Kunden aus verschiedenen Branchen eingesetzt."

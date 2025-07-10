@@ -31,6 +31,11 @@
         <p>
             {% blocktrans with app_title=app.title %}Sync all your {{ app_title }} contacts across countless other apps and devices. The secure sync.blue® cloud platform helps you to get this done with just a few clicks. No software installation required.{% endblocktrans %}
         </p>
+    </div>
+
+    {% include "trust_signals.html" %}
+
+    <div class="text-center mx-auto" style="max-width: 600px;">
         <p>
             <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023"><button class="btn btn-highlight">{% trans "Try for free" %}</button></a>
         </p>
