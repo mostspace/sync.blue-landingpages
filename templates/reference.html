@@ -118,12 +118,19 @@
 
 @media (max-width: 768px) {
     .customer-logos {
-        gap: 0.3rem;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
     }
     
     .customer-logo {
-        padding: 0.3rem;
+        padding: 0.4rem;
         max-width: 140px;
+        flex: 0 0 calc(33.333% - 0.334rem);
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
     
     .customer-logo-img {
@@ -133,12 +140,19 @@
 
 @media (max-width: 576px) {
     .customer-logos {
-        gap: 0.2rem;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
     }
     
     .customer-logo {
-        padding: 0.2rem;
+        padding: 0.3rem;
         max-width: 120px;
+        flex: 0 0 calc(33.333% - 0.267rem);
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
     
     .customer-logo-img {
