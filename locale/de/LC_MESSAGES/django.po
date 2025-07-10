@@ -357,3 +357,9 @@ msgstr "Deutsch"
 
 #~ msgid "All details are given without warranty."
 #~ msgstr "Alle Angaben ohne Gewähr."
+
+msgid "Proud of our customers"
+msgstr "Stolz auf unsere Kunden"
+
+msgid "is successfully used worldwide by renowned customers from various industries."
+msgstr "wird weltweit erfolgreich von namhaften Kunden aus verschiedenen Branchen eingesetzt."
