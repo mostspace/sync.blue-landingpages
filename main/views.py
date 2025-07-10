@@ -4,7 +4,7 @@ from django.db.models import Q
 from django.http import Http404
 
 from .models import App, SyncCombinationAllowed, UseCase, GeneralAdvantage, \
-    SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination
+    SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination, Review
 
 apps = App.objects.all().order_by('title')
 use_cases = UseCase.objects.all()
@@ -147,5 +147,25 @@ def combination_detail(request, slug1, slug2, slug3=None):
             'combinations': combinations,
             'seo_markup': combination.get_seo_markup(),
             # 'sync_use_cases': sync_use_cases,
+        }
+    )
+
+
+def reviews(request):
+    """
+    View for the reviews page displaying all active customer reviews.
+    """
+    try:
+        active_reviews = Review.objects.filter(is_active=True).order_by('-created')
+    except:
+        # If Review model doesn't exist yet (migration not run), use empty list
+        active_reviews = []
+    
+    return render(
+        request,
+        'reviews_page_simple.html',
+        {
+            'reviews': active_reviews,
+            'seo_markup': settings.GLOBAL_SEO_MARKUP
         }
     )

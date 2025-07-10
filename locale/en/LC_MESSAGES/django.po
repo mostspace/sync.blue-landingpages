@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-10 13:05+0000\n"
+"POT-Creation-Date: 2025-07-10 14:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -224,6 +224,15 @@ msgstr ""
 
 msgid ""
 "is successfully used worldwide by renowned customers from various industries."
+msgstr ""
+
+msgid "Customer Reviews"
+msgstr ""
+
+msgid "What our customers say"
+msgstr ""
+
+msgid "No reviews available yet."
 msgstr ""
 
 #, python-format

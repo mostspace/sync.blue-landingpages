@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-10 13:05+0000\n"
+"POT-Creation-Date: 2025-07-10 14:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -266,6 +266,15 @@ msgstr ""
 "wird weltweit erfolgreich von namhaften Kunden aus verschiedenen Branchen "
 "eingesetzt."
 
+msgid "Customer Reviews"
+msgstr "Kundenbewertungen"
+
+msgid "What our customers say"
+msgstr "Was unsere Kunden sagen"
+
+msgid "No reviews available yet."
+msgstr "Noch keine Bewertungen verfügbar."
+
 #, python-format
 msgid "Sync %(app1_title)s contacts with %(app2_title)s easily & securely"
 msgstr "Synchronisiere %(app1_title)s Kontakte nahtlos mit %(app2_title)s"
@@ -345,6 +354,15 @@ msgstr "Englisch"
 msgid "German"
 msgstr "Deutsch"
 
+#~ msgid ""
+#~ "Read what our customers say about sync.blue®. Discover genuine reviews "
+#~ "and testimonials from users who sync their contacts across multiple apps "
+#~ "and devices."
+#~ msgstr ""
+#~ "Lesen Sie, was unsere Kunden über sync.blue® sagen. Entdecken Sie echte "
+#~ "Bewertungen und Erfahrungsberichte von Nutzern, die ihre Kontakte "
+#~ "zwischen verschiedenen Apps und Geräten synchronisieren."
+
 #~ msgid "Book demo"
 #~ msgstr "Demo vereinbaren"
 
@@ -372,3 +390,29 @@ msgstr "Deutsch"
 
 #~ msgid "All details are given without warranty."
 #~ msgstr "Alle Angaben ohne Gewähr."
+
+#~ msgid ""
+#~ "Discover what our customers think about sync.blue® and how our contact "
+#~ "synchronization platform has helped them stay organized across all their "
+#~ "devices and apps."
+#~ msgstr ""
+#~ "Entdecken Sie, was unsere Kunden über sync.blue® denken und wie unsere "
+#~ "Kontakt-Synchronisationsplattform ihnen geholfen hat, organisiert zu "
+#~ "bleiben über alle ihre Geräte und Apps hinweg."
+
+#~ msgid "Reviewed in %(date)s"
+#~ msgstr "Bewertet im %(date)s"
+
+#~ msgid "Be the first to share your experience with sync.blue®!"
+#~ msgstr "Seien Sie der Erste, der seine Erfahrungen mit sync.blue® teilt!"
+
+#~ msgid "Ready to try sync.blue® yourself?"
+#~ msgstr "Bereit, sync.blue® selbst auszuprobieren?"
+
+#~ msgid ""
+#~ "Join thousands of satisfied customers and start synchronizing your "
+#~ "contacts across all your devices and apps today."
+#~ msgstr ""
+#~ "Schließen Sie sich Tausenden zufriedener Kunden an und beginnen Sie noch "
+#~ "heute, Ihre Kontakte zwischen allen Ihren Geräten und Apps zu "
+#~ "synchronisieren."
