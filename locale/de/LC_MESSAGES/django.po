@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-04 17:44+0200\n"
+"POT-Creation-Date: 2025-07-10 10:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -158,10 +158,25 @@ msgstr "Geräte"
 msgid "Sync contacts with countless apps and devices"
 msgstr "Kontakte synchronisieren mit unzähligen Apps und Geräten"
 
-msgid "Compatible apps"
-msgstr "Kompatible Apps"
+msgid "Solutions"
+msgstr "Lösungen"
 
-msgid "Price"
+msgid "MOBILE"
+msgstr "MOBILE"
+
+msgid "ADDRESSBOOK"
+msgstr "ADRESSBUCH"
+
+msgid "CONNECT"
+msgstr "CONNECT"
+
+msgid "Security"
+msgstr "Sicherheit"
+
+msgid "Company"
+msgstr "Unternehmen"
+
+msgid "Pricing"
 msgstr "Preise"
 
 msgid "Contact"

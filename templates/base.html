@@ -79,6 +79,114 @@
                 transform: translateY(-10px);
             }
         }
+
+        /* Custom navigation button styling */
+        .navbar .btn {
+            border-radius: 25px;
+            font-weight: 500;
+            padding: 4px 18px;
+            font-size: 14px;
+            border-width: 2px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        /* Custom navbar container styling for tighter layout */
+        .navbar .container {
+            padding-left: 60px;
+            padding-right: 60px;
+        }
+
+        /* Reduce top spacing of navbar */
+        .navbar {
+            margin-top: -5px;
+        }
+
+        /* Navigation link styling */
+        .navbar .nav-link {
+            font-family: 'PT Sans', Arial, sans-serif;
+            font-weight: 400;
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* Add spacing between logo and nav items */
+        .navbar-nav {
+            margin-left: 35px;
+        }
+
+        /* Add spacing between nav items and buttons */
+        .navbar .d-flex {
+            margin-left: 35px;
+        }
+
+        .navbar .btn-outline-primary {
+            border-color: #1a1a4a;
+            color: #1a1a4a;
+            background-color: transparent;
+            border-width: 2.5px;
+        }
+
+        .navbar .btn-outline-primary:hover {
+            background-color: #297EFF;
+            border-color: #297EFF;
+            color: #ffffff;
+        }
+
+        .navbar .btn-primary {
+            background-color: #297EFF;
+            border-color: #297EFF;
+            color: #ffffff;
+        }
+
+        .navbar .btn-primary:hover {
+            background-color: #1a1a4a;
+            border-color: #1a1a4a;
+            color: #ffffff;
+        }
+
+        /* Custom dropdown styling to match original design */
+        .dropdown-menu {
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 8px;
+            padding: 12px 0;
+            min-width: 200px;
+            margin-top: 8px;
+            background-color: white;
+        }
+
+        .dropdown-item {
+            padding: 12px 24px;
+            border: none;
+            background: none;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+            color: #297EFF;
+        }
+
+        /* Style sync.blue® text in dropdown items */
+        .sync-blue-brand {
+            color: #297EFF;
+        }
+
+        .dropdown-item:hover .sync-blue-brand {
+            color: #297EFF;
+        }
+
+        /* Hide dropdown arrow and enable hover */
+        .dropdown-toggle::after {
+            display: none;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
     </style>
 
     <a href="https://www.sync.blue/demo-vereinbaren?mid=www-landingpages-2023-hover-button-demo-vereinbaren" class="test-badge-widget"
@@ -130,9 +238,9 @@
 <body>
 <div class="page-container">
     <nav class="navbar navbar-expand-lg navbar-light">
-        <div class="container-fluid">
+        <div class="container">
             <a href="/" class="order-0">
-                <img src="/static/img/sync-blue-logo.webp" alt="sync.blue logo" height="33px" width="222px"
+                <img src="/static/img/sync-blue-logo.webp" alt="sync.blue logo" height="28px" width="189px"
                      style="padding-right: 15px;">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-content"
@@ -141,16 +249,25 @@
             </button>
             <div class="collapse navbar-collapse" id="navbar-content">
                 <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="/apps/">{% trans "Compatible apps" %}</a></li>
-                    <li class="nav-item"><a class="nav-link"
-                                            href="https://www.sync.blue/preise/">{% trans "Price" %}</a></li>
-                    <li class="nav-item"><a class="nav-link"
-                                            href="https://www.sync.blue/kontakt/">{% trans "Contact" %}</a></li>
-                    <li class="nav-item"><a class="nav-link"
-                                            href="https://app.sync.blue/auth/login/">{% trans "Login" %}</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="#" id="loesungenDropdown" role="button" aria-expanded="false">
+                            {% trans "Solutions" %}
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="loesungenDropdown">
+                            <a class="dropdown-item" href="https://www.sync.blue/mobile/"><span class="sync-blue-brand">sync.blue®</span> {% trans "MOBILE" %}</a>
+                            <a class="dropdown-item" href="https://www.sync.blue/adressbuch/"><span class="sync-blue-brand">sync.blue®</span> {% trans "ADDRESSBOOK" %}</a>
+                            <a class="dropdown-item" href="https://www.sync.blue/apps/"><span class="sync-blue-brand">sync.blue®</span> {% trans "CONNECT" %}</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.sync.blue/sicherheit/">{% trans "Security" %}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.sync.blue/ueber-uns/">{% trans "Company" %}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.sync.blue/preise/">{% trans "Pricing" %}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.sync.blue/kontakt/">{% trans "Contact" %}</a></li>
                 </ul>
-                <div style="">
-                    <a class="btn-highlight"
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-primary px-3"
+                       href="https://app.sync.blue/auth/login/">{% trans "Login" %}</a>
+                    <a class="btn btn-primary px-3"
                        href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023">{% trans "Try for free" %}</a>
                 </div>
             </div>
