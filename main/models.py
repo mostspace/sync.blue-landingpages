@@ -236,3 +236,27 @@ class CombinationParagraph(RevisionableModel):
 
     def __str__(self):
         return f"Paragraph for {self.combination}"
+
+
+class Review(TimeStampedModel):
+    """
+    Model to store customer reviews with name, company, review text, and star rating.
+    """
+    name = models.CharField(max_length=100, help_text="Customer name")
+    company = models.CharField(max_length=200, blank=True, help_text="Customer's company")
+    review = models.TextField(help_text="Review text")
+    stars = models.PositiveIntegerField(
+        choices=[(i, f"{i} star{'s' if i != 1 else ''}") for i in range(1, 6)],
+        help_text="Star rating from 1 to 5"
+    )
+    is_active = models.BooleanField(default=True, help_text="Show this review on the website")
+
+    class Meta:
+        ordering = ['-created']
+
+    def __str__(self):
+        return f"{self.name} - {self.stars} stars"
+
+    def get_stars_display(self):
+        """Return stars as a string of star symbols"""
+        return "★" * self.stars + "☆" * (5 - self.stars)

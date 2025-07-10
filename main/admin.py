@@ -5,7 +5,7 @@ from django.urls import path, reverse
 from modeltranslation.admin import TranslationTabularInline
 
 from .models import App, SyncCombinationAllowed, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, \
-    SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination, CombinationParagraph
+    SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination, CombinationParagraph, Review
 
 
 class SeoMarkupAdmin(admin.ModelAdmin):
@@ -217,3 +217,24 @@ class CombinationAdmin(SeoMarkupAdmin):
         except Exception as e:
             self.message_user(request, f'Error duplicating combination: {str(e)}', level=messages.ERROR)
             return redirect(reverse('admin:main_combination_changelist'))
+
+
+@admin.register(Review)
+class ReviewAdmin(admin.ModelAdmin):
+    list_display = ['name', 'company', 'stars', 'is_active', 'created']
+    list_filter = ['stars', 'is_active', 'created']
+    search_fields = ['name', 'company', 'review']
+    list_editable = ['is_active']
+    ordering = ['-created']
+
+    fieldsets = (
+        (None, {
+            'fields': ('name', 'company', 'review', 'stars', 'is_active')
+        }),
+        ('Timestamps', {
+            'fields': ('created', 'modified'),
+            'classes': ('collapse',)
+        }),
+    )
+
+    readonly_fields = ['created', 'modified']

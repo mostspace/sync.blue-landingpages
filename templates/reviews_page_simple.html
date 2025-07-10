@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+    {% trans "Customer Reviews" %} - sync.blue®
+{% endblock %}
+
+{% block content %}
+    <style>
+        .stars {
+            color: #ffd700;
+            font-size: 1.2em;
+        }
+    </style>
+    
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">{% trans "What our customers say" %}</h1>
+        
+        {% if reviews %}
+            <div class="row">
+                {% for review in reviews %}
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ review.name }}{% if review.company %}, {{ review.company }}{% endif %}</h5>
+                            <div class="mb-2 stars">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= review.stars %}★{% else %}☆{% endif %}
+                                {% endfor %}
+                            </div>
+                            <p class="card-text">{{ review.review }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center">
+                <p>{% trans "No reviews available yet." %}</p>
+            </div>
+        {% endif %}
+
+        <br/>
+        <div class="text-center mt-5">
+            <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023-reviews" class="btn btn-primary">
+                {% trans "Try for free" %}
+            </a>
+        </div>
+    </div>
+{% endblock %}
