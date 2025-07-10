@@ -60,6 +60,8 @@
             </p>
         </div>
 
+        {% include "reference.html" %}
+
         {% for paragraph in paragraphs %}
             <h2 class="mt-5 text-center">{{ paragraph.title|safe }}</h2>
             <div class="text-center mx-auto" style="max-width: 750px;">

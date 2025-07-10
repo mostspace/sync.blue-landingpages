@@ -1,0 +1,162 @@
+{% load i18n %}
+{% load static %}
+
+<section class="customer-references mt-5">
+    <div class="container">
+        <h2 class="mt-5 text-center">{% trans "Proud of our customers" %}</h2>
+        
+        <div class="text-center mx-auto" style="max-width: 800px;">
+            <p>
+                <span class="sync-blue-brand">sync.blue®</span> {% trans "is successfully used worldwide by renowned customers from various industries." %}
+            </p>
+        </div>
+        
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="customer-logos d-flex justify-content-center align-items-center">
+                        <div class="customer-logo">
+                            <img src="https://static.wixstatic.com/media/4afba5_49dc522a7e0344c589cfce655ac5a30a~mv2.png/v1/fill/w_350,h_84,al_c,lg_1,q_85,enc_avif,quality_auto/4afba5_49dc522a7e0344c589cfce655ac5a30a~mv2.png" 
+                                 alt="Deutsche Telekom" 
+                                 class="img-fluid customer-logo-img">
+                        </div>
+                        
+                        <div class="customer-logo">
+                            <img src="https://static.wixstatic.com/media/4afba5_fd03e054aac240239e8c6e3244c1bb78~mv2.png/v1/crop/x_373,y_373,w_818,h_821/fill/w_116,h_112,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo-deichmann.png" 
+                                 alt="Deichmann" 
+                                 class="img-fluid customer-logo-img">
+                        </div>
+                        
+                        <div class="customer-logo">
+                            <img src="https://static.wixstatic.com/media/4afba5_8fd75d98c6c44038befc96de428d3114~mv2.png/v1/crop/x_0,y_508,w_1563,h_547/fill/w_320,h_112,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo-drk.png" 
+                                 alt="Deutsches Rotes Kreuz" 
+                                 class="img-fluid customer-logo-img">
+                        </div>
+                        
+                        <div class="customer-logo">
+                            <img src="https://static.wixstatic.com/media/4afba5_148bceebf0704b22a78016d4cbd892de~mv2.png/v1/fill/w_270,h_86,al_c,lg_1,q_85,enc_avif,quality_auto/4afba5_148bceebf0704b22a78016d4cbd892de~mv2.png" 
+                                 alt="The Family Butchers" 
+                                 class="img-fluid customer-logo-img">
+                        </div>
+                        
+                        <div class="customer-logo">
+                            <img src="https://static.wixstatic.com/media/4afba5_4d4828ac393b4088b32fabbf1d52d0f1~mv2.png/v1/fill/w_433,h_78,al_c,lg_1,q_85,enc_avif,quality_auto/4afba5_4d4828ac393b4088b32fabbf1d52d0f1~mv2.png" 
+                                 alt="Schüco" 
+                                 class="img-fluid customer-logo-img">
+                        </div>
+                        
+                        <div class="customer-logo">
+                            <img src="https://static.wixstatic.com/media/4afba5_7b7350a81d33438b887bb7d55de6fb09~mv2.png/v1/fill/w_242,h_88,al_c,lg_1,q_85,enc_avif,quality_auto/4afba5_7b7350a81d33438b887bb7d55de6fb09~mv2.png" 
+                                 alt="Rotkäppchen-Mumm" 
+                                 class="img-fluid customer-logo-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.customer-references {
+    background: transparent;
+}
+
+.customer-logos {
+    gap: 0.5rem;
+    min-height: 80px;
+    flex-wrap: nowrap;
+    padding: 0;
+}
+
+.customer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    transition: transform 0.3s ease;
+    flex-shrink: 1;
+    flex-grow: 1;
+    flex-basis: 0;
+    max-width: 200px;
+}
+
+.customer-logo:hover {
+    transform: translateY(-3px);
+}
+
+.customer-logo-img {
+    max-height: 70px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.customer-logo:hover .customer-logo-img {
+    transform: scale(1.05);
+}
+
+.sync-blue-brand {
+    color: #297EFF;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .customer-logos {
+        gap: 0.4rem;
+    }
+    
+    .customer-logo {
+        padding: 0.4rem;
+        max-width: 170px;
+    }
+    
+    .customer-logo-img {
+        max-height: 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .customer-logos {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .customer-logo {
+        padding: 0.4rem;
+        max-width: 140px;
+        flex: 0 0 calc(33.333% - 0.334rem);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .customer-logo-img {
+        max-height: 50px;
+    }
+}
+
+@media (max-width: 576px) {
+    .customer-logos {
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .customer-logo {
+        padding: 0.3rem;
+        max-width: 120px;
+        flex: 0 0 calc(33.333% - 0.267rem);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .customer-logo-img {
+        max-height: 45px;
+    }
+}
+</style>
