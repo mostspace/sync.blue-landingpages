@@ -18,7 +18,14 @@ class SeoMarkupMixin(models.Model):
         return self.seo_markup if self.seo_markup else getattr(settings, 'GLOBAL_SEO_MARKUP', '')
 
 
-class App(TimeStampedModel, SeoMarkupMixin):
+class LinkedDataDescriptionMixin(models.Model):
+    linked_data_description = models.TextField(null=True, blank=True, default='')
+
+    class Meta:
+        abstract = True
+
+
+class App(TimeStampedModel, SeoMarkupMixin, LinkedDataDescriptionMixin):
     created = CreationDateTimeField()
     slug = models.CharField(max_length=255, null=False,
                             blank=False, default='')
