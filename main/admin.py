@@ -2,9 +2,9 @@ from django.contrib import admin, messages
 from django.db.models import Q
 from django.shortcuts import redirect
 from django.urls import path, reverse
-from modeltranslation.admin import TranslationTabularInline
+from modeltranslation.admin import TranslationTabularInline, TranslationGenericStackedInline
 
-from .models import App, SyncCombinationAllowed, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, \
+from .models import FAQ, App, SyncCombinationAllowed, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, \
     SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination, CombinationParagraph, Review
 
 
@@ -21,11 +21,18 @@ class SeoMarkupAdmin(admin.ModelAdmin):
         return fields
 
 
+class FAQInline(TranslationGenericStackedInline):
+    model = FAQ
+    extra = 1
+    fields = ('question', 'answer')
+
+
 @admin.register(App)
 class AppAdmin(SeoMarkupAdmin):
     list_display = ['title', 'is_sync_source', 'is_sync_target', 'status', 'logo']
     exclude = ['short_description', 'long_description']
     ordering = ['title']
+    inlines = [FAQInline]
 
 
 @admin.register(UseCase)
