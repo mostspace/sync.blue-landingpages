@@ -1,5 +1,5 @@
 from modeltranslation.translator import register, TranslationOptions
-from .models import App, UseCase, AppUseCase, Combination, CombinationParagraph
+from .models import FAQ, App, UseCase, AppUseCase, Combination, CombinationParagraph
 from .models import GeneralAdvantage, AppGeneralAdvantage, SyncDescription, SyncGeneralAdvantage, SyncUseCase, Review
 
 
@@ -60,3 +60,8 @@ class CombinationTranslationOptions(TranslationOptions):
 @register(CombinationParagraph)
 class CombinationParagraphTranslationOptions(TranslationOptions):
     fields = ('title', 'paragraph')
+
+
+@register(FAQ)
+class FAQTranslationOptions(TranslationOptions):
+    fields = ('question', 'answer')

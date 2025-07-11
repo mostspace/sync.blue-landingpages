@@ -1,4 +1,6 @@
 from django.conf import settings
+from django.contrib.contenttypes.models import ContentType
+from django.contrib.contenttypes.fields import GenericForeignKey, GenericRelation
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_extensions.db.models import TimeStampedModel
@@ -40,6 +42,8 @@ class App(TimeStampedModel, SeoMarkupMixin, LinkedDataDescriptionMixin):
     long_description = models.TextField(null=True, blank=True, default='')
     is_sync_source = models.BooleanField(null=False, default=False)
     is_sync_target = models.BooleanField(null=False, default=False)
+
+    faqs = GenericRelation('FAQ')
 
     PLANNED = 'planned'
     IN_DEVELOPMENT = 'in_development'
@@ -267,3 +271,12 @@ class Review(TimeStampedModel):
     def get_stars_display(self):
         """Return stars as a string of star symbols"""
         return "★" * self.stars + "☆" * (5 - self.stars)
+
+
+class FAQ(models.Model):
+    question = models.TextField()
+    answer = models.TextField(null=True, blank=True, default='')
+
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
+    object_id = models.PositiveIntegerField()
+    related_object = GenericForeignKey('content_type', 'object_id')
