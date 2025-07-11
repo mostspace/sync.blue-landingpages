@@ -3,9 +3,13 @@ from .models import App, UseCase, AppUseCase, Combination, CombinationParagraph
 from .models import GeneralAdvantage, AppGeneralAdvantage, SyncDescription, SyncGeneralAdvantage, SyncUseCase, Review
 
 
+class LinkedDataDescriptionMixinTranslationOptions(TranslationOptions):
+    fields = ('linked_data_description',)
+
+
 @register(App)
-class AppTranslationOptions(TranslationOptions):
-    fields = ('short_description', 'long_description')
+class AppTranslationOptions(LinkedDataDescriptionMixinTranslationOptions):
+    fields = ('short_description', 'long_description',)
 
 
 @register(UseCase)
