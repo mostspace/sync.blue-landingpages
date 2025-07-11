@@ -3,20 +3,34 @@ from django.db.models import Q
 from django.shortcuts import redirect
 from django.urls import path, reverse
 from modeltranslation.admin import TranslationTabularInline, TranslationGenericStackedInline
+from modeltranslation.translator import translator
 
 from .models import FAQ, App, SyncCombinationAllowed, UseCase, AppUseCase, GeneralAdvantage, AppGeneralAdvantage, \
     SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination, CombinationParagraph, Review
 
 
 class SeoMarkupAdmin(admin.ModelAdmin):
+    def _get_translated_field_names(self, field_names: tuple):
+        options = translator.get_options_for_model(self.model)
+        translated_fields = []
+        for field in field_names:
+            translated_fields.append(field)  # Add the original field name
+            if field in options.all_fields:
+                for field_loc in options.all_fields[field]:
+                    translated_fields.append(field_loc.name)  # Add the translated field name
+
+        return translated_fields
+
     def get_fields(self, request, obj=None):
         fields = list(super().get_fields(request, obj))
         read_only_fields = self.get_readonly_fields(request, obj)
 
-        field = "seo_markup"
-        fields.remove(field)
-        insert_index = fields.index(read_only_fields[0]) if read_only_fields else len(fields)
-        fields.insert(insert_index, field)  # Insert before the first read-only field
+        all_fields = self._get_translated_field_names(('seo_markup', 'linked_data_description'))
+        for field in all_fields:
+            if field in fields:
+                fields.remove(field)
+                insert_index = fields.index(read_only_fields[0]) if read_only_fields else len(fields)
+                fields.insert(insert_index, field)  # Insert before the first read-only field
 
         return fields
 
