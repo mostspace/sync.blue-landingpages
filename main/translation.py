@@ -53,7 +53,7 @@ class ReviewTranslationOptions(TranslationOptions):
 
 
 @register(Combination)
-class CombinationTranslationOptions(TranslationOptions):
+class CombinationTranslationOptions(LinkedDataDescriptionMixinTranslationOptions):
     fields = ('description', 'title')
 
 
