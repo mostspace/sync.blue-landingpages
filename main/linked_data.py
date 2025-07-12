@@ -7,7 +7,7 @@ from django.core.management.base import BaseCommand
 from django.db.models import Model, Q
 import openai
 
-from main.models import App, FAQ, SyncDescription, SyncGeneralAdvantage
+from main.models import App, FAQ, SyncDescription, SyncGeneralAdvantage, Combination
 
 
 class LinkedDataGenerator(ABC):
@@ -64,18 +64,22 @@ class LinkedDataGenerator(ABC):
         """
         pass
 
+    def _get_product_name(self, language: str) -> str:
+        """
+        Get the product name based on the app title and language.
+        """
+        if language == "de":
+            return f"{self.app.title} Kontakte einfach & sicher synchronisieren"
+        else:
+            return f"Sync {self.app.title} contacts easily & securely"
+
     def _generate_linked_data(self, app: App, language: str, requirements: str):
         openai.api_key = settings.OPENAI_API_KEY
-
-        if language == "de":
-            product_name = f"{app.title} Kontakte einfach & sicher synchronisieren"
-        else:
-            product_name = f"Sync {app.title} contacts easily & securely"
 
         prompt_content = f"""
         {requirements}
 
-        Product name: {product_name}
+        Product title: {self._get_product_name(language)}
         """
 
         prompt_content += self._get_product_specific_prompt_part(language)
@@ -191,6 +195,35 @@ class SyncLinkedDataGenerator(LinkedDataGenerator):
         return self.sync
 
 
+class CombinationLinkedDataGenerator(LinkedDataGenerator):
+    """
+    Class to generate linked data for combinations
+    """
+
+    def __init__(self, combination: Combination):
+        super().__init__(app=combination.app1)
+        self.combination = combination
+
+    def _get_product_name(self, language: str) -> str:
+        return getattr(self.combination, f'title_{language}', self.combination.title) or super()._get_product_name(language)
+
+    def _get_product_specific_prompt_part(self, language: str) -> str:
+        details = ""
+        for paragraph in self.combination.paragraphs.all():
+            title = getattr(paragraph, f'title_{language}', paragraph.title)
+            description = getattr(paragraph, f'paragraph_{language}', paragraph.paragraph)
+            details += f"* {title}: {description}\n"
+
+        return f"""
+            Product description: {getattr(self.combination, f'description_{language}', self.combination.description)}
+            Details about product and it's features:
+            {details}
+        """
+
+    def _get_entity_for_update(self) -> Combination:
+        return self.combination
+
+
 class UpdateLinkedDataCommand(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument(
@@ -225,6 +258,8 @@ class UpdateLinkedDataCommand(BaseCommand):
             return AppLinkedDataGenerator(app=entity)
         elif isinstance(entity, SyncDescription):
             return SyncLinkedDataGenerator(sync=entity)
+        elif isinstance(entity, Combination):
+            return CombinationLinkedDataGenerator(combination=entity)
         else:
             raise ValueError(f"Unsupported model class: {entity.__class__.__name__}")
 
