@@ -157,10 +157,10 @@ def reviews(request):
     """
     try:
         active_reviews = Review.objects.filter(is_active=True).order_by('-created')
-    except:
+    except Exception:
         # If Review model doesn't exist yet (migration not run), use empty list
         active_reviews = []
-    
+
     return render(
         request,
         'reviews_page_simple.html',
