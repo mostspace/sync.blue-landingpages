@@ -75,6 +75,9 @@ def app_detail(request, slug):
             'sync_descriptions': sync_descriptions_texts,
             'combinations': combinations,
             'seo_markup': current_app.get_seo_markup(),
+            'linked_data_product_title': current_app.title,
+            'linked_data_description': current_app.linked_data_description,
+            'linked_data_faqs': current_app.faqs.all()
         }
     )
 
@@ -157,10 +160,10 @@ def reviews(request):
     """
     try:
         active_reviews = Review.objects.filter(is_active=True).order_by('-created')
-    except:
+    except Exception:
         # If Review model doesn't exist yet (migration not run), use empty list
         active_reviews = []
-    
+
     return render(
         request,
         'reviews_page_simple.html',
