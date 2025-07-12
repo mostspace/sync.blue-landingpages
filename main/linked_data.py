@@ -44,10 +44,11 @@ class LinkedDataGenerator(ABC):
         """
 
         if existing_questions:
+            existing_questions_str = "\n".join([f'* {question}' for question in existing_questions])
             requirements += f"""
-        Use existing questions below - for them generate answers only; and generate rest of the questions and answers to have 5 in total:
-        {"\n".join([f'* {question}' for question in existing_questions])}
-        """
+            Use existing questions below - for them generate answers only; and generate rest of the questions and answers to have 5 in total:
+            {existing_questions_str}
+            """
 
         requirements += """
         Provide the questions and answers in a JSON format: [{"question": "Question text", "answer": "Answer text"},{"question": "Question 2 text", "answer": "Answer 2 text"}, ...]
