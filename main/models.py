@@ -117,12 +117,14 @@ class AppGeneralAdvantage(models.Model):
         return f"{self.app.title} - {self.general_advantage.title}"
 
 
-class SyncDescription(SeoMarkupMixin):
+class SyncDescription(SeoMarkupMixin, LinkedDataDescriptionMixin):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='sync_descriptions_as_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='sync_descriptions_as_app2')
     description = models.TextField(blank=True, default='')
+
+    faqs = GenericRelation('FAQ')
 
     class Meta:
         constraints = [
