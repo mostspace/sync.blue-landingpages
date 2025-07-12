@@ -3,10 +3,11 @@ import json
 
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
+from django.core.management.base import BaseCommand
 from django.db.models import Model, Q
 import openai
 
-from main.models import App, FAQ
+from main.models import App, FAQ, SyncDescription, SyncGeneralAdvantage
 
 
 class LinkedDataGenerator(ABC):
@@ -162,3 +163,149 @@ class AppLinkedDataGenerator(LinkedDataGenerator):
 
     def _get_entity_for_update(self) -> App:
         return self.app
+
+
+class SyncLinkedDataGenerator(LinkedDataGenerator):
+    """
+    Class to generate linked data for syncs
+    """
+
+    def __init__(self, sync: SyncDescription):
+        super().__init__(app=sync.app1)
+        self.sync = sync
+
+    def _get_product_specific_prompt_part(self, language: str) -> str:
+        general_advantages = ""
+        for sync_general_advantage in SyncGeneralAdvantage.objects.filter(app1=self.sync.app1, app2=self.sync.app2):
+            ga_title = getattr(sync_general_advantage.general_advantage, f'title_{language}', sync_general_advantage.general_advantage.title)
+            ga_description = getattr(sync_general_advantage, f'description_{language}', sync_general_advantage.description)
+            general_advantages += f"* {ga_title}: {ga_description}\n"
+
+        return f"""
+            Product description: {getattr(self.sync, f'description_{language}', self.sync.description)}
+            Product's general advantages:
+            {general_advantages}
+        """
+
+    def _get_entity_for_update(self) -> SyncDescription:
+        return self.sync
+
+
+class UpdateLinkedDataCommand(BaseCommand):
+    def add_arguments(self, parser):
+        parser.add_argument(
+            '-f', '--force',
+            action='store_true',
+            help='Force text generation/update even if there is already a value',
+        )
+        parser.add_argument(
+            '--everything',
+            action='store_true',
+            default=True,
+            help='Generate all linked data (descriptions and questions)',
+        )
+        parser.add_argument(
+            '--descriptions',
+            action='store_true',
+            default=False,
+            help='Generate descriptions for linked data',
+        )
+        parser.add_argument(
+            '--faqs',
+            action='store_true',
+            default=False,
+            help='Generate FAQs for linked data',
+        )
+
+    def _get_generator(self, entity: Model) -> LinkedDataGenerator:
+        """
+        Get the appropriate linked data generator based on the model class.
+        """
+        if isinstance(entity, App):
+            return AppLinkedDataGenerator(app=entity)
+        elif isinstance(entity, SyncDescription):
+            return SyncLinkedDataGenerator(sync=entity)
+        else:
+            raise ValueError(f"Unsupported model class: {entity.__class__.__name__}")
+
+    def _get_model_class(self) -> type[Model]:
+        """
+        Get the model class for which linked data should be updated.
+        This method should be overridden in subclasses to return the appropriate model class.
+        """
+        raise NotImplementedError("Subclasses must implement _get_model_class().")
+
+    def handle(self, *args, **options):
+        force_update = options.get('force', False)
+        everything = options.get('everything', True)
+        update_descriptions = options.get('descriptions', False)
+        update_faqs = options.get('faqs', False)
+        if update_descriptions or update_faqs:
+            everything = False
+
+        for language_code, language_name in settings.LANGUAGES:
+            if update_descriptions or everything:
+                self.stdout.write(f"Processing LD descriptions for language: {language_name} ({language_code})")
+
+                if force_update:
+                    entities = self._get_model_class().objects.all()
+                else:
+                    # Filter for entries where the linked data description in the current language is empty
+                    entities = self._get_model_class().objects.filter(
+                        Q(**{f"linked_data_description_{language_code}": ""}) | Q(**{f"linked_data_description_{language_code}__isnull": True})
+                    )
+
+                for entity in entities:
+                    generator = self._get_generator(entity)
+                    generator.update_linked_data_description(language_code)
+
+                    self.stdout.write(self.style.SUCCESS(
+                        f'Updated linked data description for entity "{entity}" in {language_name}.'))
+
+            if update_faqs or everything:
+                if force_update:
+                    entities = self._get_model_class().objects.all()
+                else:
+                    entities = self._get_model_class().objects.filter(
+                        Q(faqs__isnull=True) | Q(**{f'faqs__question_{language_code}': ""}) | Q(**{f'faqs__question_{language_code}__isnull': True})
+                    ).distinct()
+
+                self.stdout.write(f"Processing entities without FAQs for language: {language_name} ({language_code})")
+                for entity in entities:
+                    print(f"Processing entity: {entity}")
+                    if force_update:
+                        entity.faqs.all().delete()  # clear existing FAQs if force update is enabled
+
+                    generator = self._get_generator(entity)
+                    generator.update_linked_data_faq(language_code)
+
+                self.stdout.write("Processing FAQs without answers")
+                faq_without_answers = FAQ.objects.filter(
+                    content_type=ContentType.objects.get_for_model(self._get_model_class())
+                ).filter(
+                    Q(**{f'answer_{language_code}': ""}) | Q(**{f'answer_{language_code}__isnull': True})
+                ).exclude(
+                    Q(**{f'question_{language_code}': ""}) | Q(**{f'question_{language_code}__isnull': True})
+                )
+
+                processed_entities = set()
+                for unanswered_faq in faq_without_answers:
+                    entity: Model = unanswered_faq.related_object
+                    if entity.id in processed_entities:
+                        continue
+
+                    print(f"Processing entity: {entity}")
+                    generator = self._get_generator(entity)
+                    entity_unanswered_faqs = entity.faqs.filter(
+                        Q(**{f'answer_{language_code}': ""}) | Q(**{f'answer_{language_code}__isnull': True})
+                    )  # get all FAQs without answers for current entity
+                    entity_answered_faqs_amount = entity.faqs.filter(
+                        Q(**{f'answer_{language_code}__isnull': False}) & ~Q(**{f'answer_{language_code}': ""})
+                    ).count()
+                    generator.update_linked_data_faq(language_code,
+                                                     [getattr(entity_faq, f'question_{language_code}') for entity_faq in entity_unanswered_faqs],
+                                                     amount=5 - entity_answered_faqs_amount)
+
+                    processed_entities.add(entity.id)
+
+                self.stdout.write(self.style.SUCCESS(f'Updated linked data FAQs for {language_name}.'))
