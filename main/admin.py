@@ -163,7 +163,7 @@ class LatestVersionFilter(admin.SimpleListFilter):
 
 @admin.register(Combination)
 class CombinationAdmin(SeoMarkupAdmin):
-    inlines = [CombinationParagraphInline]
+    inlines = [CombinationParagraphInline, FAQInline]
     list_display = ['app1', 'app2', 'feature', 'version']
     list_filter = ['app1', 'app2', LatestVersionFilter]
     search_fields = ['app1__title', 'app2__title']
