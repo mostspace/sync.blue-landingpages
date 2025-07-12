@@ -29,7 +29,7 @@ urlpatterns = i18n_patterns(
         views.sync_apps_detail,
         name='sync_apps_detail'
     ),
-    # path('lp/<slug:slug1>/<slug:slug2>/', views.combination_detail, name='lp_view'),
+    path('lp/<slug:slug1>/<slug:slug2>/', views.combination_detail, name='lp_view_app1_feature'),
     path('lp/<slug:slug1>/<slug:slug2>/<slug:slug3>/', views.combination_detail, name='lp_view'),
     path(
         'lp/sitemap.xml',
