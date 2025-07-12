@@ -210,7 +210,7 @@ class Combination(RevisionableModel, SeoMarkupMixin):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='combinations_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
-                             related_name='combinations_app2')
+                             related_name='combinations_app2', null=True, blank=True)
     feature = models.ForeignKey('Feature', on_delete=models.CASCADE,
                                 related_name='combinations')
     description = models.TextField(blank=True, default='')
