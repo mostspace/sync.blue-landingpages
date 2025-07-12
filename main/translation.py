@@ -38,7 +38,7 @@ class SyncGeneralAdvantageTranslationOptions(TranslationOptions):
 
 
 @register(SyncDescription)
-class SyncDescriptionTranslationOptions(TranslationOptions):
+class SyncDescriptionTranslationOptions(LinkedDataDescriptionMixinTranslationOptions):
     fields = ('description',)
 
 
