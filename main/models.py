@@ -219,7 +219,7 @@ class RevisionableModel(models.Model):
         ordering = ['-version']
 
 
-class Combination(RevisionableModel, SeoMarkupMixin):
+class Combination(RevisionableModel, SeoMarkupMixin, LinkedDataDescriptionMixin):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='combinations_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
@@ -228,6 +228,8 @@ class Combination(RevisionableModel, SeoMarkupMixin):
                                 related_name='combinations')
     description = models.TextField(blank=True, default='')
     title = models.CharField(max_length=255, blank=True, default='')
+
+    faqs = GenericRelation('FAQ')
 
     def __str__(self):
         # ensure that the title exists
