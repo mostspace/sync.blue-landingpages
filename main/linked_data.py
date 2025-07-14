@@ -1,10 +1,9 @@
 from abc import ABC, abstractmethod
-import json
 
 from django.conf import settings
-from django.contrib.contenttypes.models import ContentType
 from django.core.management.base import BaseCommand
 from django.db.models import Model, Q
+from django.utils import translation
 from django.utils.translation import gettext as _
 import openai
 
@@ -30,26 +29,54 @@ class LinkedDataGenerator(ABC):
 
         return self._generate_linked_data(language, requirements)
 
-    def get_linked_data_faq(self, language: str, existing_questions: list = [], amount: int = 5):
+    def _get_linked_data_faq_questions(self, language: str, existing_questions: list = [], amount: int = 5):
         requirements = f"""
-        Generate {amount} FAQ questions and answers in {language} language for the FAQPage type in linked/structured data (application/ld+json).
+        Generate {amount} FAQ questions (without answers) in {language} language for the FAQPage type in linked/structured data (application/ld+json).
         Requirements:
-        * Content Basis: FAQs must be based on real, common user questions about the specific sync.blue® app integration.
+        * Content Basis: questions must be based on real, common user questions about the specific sync.blue® app integration.
         * Language Style: Use clear, active, and precise wording. Be specific and user-focused.
-        * Content Value: Each FAQ should provide concrete, useful information.
+        * Content Value: Each question should be targeted to elicit concrete, useful information.
         * SEO Focus: Optimize for Google's AI Overview by being concise, informative, and directly answering common queries.
         """
 
         if existing_questions:
             existing_questions_str = "\n".join([f'* {question}' for question in existing_questions])
             requirements += f"""
-            Use existing questions below - for them generate answers only; and generate rest of the questions and answers to have 5 in total:
+            There are existing questions below - do not repeat them, generate new questions only:
             {existing_questions_str}
             """
 
         requirements += """
-        Provide the questions and answers in a JSON format: [{"question": "Question text", "answer": "Answer text"},{"question": "Question 2 text", "answer": "Answer 2 text"}, ...]
-        Only return the JSON, not wrapped into markdown or any other format.
+        Put each question into a separate line, do not wrap them into markdown or any other format.
+        """
+
+        return self._generate_linked_data(language, requirements)
+
+    def _get_answer_for_faq_question(self, language: str, question: str):
+        requirements = f"""
+        Generate answer to a FAQ question in {language} language for the FAQPage type in linked/structured data (application/ld+json).
+        Requirements:
+        * Content Basis: answer must be specific to the sync.blue® app integration.
+        * Language Style: Use clear, active, and precise wording. Be specific and user-focused.
+        * Content Value: Answer should provide concrete, useful information.
+        * SEO Focus: Optimize for Google's AI Overview by being concise, informative, and directly answering common queries.
+
+        Question: "{question}"
+
+        Provide answer only, do not wrap it into markdown or any other format.
+        """
+
+        return self._generate_linked_data(language, requirements)
+
+    def _translate_existing_faq_questions(self, language: str, existing_questions: list):
+        requirements = f"""
+        Translate FAQ questions below to {language} language for the FAQPage type in linked/structured data (application/ld+json):
+        """
+
+        requirements += "\n".join([f'* {question}' for question in existing_questions])
+
+        requirements += """
+        Put each translated question into a separate line, do not wrap them into markdown or any other format.
         """
 
         return self._generate_linked_data(language, requirements)
@@ -80,7 +107,7 @@ class LinkedDataGenerator(ABC):
         """
 
         prompt_content += self._get_product_specific_prompt_part(language)
-
+        prompt_content += f"Pay attention to the language of result - it must be {language} - this is ISO code.\n"
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         print(prompt_content)
@@ -111,37 +138,57 @@ class LinkedDataGenerator(ABC):
         setattr(entity, f"linked_data_description_{language}", generated_description)
         entity.save()
 
-    def update_linked_data_faq(self, language: str, existing_questions: list = [], amount: int = 5):
+    def _check_existing_questions_for_translations(self, language: str, existing_faqs: list[FAQ]):
+        questions_to_be_translated = []
+        for existing_question in existing_faqs:
+            print(f"Checking existing question: {getattr(existing_question, f'question_{language}', None)}")
+            if not getattr(existing_question, f'question_{language}', None):
+                for language_code, language_name in settings.LANGUAGES:
+                    print(f"Checking language: ({language_code} vs {language}): {getattr(existing_question, f'question_{language_code}', None)}")
+                    if language_code != language and getattr(existing_question, f'question_{language_code}', None):
+                        questions_to_be_translated.append(getattr(existing_question, f'question_{language_code}'))
+                        break
+
+        print(f"Questions to be translated: {questions_to_be_translated}")
+        if questions_to_be_translated:
+            translated_questions = [s for s in self._translate_existing_faq_questions(language, questions_to_be_translated).splitlines() if s.strip()]  # filter out empty strings
+            for i, question in enumerate(translated_questions):
+                if i < len(existing_faqs):
+                    setattr(existing_faqs[i], f'question_{language}', question.strip())
+                    existing_faqs[i].save()
+
+        return existing_faqs
+
+    def update_linked_data_faq(self, language: str, existing_faqs: list[FAQ] = [], amount: int = 5):
         """
         Update the linked data FAQs for the app in the specified language.
         """
 
-        generated_faqs = json.loads(self.get_linked_data_faq(language, existing_questions, amount))[:amount]  # sometimes LLMs can't do math correctly
+        # Step 1 - check if we have existing questions in other languages and translate them
+        if existing_faqs:
+            existing_faqs = self._check_existing_questions_for_translations(language, existing_faqs)
+
         entity = self._get_entity_for_update()
-        for faq in generated_faqs:
-            faq_queryset = FAQ.objects.filter(
-                content_type=ContentType.objects.get_for_model(entity.__class__),
-                object_id=entity.id
+        # Step 2 - generate new questions if needed
+        if len(existing_faqs) < amount:
+            new_questions = self._get_linked_data_faq_questions(
+                language, [getattr(question, f'question_{language}') for question in existing_faqs], amount - len(existing_faqs)
             )
-            if existing_questions:
-                faq_queryset = faq_queryset.filter(
-                    Q(**{f'question_{language}': faq['question']})
-                ).filter(
-                    Q(**{f'answer_{language}': ""}) | Q(**{f'answer_{language}__isnull': True})
-                )  # looking for existing FAQ entry with the same question and without answer
-            else:
-                faq_queryset = faq_queryset.filter(
-                    Q(**{f'question_{language}': ""}) | Q(**{f'question_{language}__isnull': True})
-                )  # get the first FAQ entity without a question in the current language
-
-            faq_entity = faq_queryset.first()
-            if not faq_entity:
-                # Create a new FAQ entity if above returns nothing
+            new_questions = [s for s in new_questions.splitlines() if s.strip()]  # filter out empty strings
+            for question in new_questions[:amount - len(existing_faqs)]:  # sometimes LLMs can't do math correctly
                 faq_entity = entity.faqs.create()
+                setattr(faq_entity, f'question_{language}', question.strip())
+                faq_entity.save()
 
-            setattr(faq_entity, f'question_{language}', faq['question'])
-            setattr(faq_entity, f'answer_{language}', faq['answer'])
-            faq_entity.save()
+        # Step 3 - generate answers for existing questions
+        for faq in entity.faqs.filter(
+            Q(**{f'answer_{language}': ""}) | Q(**{f'answer_{language}__isnull': True})
+        ).exclude(
+            Q(**{f'question_{language}': ""}) | Q(**{f'question_{language}__isnull': True})
+        ):
+            answer = self._get_answer_for_faq_question(language, getattr(faq, f'question_{language}'))
+            setattr(faq, f'answer_{language}', answer)
+            faq.save()
 
 
 class AppLinkedDataGenerator(LinkedDataGenerator):
@@ -286,6 +333,7 @@ class UpdateLinkedDataCommand(BaseCommand):
             everything = False
 
         for language_code, language_name in settings.LANGUAGES:
+            translation.activate(language_code)
             if update_descriptions or everything:
                 self.stdout.write(f"Processing LD descriptions for language: {language_name} ({language_code})")
 
@@ -309,45 +357,15 @@ class UpdateLinkedDataCommand(BaseCommand):
                     entities = self._get_model_class().objects.all()
                 else:
                     entities = self._get_model_class().objects.filter(
-                        Q(faqs__isnull=True) | Q(**{f'faqs__question_{language_code}': ""}) | Q(**{f'faqs__question_{language_code}__isnull': True})
+                        Q(faqs__isnull=True) | Q(**{f'faqs__answer_{language_code}': ""}) | Q(**{f'faqs__answer_{language_code}__isnull': True})
                     ).distinct()
 
-                self.stdout.write(f"Processing entities without FAQs for language: {language_name} ({language_code})")
                 for entity in entities:
                     print(f"Processing entity: {entity}")
                     if force_update:
                         entity.faqs.all().delete()  # clear existing FAQs if force update is enabled
 
                     generator = self._get_generator(entity)
-                    generator.update_linked_data_faq(language_code)
-
-                self.stdout.write("Processing FAQs without answers")
-                faq_without_answers = FAQ.objects.filter(
-                    content_type=ContentType.objects.get_for_model(self._get_model_class())
-                ).filter(
-                    Q(**{f'answer_{language_code}': ""}) | Q(**{f'answer_{language_code}__isnull': True})
-                ).exclude(
-                    Q(**{f'question_{language_code}': ""}) | Q(**{f'question_{language_code}__isnull': True})
-                )
-
-                processed_entities = set()
-                for unanswered_faq in faq_without_answers:
-                    entity: Model = unanswered_faq.related_object
-                    if entity.id in processed_entities:
-                        continue
-
-                    print(f"Processing entity: {entity}")
-                    generator = self._get_generator(entity)
-                    entity_unanswered_faqs = entity.faqs.filter(
-                        Q(**{f'answer_{language_code}': ""}) | Q(**{f'answer_{language_code}__isnull': True})
-                    )  # get all FAQs without answers for current entity
-                    entity_answered_faqs_amount = entity.faqs.filter(
-                        Q(**{f'answer_{language_code}__isnull': False}) & ~Q(**{f'answer_{language_code}': ""})
-                    ).count()
-                    generator.update_linked_data_faq(language_code,
-                                                     [getattr(entity_faq, f'question_{language_code}') for entity_faq in entity_unanswered_faqs],
-                                                     amount=5 - entity_answered_faqs_amount)
-
-                    processed_entities.add(entity.id)
+                    generator.update_linked_data_faq(language_code, list(entity.faqs.all()))
 
                 self.stdout.write(self.style.SUCCESS(f'Updated linked data FAQs for {language_name}.'))
