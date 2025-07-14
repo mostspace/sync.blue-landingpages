@@ -31,7 +31,7 @@ class LinkedDataGenerator(ABC):
         * Goal: Ensure the description is clear, specific, and trustworthy-optimized for Google's AI Overview. Avoid vague marketing phrases and generic claims
         """
 
-        return self._generate_linked_data(self.app, language, requirements)
+        return self._generate_linked_data(language, requirements)
 
     def get_linked_data_faq(self, language: str, existing_questions: list = [], amount: int = 5):
         requirements = f"""
@@ -55,7 +55,7 @@ class LinkedDataGenerator(ABC):
         Only return the JSON, not wrapped into markdown or any other format.
         """
 
-        return self._generate_linked_data(self.app, language, requirements)
+        return self._generate_linked_data(language, requirements)
 
     @abstractmethod
     def _get_product_specific_prompt_part(self, language: str) -> str:
@@ -74,7 +74,7 @@ class LinkedDataGenerator(ABC):
         else:
             return f"Sync {self.app.title} contacts easily & securely"
 
-    def _generate_linked_data(self, app: App, language: str, requirements: str):
+    def _generate_linked_data(self, language: str, requirements: str):
         openai.api_key = settings.OPENAI_API_KEY
 
         prompt_content = f"""
