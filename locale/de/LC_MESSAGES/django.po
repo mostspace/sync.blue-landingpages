@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-10 14:17+0000\n"
+"POT-Creation-Date: 2025-07-14 14:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -256,6 +256,12 @@ msgstr ""
 "Erstelle jetzt einen kostenlosen sync.blue®-Account und synchronisiere "
 "%(app1_title)s Kontakte mit %(app2_title)s ohne Wartezeit. Keine Kreditkarte "
 "erforderlich."
+
+#  python-format
+#, python-format
+msgid "Sync %(linked_data_product_title)s contacts easily & securely"
+msgstr ""
+"%(linked_data_product_title)s Kontakte einfach & sicher synchronisieren"
 
 msgid "Proud of our customers"
 msgstr "Stolz auf unsere Kunden"
