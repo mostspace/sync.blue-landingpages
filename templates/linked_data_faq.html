@@ -1,0 +1,18 @@
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {% for faq in linked_data_faqs %}
+            {
+                "@type": "Question",
+                "name": "{{ faq.question|safe }}",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "{{ faq.answer|safe }}"
+                }
+            }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ]
+}
+</script>

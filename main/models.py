@@ -1,4 +1,6 @@
 from django.conf import settings
+from django.contrib.contenttypes.models import ContentType
+from django.contrib.contenttypes.fields import GenericForeignKey, GenericRelation
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_extensions.db.models import TimeStampedModel
@@ -18,7 +20,14 @@ class SeoMarkupMixin(models.Model):
         return self.seo_markup if self.seo_markup else getattr(settings, 'GLOBAL_SEO_MARKUP', '')
 
 
-class App(TimeStampedModel, SeoMarkupMixin):
+class LinkedDataDescriptionMixin(models.Model):
+    linked_data_description = models.TextField(null=True, blank=True, default='')
+
+    class Meta:
+        abstract = True
+
+
+class App(TimeStampedModel, SeoMarkupMixin, LinkedDataDescriptionMixin):
     created = CreationDateTimeField()
     slug = models.CharField(max_length=255, null=False,
                             blank=False, default='')
@@ -33,6 +42,8 @@ class App(TimeStampedModel, SeoMarkupMixin):
     long_description = models.TextField(null=True, blank=True, default='')
     is_sync_source = models.BooleanField(null=False, default=False)
     is_sync_target = models.BooleanField(null=False, default=False)
+
+    faqs = GenericRelation('FAQ')
 
     PLANNED = 'planned'
     IN_DEVELOPMENT = 'in_development'
@@ -106,12 +117,14 @@ class AppGeneralAdvantage(models.Model):
         return f"{self.app.title} - {self.general_advantage.title}"
 
 
-class SyncDescription(SeoMarkupMixin):
+class SyncDescription(SeoMarkupMixin, LinkedDataDescriptionMixin):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='sync_descriptions_as_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='sync_descriptions_as_app2')
     description = models.TextField(blank=True, default='')
+
+    faqs = GenericRelation('FAQ')
 
     class Meta:
         constraints = [
@@ -206,7 +219,7 @@ class RevisionableModel(models.Model):
         ordering = ['-version']
 
 
-class Combination(RevisionableModel, SeoMarkupMixin):
+class Combination(RevisionableModel, SeoMarkupMixin, LinkedDataDescriptionMixin):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='combinations_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
@@ -215,6 +228,8 @@ class Combination(RevisionableModel, SeoMarkupMixin):
                                 related_name='combinations')
     description = models.TextField(blank=True, default='')
     title = models.CharField(max_length=255, blank=True, default='')
+
+    faqs = GenericRelation('FAQ')
 
     def __str__(self):
         # ensure that the title exists
@@ -260,3 +275,12 @@ class Review(TimeStampedModel):
     def get_stars_display(self):
         """Return stars as a string of star symbols"""
         return "★" * self.stars + "☆" * (5 - self.stars)
+
+
+class FAQ(models.Model):
+    question = models.TextField()
+    answer = models.TextField(null=True, blank=True, default='')
+
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
+    object_id = models.PositiveIntegerField()
+    related_object = GenericForeignKey('content_type', 'object_id')

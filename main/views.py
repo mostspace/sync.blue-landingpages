@@ -75,6 +75,9 @@ def app_detail(request, slug):
             'sync_descriptions': sync_descriptions_texts,
             'combinations': combinations,
             'seo_markup': current_app.get_seo_markup(),
+            'linked_data_product_title': current_app.title,
+            'linked_data_description': current_app.linked_data_description,
+            'linked_data_faqs': current_app.faqs.all()
         }
     )
 
@@ -117,7 +120,10 @@ def sync_apps_detail(request, slug1, slug2):
             'sync_general_advantages': sync_general_advantages,
             'sync_use_cases': sync_use_cases,
             'combinations': combinations,
-            'seo_markup': sync_description.get_seo_markup() if sync_description else settings.GLOBAL_SEO_MARKUP
+            'seo_markup': sync_description.get_seo_markup() if sync_description else settings.GLOBAL_SEO_MARKUP,
+            'linked_data_product_title': app_a.title,
+            'linked_data_description': sync_description.linked_data_description,
+            'linked_data_faqs': sync_description.faqs.all()
         }
     )
 
@@ -146,6 +152,9 @@ def combination_detail(request, slug1, slug2, slug3=None):
             'general_advantages': general_advantages,
             'combinations': combinations,
             'seo_markup': combination.get_seo_markup(),
+            'linked_data_product_title': app_a.title,
+            'linked_data_description': combination.linked_data_description,
+            'linked_data_faqs': combination.faqs.all()
             # 'sync_use_cases': sync_use_cases,
         }
     )
@@ -157,10 +166,10 @@ def reviews(request):
     """
     try:
         active_reviews = Review.objects.filter(is_active=True).order_by('-created')
-    except:
+    except Exception:
         # If Review model doesn't exist yet (migration not run), use empty list
         active_reviews = []
-    
+
     return render(
         request,
         'reviews_page_simple.html',
