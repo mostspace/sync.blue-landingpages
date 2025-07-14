@@ -5,6 +5,7 @@ from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
 from django.core.management.base import BaseCommand
 from django.db.models import Model, Q
+from django.utils.translation import gettext as _
 import openai
 
 from main.models import App, FAQ, SyncDescription, SyncGeneralAdvantage, Combination
@@ -14,10 +15,6 @@ class LinkedDataGenerator(ABC):
     """
     Abstract base class for generating linked data in JSON-LD format.
     """
-
-    def __init__(self, app: App):
-        super().__init__()
-        self.app = app  # it's everything about apps, so we'll have some app in any case
 
     def get_linked_data_description(self, language: str):
         requirements = f"""
@@ -65,14 +62,13 @@ class LinkedDataGenerator(ABC):
         """
         pass
 
+    @abstractmethod
     def _get_product_name(self, language: str) -> str:
         """
-        Get the product name based on the app title and language.
+        Abstract method to get the product name.
+        Should be implemented in subclasses to provide specific product title.
         """
-        if language == "de":
-            return f"{self.app.title} Kontakte einfach & sicher synchronisieren"
-        else:
-            return f"Sync {self.app.title} contacts easily & securely"
+        pass
 
     def _generate_linked_data(self, language: str, requirements: str):
         openai.api_key = settings.OPENAI_API_KEY
@@ -153,6 +149,13 @@ class AppLinkedDataGenerator(LinkedDataGenerator):
     Class to generate linked data for App model.
     """
 
+    def __init__(self, app: App):
+        super().__init__()
+        self.app = app
+
+    def _get_product_name(self, language: str) -> str:
+        return _("Sync %(app_title)s contacts easily & securely") % {'app_title': self.app.title}
+
     def _get_product_specific_prompt_part(self, language: str) -> str:
         general_advantages = ""
         for app_general_advantage in self.app.app_general_advantages.all():
@@ -176,8 +179,11 @@ class SyncLinkedDataGenerator(LinkedDataGenerator):
     """
 
     def __init__(self, sync: SyncDescription):
-        super().__init__(app=sync.app1)
+        super().__init__()
         self.sync = sync
+
+    def _get_product_name(self, language: str) -> str:
+        return _("Sync %(app1_title)s contacts with %(app2_title)s seamlessly") % {'app1_title': self.sync.app1.title, 'app2_title': self.sync.app2.title}
 
     def _get_product_specific_prompt_part(self, language: str) -> str:
         general_advantages = ""
@@ -202,7 +208,7 @@ class CombinationLinkedDataGenerator(LinkedDataGenerator):
     """
 
     def __init__(self, combination: Combination):
-        super().__init__(app=combination.app1)
+        super().__init__()
         self.combination = combination
 
     def _get_product_name(self, language: str) -> str:
