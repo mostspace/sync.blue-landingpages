@@ -233,6 +233,12 @@
     <title>{% block title %}{% trans "Sync contacts with countless apps and devices" %}{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/styles.css' %}?v6">
     {{ seo_markup|safe }}
+    {% if linked_data_description %}
+        {% include "linked_data_product.html" %}
+    {% endif %}
+    {% if linked_data_faqs %}
+        {% include "linked_data_faq.html" %}
+    {% endif %}
 </head>
 
 <body>
