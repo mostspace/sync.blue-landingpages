@@ -1,0 +1,50 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: update-linked-data-syncs
+  labels:
+    app: sb-landingpages-2023-job
+spec:
+  template:
+    metadata:
+      labels:
+        app: sb-landingpages-2023-job
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: django-management-command
+        image: phonebridge/sb-landingpages-2023:196
+        command: ["python", "manage.py", "update_linked_data_syncs", "--description"]
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            memory: "200Mi"
+            cpu: "100m"
+          limits:
+            memory: "2048Mi"
+            cpu: "800m"
+        env:
+        - name: DJANGO_SETTINGS_MODULE
+          value: webapp.settings
+        - name: DATABASE_HOST
+          value: "sb-landingpages-2023-db-service"
+        - name: DATABASE_PORT
+          value: "5432"
+        - name: DATABASE_NAME
+          value: "sblandingpages2023"
+        - name: DATABASE_USER
+          value: "sblandingpages2023"
+        - name: DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: sb-landingpages-2023-db-secret
+              key: password
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: sb-landingpages-2023-db-secret
+              key: openai_api_key
+      imagePullSecrets:
+      - name: phonebridgedockerhubsecret
