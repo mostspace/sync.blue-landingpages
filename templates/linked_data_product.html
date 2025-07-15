@@ -17,6 +17,13 @@
         "priceCurrency": "EUR",
         "lowPrice": "0",
         "offerCount": "3"
-    }
+    }{% if linked_data_reviews %},
+    "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": {{ linked_data_average_rating|stringformat:"g" }},
+        "bestRating": 5,
+        "worstRating": 1,
+        "reviewCount": {{ linked_data_reviews|length }}
+    }{% endif %}
 }
 </script>
