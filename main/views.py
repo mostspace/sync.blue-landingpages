@@ -63,7 +63,7 @@ def app_detail(request, slug):
             sync_description.app2.slug] = sync_description.description
 
     # Get active reviews for linked data
-    active_reviews = Review.objects.filter(is_active=True).order_by('-created')[:5]  # Limit to 5 most recent
+    active_reviews = Review.objects.filter(is_active=True).order_by('-created')
 
     # Calculate average rating for linked data
     average_rating = 0
@@ -118,7 +118,7 @@ def sync_apps_detail(request, slug1, slug2):
     apps = App.objects.all().order_by('title')
 
     # Get active reviews for linked data
-    active_reviews = Review.objects.filter(is_active=True).order_by('-created')[:5]  # Limit to 5 most recent
+    active_reviews = Review.objects.filter(is_active=True).order_by('-created')
 
     # Calculate average rating for linked data
     average_rating = 0
@@ -160,7 +160,7 @@ def combination_detail(request, slug1, slug2, slug3=None):
         raise Http404("Combination not found")
 
     # Get active reviews for linked data
-    active_reviews = Review.objects.filter(is_active=True).order_by('-created')[:5]  # Limit to 5 most recent
+    active_reviews = Review.objects.filter(is_active=True).order_by('-created')
 
     # Calculate average rating for linked data
     average_rating = 0
