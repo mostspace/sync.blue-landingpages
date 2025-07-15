@@ -280,7 +280,7 @@ msgid ""
 "                        required."
 msgstr ""
 "Erstelle jetzt einen kostenlosen sync.blue®-Account und synchronisiere "
-"%(app1_title)s Kontakte mit %(app2_title)s ohne Wartezeit. Keine Kreditkarte "
+"%(app1_title)s Kontakte ohne Wartezeit. Keine Kreditkarte "
 "erforderlich."
 
 #  python-format
@@ -352,8 +352,7 @@ msgstr ""
 
 # python-format
 #, python-format
-msgid "Popular use cases when syncing %(app1_title)s and "
-"%(app2_title)s"
+msgid "Popular use cases when syncing %(app1_title)s and %(app2_title)s"
 msgstr ""
 "Beliebte Anwendungsfälle beim Synchronisieren von %(app1_title)s und "
 "%(app2_title)s"
