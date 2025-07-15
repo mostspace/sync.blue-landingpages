@@ -1,0 +1,1 @@
+python3 manage.py makemessages --ignore venv -l de -l en --no-location
