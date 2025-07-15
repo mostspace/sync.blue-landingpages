@@ -56,11 +56,20 @@ def app_detail(request, slug):
             link = f"/{request.LANGUAGE_CODE}/app/{related_app.slug}/"
         related_app_links.append({'app': related_app, 'link': link})
 
-    sync_descriptions = SyncDescription.objects.all().filter(app1=app1)
+    sync_descriptions = SyncDescription.objects.all().filter(app1=current_app)
     sync_descriptions_texts = {}
     for sync_description in sync_descriptions:
         sync_descriptions_texts[
             sync_description.app2.slug] = sync_description.description
+
+    # Get active reviews for linked data
+    active_reviews = Review.objects.filter(is_active=True).order_by('-created')[:5]  # Limit to 5 most recent
+
+    # Calculate average rating for linked data
+    average_rating = 0
+    if active_reviews:
+        total_stars = sum(review.stars for review in active_reviews)
+        average_rating = round(total_stars / len(active_reviews), 1)
 
     return render(
         request,
@@ -77,7 +86,9 @@ def app_detail(request, slug):
             'seo_markup': current_app.get_seo_markup(),
             'linked_data_product_title': current_app.title,
             'linked_data_description': current_app.linked_data_description,
-            'linked_data_faqs': current_app.faqs.all()
+            'linked_data_faqs': current_app.faqs.all(),
+            'linked_data_reviews': active_reviews,
+            'linked_data_average_rating': average_rating
         }
     )
 
@@ -106,6 +117,15 @@ def sync_apps_detail(request, slug1, slug2):
 
     apps = App.objects.all().order_by('title')
 
+    # Get active reviews for linked data
+    active_reviews = Review.objects.filter(is_active=True).order_by('-created')[:5]  # Limit to 5 most recent
+
+    # Calculate average rating for linked data
+    average_rating = 0
+    if active_reviews:
+        total_stars = sum(review.stars for review in active_reviews)
+        average_rating = round(total_stars / len(active_reviews), 1)
+
     # Continue with your original logic
     return render(
         request,
@@ -123,7 +143,9 @@ def sync_apps_detail(request, slug1, slug2):
             'seo_markup': sync_description.get_seo_markup() if sync_description else settings.GLOBAL_SEO_MARKUP,
             'linked_data_product_title': app_a.title,
             'linked_data_description': sync_description.linked_data_description,
-            'linked_data_faqs': sync_description.faqs.all()
+            'linked_data_faqs': sync_description.faqs.all(),
+            'linked_data_reviews': active_reviews,
+            'linked_data_average_rating': average_rating
         }
     )
 
@@ -136,6 +158,15 @@ def combination_detail(request, slug1, slug2, slug3=None):
     combination = Combination.objects.filter(app1=app_a, app2=app_b, feature=feature).order_by('-version').first()
     if not combination:
         raise Http404("Combination not found")
+
+    # Get active reviews for linked data
+    active_reviews = Review.objects.filter(is_active=True).order_by('-created')[:5]  # Limit to 5 most recent
+
+    # Calculate average rating for linked data
+    average_rating = 0
+    if active_reviews:
+        total_stars = sum(review.stars for review in active_reviews)
+        average_rating = round(total_stars / len(active_reviews), 1)
 
     return render(
         request,
@@ -154,7 +185,9 @@ def combination_detail(request, slug1, slug2, slug3=None):
             'seo_markup': combination.get_seo_markup(),
             'linked_data_product_title': app_a.title,
             'linked_data_description': combination.linked_data_description,
-            'linked_data_faqs': combination.faqs.all()
+            'linked_data_faqs': combination.faqs.all(),
+            'linked_data_reviews': active_reviews,
+            'linked_data_average_rating': average_rating
             # 'sync_use_cases': sync_use_cases,
         }
     )
