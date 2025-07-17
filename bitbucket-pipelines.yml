@@ -58,13 +58,6 @@ pipelines:
               - docker push phonebridge/sb-landingpages-2023-static:$BITBUCKET_BUILD_NUMBER
             services:
               - docker
-        - step:
-            name: Prepare Kubernetes deployment
-            script:
-              - echo "Preparing Kubernetes configuration..."
-              - sed -i 's|{{BITBUCKET_BUILD_NUMBER}}|'"$BITBUCKET_BUILD_NUMBER"'|g' kubernetes.yaml
-            artifacts:
-              - kubernetes.yaml
     - step:
         name: Deploy to Kubernetes
         runs-on:
@@ -74,6 +67,7 @@ pipelines:
         deployment: production
         script:
           - echo "Deploying to Kubernetes..."
+          - sed -i 's|{{BITBUCKET_BUILD_NUMBER}}|'"$BITBUCKET_BUILD_NUMBER"'|g' kubernetes.yaml
           - pipe: atlassian/kubectl-run:1.1.0
             variables:
               KUBE_CONFIG: $KUBE_CONFIG
