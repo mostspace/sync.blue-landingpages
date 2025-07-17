@@ -4,8 +4,7 @@
 
 {% block title %}
     {% if app2 %}
-        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with
-            {{ app2_title }} easily & securely{% endblocktrans %}
+        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts with {{ app2_title }} easily & securely{% endblocktrans %}
     {% else %}
         {% blocktrans with app1_title=app1.title %}Sync {{ app1_title }} contacts easily & securely{% endblocktrans %}
     {% endif %}
@@ -13,8 +12,7 @@
 
 {% block meta-description %}
     {% if app2 %}
-        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts easily & securely
-            with {{ app2_title }} and countless apps and devices.{% endblocktrans %} {% trans "Try for free now." %}
+        {% blocktrans with app1_title=app1.title app2_title=app2.title %}Sync {{ app1_title }} contacts easily & securely with {{ app2_title }} and countless apps and devices.{% endblocktrans %} {% trans "Try for free now." %}
     {% else %}
         {% blocktrans with app1_title=app1.title %}Sync {{ app1_title }} contacts easily & securely with countless apps and devices.{% endblocktrans %}
         {% trans "Try for free now." %}
