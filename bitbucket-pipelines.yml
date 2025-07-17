@@ -6,15 +6,11 @@ pipelines:
       - parallel:
           - step:
               name: Lint code
-              caches:
-                - pip
               script:
                 - pip install flake8
                 - flake8 . --show-source
           - step:
               name: Translations
-              caches:
-                - pip
               script:
                 - apt-get update && apt-get install -y --no-install-recommends gettext
                 - pip install django
@@ -22,8 +18,6 @@ pipelines:
                 - django-admin compilemessages
           - step:
               name: Tests
-              caches:
-                - pip
               script:
                 - export DEBUG=True  # to switch to SQLite for tests
                 - apt-get update && apt-get install -y --no-install-recommends gettext
