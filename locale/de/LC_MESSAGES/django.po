@@ -263,12 +263,6 @@ msgstr ""
 "%(app1_title)s Kontakte mit %(app2_title)s ohne Wartezeit. Keine Kreditkarte "
 "erforderlich."
 
-#  python-format
-#, python-format
-msgid "Sync %(linked_data_product_title)s contacts easily & securely"
-msgstr ""
-"%(linked_data_product_title)s Kontakte einfach & sicher synchronisieren"
-
 msgid "Proud of our customers"
 msgstr "Stolz auf unsere Kunden"
 
@@ -362,6 +356,12 @@ msgstr "Englisch"
 
 msgid "German"
 msgstr "Deutsch"
+
+#  python-format
+#, python-format
+#~ msgid "Sync %(linked_data_product_title)s contacts easily & securely"
+#~ msgstr ""
+#~ "%(linked_data_product_title)s Kontakte einfach & sicher synchronisieren"
 
 #~ msgid ""
 #~ "Read what our customers say about sync.blue®. Discover genuine reviews "

@@ -225,10 +225,6 @@ msgid ""
 "                    required."
 msgstr ""
 
-#, python-format
-msgid "Sync %(linked_data_product_title)s contacts easily & securely"
-msgstr ""
-
 msgid "Proud of our customers"
 msgstr ""
 
