@@ -49,8 +49,6 @@ pipelines:
     - parallel:
         - step:
             name: Build and push Docker image (Static files)
-            caches:
-              - docker
             script:
               - export DOCKER_BUILDKIT=1
               - echo "Building Docker image..."
