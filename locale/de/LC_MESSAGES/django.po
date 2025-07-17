@@ -250,7 +250,7 @@ msgid ""
 "Sync %(app1_title)s contacts easily & securely with countless apps and "
 "devices."
 msgstr ""
-"%(app_title)s Kontakte einfach & sicher mit unzähligen Apps und Geräten "
+"%(app1_title)s Kontakte einfach & sicher mit unzähligen Apps und Geräten "
 "synchronisieren."
 
 # python-format
@@ -263,7 +263,7 @@ msgstr ""
 
 #, python-format
 msgid "Try syncing %(app1_title)s contacts for free"
-msgstr "Kostenlos testen: %(app_title)s Kontakte synchronisieren"
+msgstr "Kostenlos testen: %(app1_title)s Kontakte synchronisieren"
 
 #, python-format
 msgid ""
