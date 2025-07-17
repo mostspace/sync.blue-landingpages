@@ -326,7 +326,11 @@
                 <ul>
                     {% for combination in combinations %}
                         <li>
-                            <a href="{% url 'lp_view' combination.app1.slug combination.app2.slug combination.feature.slug %}">{{ combination.title }}</a>
+                            {% if combination.app2 %}
+                                <a href="{% url 'lp_view' combination.app1.slug combination.app2.slug combination.feature.slug %}">{{ combination.title }}</a>
+                            {% else %}
+                                <a href="{% url 'lp_view_app1_feature' combination.app1.slug combination.feature.slug %}">{{ combination.title }}</a>
+                            {% endif %}
                         </li>
                     {% endfor %}
                 </ul>
