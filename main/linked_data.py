@@ -108,6 +108,7 @@ class LinkedDataGenerator(ABC):
 
         prompt_content += self._get_product_specific_prompt_part(language)
         prompt_content += f"Pay attention to the language of result - it must be {language} - this is ISO code.\n"
+        prompt_content += "Use information from reliable sources, such as sync.blue® help center (https://help.sync.blue), do not hallucinate information.\n"
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         print(prompt_content)
