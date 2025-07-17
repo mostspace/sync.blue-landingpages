@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-17 14:22+0000\n"
+"POT-Creation-Date: 2025-07-17 14:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -250,42 +250,41 @@ msgid ""
 "Sync %(app1_title)s contacts easily & securely with countless apps and "
 "devices."
 msgstr ""
-"%(app_title)s Kontakte einfach & sicher mit unzähligen Apps und Geräten "
+"%(app1_title)s Kontakte einfach & sicher mit unzähligen Apps und Geräten "
 "synchronisieren."
 
 # python-format
 #, python-format
-msgid ""
-"Try syncing %(app1_title)s and\n"
-"                    %(app2_title)s for free"
+msgid "Try syncing %(app1_title)s and %(app2_title)s for free"
 msgstr ""
 "Kostenlos testen: %(app1_title)s Kontakte mit %(app2_title)s synchronisieren"
 
 #, python-format
 msgid "Try syncing %(app1_title)s contacts for free"
-msgstr "Kostenlos testen: %(app_title)s Kontakte synchronisieren"
+msgstr "Kostenlos testen: %(app1_title)s Kontakte synchronisieren"
 
+#  python-format
 #, python-format
 msgid ""
-"Create your free sync.blue® account now\n"
-"                        and sync contacts between %(app1_title)s and "
-"%(app2_title)s immediately. No credit card\n"
-"                        required."
+"Create your free sync.blue® account now and sync contacts between "
+"%(app1_title)s and %(app2_title)s immediately. No credit card required."
 msgstr ""
 "Erstelle jetzt einen kostenlosen sync.blue®-Account und synchronisiere "
 "%(app1_title)s Kontakte mit %(app2_title)s ohne Wartezeit. Keine Kreditkarte "
 "erforderlich."
 
 #  python-format
-#, python-format
+#, fuzzy, python-format
+#| msgid ""
+#| "Create your free sync.blue® account now and sync contacts between "
+#| "%(app1_title)s and %(app2_title)s immediately. No credit card required."
 msgid ""
-"Create your free sync.blue® account now\n"
-"                        and sync %(app1_title)s contacts immediately. No "
-"credit card\n"
-"                        required."
+"Create your free sync.blue® account now and sync %(app1_title)s contacts "
+"immediately. No credit card required."
 msgstr ""
 "Erstelle jetzt einen kostenlosen sync.blue®-Account und synchronisiere "
-"%(app1_title)s Kontakte ohne Wartezeit. Keine Kreditkarte erforderlich."
+"%(app1_title)s Kontakte mit %(app2_title)s ohne Wartezeit. Keine Kreditkarte "
+"erforderlich."
 
 msgid "Proud of our customers"
 msgstr "Stolz auf unsere Kunden"
@@ -315,22 +314,6 @@ msgid ""
 msgstr ""
 "Genieße diese Vorteile beim Synchronisieren deiner %(app1_title)s Kontakte "
 "mit %(app2_title)s via sync.blue®."
-
-# python-format
-#, python-format
-msgid "Try syncing %(app1_title)s and %(app2_title)s for free"
-msgstr ""
-"Kostenlos testen: %(app1_title)s Kontakte mit %(app2_title)s synchronisieren"
-
-#  python-format
-#, python-format
-msgid ""
-"Create your free sync.blue® account now and sync contacts between "
-"%(app1_title)s and %(app2_title)s immediately. No credit card required."
-msgstr ""
-"Erstelle jetzt einen kostenlosen sync.blue®-Account und synchronisiere "
-"%(app1_title)s Kontakte mit %(app2_title)s ohne Wartezeit. Keine Kreditkarte "
-"erforderlich."
 
 # python-format
 #, python-format
@@ -367,72 +350,3 @@ msgstr "Englisch"
 
 msgid "German"
 msgstr "Deutsch"
-
-#  python-format
-#, python-format
-#~ msgid "Sync %(linked_data_product_title)s contacts easily & securely"
-#~ msgstr ""
-#~ "%(linked_data_product_title)s Kontakte einfach & sicher synchronisieren"
-
-#~ msgid ""
-#~ "Read what our customers say about sync.blue®. Discover genuine reviews "
-#~ "and testimonials from users who sync their contacts across multiple apps "
-#~ "and devices."
-#~ msgstr ""
-#~ "Lesen Sie, was unsere Kunden über sync.blue® sagen. Entdecken Sie echte "
-#~ "Bewertungen und Erfahrungsberichte von Nutzern, die ihre Kontakte "
-#~ "zwischen verschiedenen Apps und Geräten synchronisieren."
-
-#~ msgid "Book demo"
-#~ msgstr "Demo vereinbaren"
-
-#  python-format
-#, python-format
-#~ msgid ""
-#~ "Sync %(app1_title)s or %(app2_title)s contacts also with these other apps "
-#~ "and devices"
-#~ msgstr ""
-#~ "Synchronisiere %(app1_title)s oder %(app2_title)s Kontakte ebenfalls mit "
-#~ "weiteren Apps und Geräten"
-
-#  python-format
-#, python-format
-#~ msgid ""
-#~ "Your %(app1_title)s contacts or %(app2_title)s contacts can also easily & "
-#~ "securely synced with countless other apps and devices like these."
-#~ msgstr ""
-#~ "Deine %(app1_title)s oder %(app2_title)s Kontakte kannst du ebenfalls "
-#~ "einfach & sicher mit unzähligen Apps und Geräten wie diesen "
-#~ "synchronisieren."
-
-#~ msgid "All Rights Reserved."
-#~ msgstr "Alle Rechte vorbehalten."
-
-#~ msgid "All details are given without warranty."
-#~ msgstr "Alle Angaben ohne Gewähr."
-
-#~ msgid ""
-#~ "Discover what our customers think about sync.blue® and how our contact "
-#~ "synchronization platform has helped them stay organized across all their "
-#~ "devices and apps."
-#~ msgstr ""
-#~ "Entdecken Sie, was unsere Kunden über sync.blue® denken und wie unsere "
-#~ "Kontakt-Synchronisationsplattform ihnen geholfen hat, organisiert zu "
-#~ "bleiben über alle ihre Geräte und Apps hinweg."
-
-#~ msgid "Reviewed in %(date)s"
-#~ msgstr "Bewertet im %(date)s"
-
-#~ msgid "Be the first to share your experience with sync.blue®!"
-#~ msgstr "Seien Sie der Erste, der seine Erfahrungen mit sync.blue® teilt!"
-
-#~ msgid "Ready to try sync.blue® yourself?"
-#~ msgstr "Bereit, sync.blue® selbst auszuprobieren?"
-
-#~ msgid ""
-#~ "Join thousands of satisfied customers and start synchronizing your "
-#~ "contacts across all your devices and apps today."
-#~ msgstr ""
-#~ "Schließen Sie sich Tausenden zufriedener Kunden an und beginnen Sie noch "
-#~ "heute, Ihre Kontakte zwischen allen Ihren Geräten und Apps zu "
-#~ "synchronisieren."
