@@ -17,10 +17,11 @@ class Command(BaseCommand):
                 # check title
                 existing_title = getattr(combination, f"title_{language_code}", None)
                 if existing_title is None or existing_title == "":
+                    app_prompt_part = f" for app {combination.app1.title}"
                     if combination.app2 is not None:
-                        prompt_content = f"Write a {language_code} title (h1) for first app {combination.app1.title} with second app {combination.app2.title}, especially highlight {combination.feature.title}."
-                    else:
-                        prompt_content = f"Write a {language_code} title (h1) for app {combination.app1.title}, especially highlight {combination.feature.title}."
+                        app_prompt_part = f" for first app {combination.app1.title} with second app {combination.app2.title}"
+
+                    prompt_content = f"Write a {language_code} title (h1) {app_prompt_part}, especially highlight {combination.feature.title}."
                     generated_text = generate_content(prompt_content, language=language_code)
                     setattr(combination, f"title_{language_code}", generated_text)
                     combination.save()
@@ -30,10 +31,11 @@ class Command(BaseCommand):
                 # check description
                 existing_description = getattr(combination, f"description_{language_code}", None)
                 if existing_description is None or existing_description == "":
+                    app_prompt_part = f" for app {combination.app1.title}"
                     if combination.app2 is not None:
-                        prompt_content = f"Write a (main paragraph) for first app {combination.app1.title} with second app {combination.app2.title}, especially highlight {combination.feature.title}."
-                    else:
-                        prompt_content = f"Write a (main paragraph) for app {combination.app1.title}, especially highlight {combination.feature.title}."
+                        app_prompt_part = f" for first app {combination.app1.title} with second app {combination.app2.title}"
+
+                    prompt_content = f"Write a (main paragraph) {app_prompt_part}, especially highlight {combination.feature.title}."
                     generated_text = generate_content(prompt_content, language=language_code)
                     setattr(combination, f"description_{language_code}", generated_text)
                     combination.save()
@@ -45,10 +47,11 @@ class Command(BaseCommand):
                 # check if there are any paragraphs
                 if not paragraphs:
                     # create paragraphs
+                    app_prompt_part = f" for app {combination.app1.title}"
                     if combination.app2 is not None:
-                        prompt_content = f"Write secondary headlines (h2 headlines) for first app {combination.app1.title} with second app {combination.app2.title}, especially highlight {combination.feature.title}. The main headline (h1) is {combination.title}. List up to 5 headlines, separated by commas. Do not include paragraphs or any additional text. Each h2 headline should be maximum 100 characters long. The headlines should follow a logical order."
-                    else:
-                        prompt_content = f"Write secondary headlines (h2 headlines) for app {combination.app1.title}, especially highlight {combination.feature.title}. The main headline (h1) is {combination.title}. List up to 5 headlines, separated by commas. Do not include paragraphs or any additional text. Each h2 headline should be maximum 100 characters long. The headlines should follow a logical order."
+                        app_prompt_part = f" for first app {combination.app1.title} with second app {combination.app2.title}"
+
+                    prompt_content = f"Write secondary headlines (h2 headlines) {app_prompt_part}, especially highlight {combination.feature.title}. The main headline (h1) is {combination.title}. List up to 5 headlines, separated by commas. Do not include paragraphs or any additional text. Each h2 headline should be maximum 100 characters long. The headlines should follow a logical order."
                     generated_text = generate_content(prompt_content, language="en")
                     headlines = generated_text.split(",")
                     for i, headline in enumerate(headlines):
@@ -65,10 +68,11 @@ class Command(BaseCommand):
                 for paragraph in combination.paragraphs.all():
                     existing_paragraph = getattr(paragraph, "paragraph_en", None)
                     if existing_paragraph is None or existing_paragraph == "":
+                        app_prompt_part = f" for app {combination.app1.title}"
                         if combination.app2 is not None:
-                            prompt_content = f"Write a paragraph for first app {combination.app1.title} with second app {combination.app2.title}, especially highlight {combination.feature.title}. The secondary headline (h2) is {paragraph.title}. Write a maximum of 500 characters. The paragraph should be concise and informative and not include line breaks. Do not include headline into generated paragraph."
-                        else:
-                            prompt_content = f"Write a paragraph for app {combination.app1.title}, especially highlight {combination.feature.title}. The secondary headline (h2) is {paragraph.title}. Write a maximum of 500 characters. The paragraph should be concise and informative and not include line breaks. Do not include headline into generated paragraph."
+                            app_prompt_part = f" for first app {combination.app1.title} with second app {combination.app2.title}"
+
+                        prompt_content = f"Write a paragraph for {app_prompt_part}, especially highlight {combination.feature.title}. The secondary headline (h2) is {paragraph.title}. Write a maximum of 500 characters. The paragraph should be concise and informative and not include line breaks. Do not include headline into generated paragraph."
                         generated_text = generate_content(prompt_content, language="en")
                         setattr(paragraph, "paragraph_en", generated_text)
                         paragraph.save()
