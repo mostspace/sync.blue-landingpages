@@ -84,8 +84,7 @@
 
         <h2 class="mt-5 text-center">
             {% if app2 %}
-                {% blocktrans with app1_title=app1.title app2_title=app2.title %}Try syncing {{ app1_title }} and
-                    {{ app2_title }} for free{% endblocktrans %}
+                {% blocktrans with app1_title=app1.title app2_title=app2.title %}Try syncing {{ app1_title }} and {{ app2_title }} for free{% endblocktrans %}
             {% else %}
                 {% blocktrans with app1_title=app1.title %}Try syncing {{ app1_title }} contacts for free{% endblocktrans %}
             {% endif %}
@@ -94,13 +93,9 @@
         <div class="text-center mx-auto" style="max-width: 600px;">
             <p>
                 {% if app2 %}
-                    {% blocktrans with app1_title=app1.title app2_title=app2.title %}Create your free sync.blue® account now
-                        and sync contacts between {{ app1_title }} and {{ app2_title }} immediately. No credit card
-                        required.{% endblocktrans %}
+                    {% blocktrans with app1_title=app1.title app2_title=app2.title %}Create your free sync.blue® account now and sync contacts between {{ app1_title }} and {{ app2_title }} immediately. No credit card required.{% endblocktrans %}
                 {% else %}
-                    {% blocktrans with app1_title=app1.title %}Create your free sync.blue® account now
-                        and sync {{ app1_title }} contacts immediately. No credit card
-                        required.{% endblocktrans %}
+                    {% blocktrans with app1_title=app1.title %}Create your free sync.blue® account now and sync {{ app1_title }} contacts immediately. No credit card required.{% endblocktrans %}
                 {% endif %}
             </p>
             <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023-lp">

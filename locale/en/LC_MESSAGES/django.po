@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-17 14:22+0000\n"
+"POT-Creation-Date: 2025-07-17 14:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -220,9 +220,7 @@ msgid ""
 msgstr ""
 
 #, python-format
-msgid ""
-"Try syncing %(app1_title)s and\n"
-"                    %(app2_title)s for free"
+msgid "Try syncing %(app1_title)s and %(app2_title)s for free"
 msgstr ""
 
 #, python-format
@@ -231,18 +229,14 @@ msgstr ""
 
 #, python-format
 msgid ""
-"Create your free sync.blue® account now\n"
-"                        and sync contacts between %(app1_title)s and "
-"%(app2_title)s immediately. No credit card\n"
-"                        required."
+"Create your free sync.blue® account now and sync contacts between "
+"%(app1_title)s and %(app2_title)s immediately. No credit card required."
 msgstr ""
 
 #, python-format
 msgid ""
-"Create your free sync.blue® account now\n"
-"                        and sync %(app1_title)s contacts immediately. No "
-"credit card\n"
-"                        required."
+"Create your free sync.blue® account now and sync %(app1_title)s contacts "
+"immediately. No credit card required."
 msgstr ""
 
 msgid "Proud of our customers"
@@ -266,16 +260,6 @@ msgstr ""
 msgid ""
 "Enjoy all these advantages when syncing your %(app1_title)s contacts with "
 "%(app2_title)s using sync.blue®."
-msgstr ""
-
-#, python-format
-msgid "Try syncing %(app1_title)s and %(app2_title)s for free"
-msgstr ""
-
-#, python-format
-msgid ""
-"Create your free sync.blue® account now and sync contacts between "
-"%(app1_title)s and %(app2_title)s immediately. No credit card required."
 msgstr ""
 
 #, python-format
