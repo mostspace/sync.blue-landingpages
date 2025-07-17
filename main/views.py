@@ -2,6 +2,7 @@ from django.conf import settings
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
 from django.http import Http404
+from django.utils.translation import gettext as _
 
 from .models import App, SyncCombinationAllowed, UseCase, GeneralAdvantage, \
     SyncDescription, SyncGeneralAdvantage, SyncUseCase, Feature, Combination, Review
@@ -84,7 +85,7 @@ def app_detail(request, slug):
             'sync_descriptions': sync_descriptions_texts,
             'combinations': combinations,
             'seo_markup': current_app.get_seo_markup(),
-            'linked_data_product_title': current_app.title,
+            'linked_data_product_title': _("Sync %(app_title)s contacts easily & securely") % {'app_title': current_app.title},
             'linked_data_description': current_app.linked_data_description,
             'linked_data_faqs': current_app.faqs.all(),
             'linked_data_reviews': active_reviews,
@@ -141,7 +142,7 @@ def sync_apps_detail(request, slug1, slug2):
             'sync_use_cases': sync_use_cases,
             'combinations': combinations,
             'seo_markup': sync_description.get_seo_markup() if sync_description else settings.GLOBAL_SEO_MARKUP,
-            'linked_data_product_title': app_a.title,
+            'linked_data_product_title': _("Sync %(app1_title)s contacts with %(app2_title)s seamlessly") % {'app1_title': app_a.title, 'app2_title': app_b.title},
             'linked_data_description': sync_description.linked_data_description,
             'linked_data_faqs': sync_description.faqs.all(),
             'linked_data_reviews': active_reviews,
@@ -183,7 +184,7 @@ def combination_detail(request, slug1, slug2, slug3=None):
             'general_advantages': general_advantages,
             'combinations': combinations,
             'seo_markup': combination.get_seo_markup(),
-            'linked_data_product_title': app_a.title,
+            'linked_data_product_title': combination.title,
             'linked_data_description': combination.linked_data_description,
             'linked_data_faqs': combination.faqs.all(),
             'linked_data_reviews': active_reviews,
