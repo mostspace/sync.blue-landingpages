@@ -234,7 +234,7 @@ msgstr "Synchronisiere %(app1_title)s Kontakte nahtlos mit %(app2_title)s"
 
 #, python-format
 msgid "Sync %(app1_title)s contacts easily & securely"
-msgstr "%(app_title)s Kontakte einfach & sicher synchronisieren"
+msgstr "%(app1_title)s Kontakte einfach & sicher synchronisieren"
 
 #  python-format
 #, python-format
