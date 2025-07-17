@@ -2,13 +2,23 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-14 14:44+0000\n"
+"POT-Creation-Date: 2025-07-17 13:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#  python-format
+#, python-format
+msgid "Sync %(app_title)s contacts easily & securely"
+msgstr "%(app_title)s Kontakte einfach & sicher synchronisieren"
+
+# python-format
+#, python-format
+msgid "Sync %(app1_title)s contacts with %(app2_title)s seamlessly"
+msgstr "Synchronisiere %(app1_title)s Kontakte nahtlos mit %(app2_title)s"
 
 msgid "planned"
 msgstr "in Planung"
@@ -18,11 +28,6 @@ msgstr "in Entwicklung"
 
 msgid "available"
 msgstr "verfügbar"
-
-#  python-format
-#, python-format
-msgid "Sync %(app_title)s contacts easily & securely"
-msgstr "%(app_title)s Kontakte einfach & sicher synchronisieren"
 
 #  python-format
 #, python-format
@@ -115,11 +120,6 @@ msgstr "Kontakte synchronisieren zwischen"
 msgid "and "
 msgstr "und"
 
-# python-format
-#, python-format
-msgid "Sync %(app1_title)s contacts with %(app2_title)s seamlessly"
-msgstr "Synchronisiere %(app1_title)s Kontakte nahtlos mit %(app2_title)s"
-
 #, python-format
 msgid "About %(app_title)s"
 msgstr "Über %(app_title)s"
@@ -170,6 +170,9 @@ msgstr "ADRESSBUCH"
 msgid "CONNECT"
 msgstr "CONNECT"
 
+msgid "BUSINESS CARD"
+msgstr "VISITENKARTE"
+
 msgid "Security"
 msgstr "Sicherheit"
 
@@ -209,6 +212,9 @@ msgstr "Anwendungsfälle"
 
 msgid "Useful links"
 msgstr "Nützliche Links"
+
+msgid "Customer Reviews"
+msgstr "Kundenbewertungen"
 
 msgid "Imprint"
 msgstr "Impressum"
@@ -271,9 +277,6 @@ msgid ""
 msgstr ""
 "wird weltweit erfolgreich von namhaften Kunden aus verschiedenen Branchen "
 "eingesetzt."
-
-msgid "Customer Reviews"
-msgstr "Kundenbewertungen"
 
 msgid "What our customers say"
 msgstr "Was unsere Kunden sagen"
