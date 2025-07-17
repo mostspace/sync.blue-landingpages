@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-17 14:17+0000\n"
+"POT-Creation-Date: 2025-07-17 14:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -200,9 +200,7 @@ msgid "Help"
 msgstr ""
 
 #, python-format
-msgid ""
-"Sync %(app1_title)s contacts with\n"
-"            %(app2_title)s easily & securely"
+msgid "Sync %(app1_title)s contacts with %(app2_title)s easily & securely"
 msgstr ""
 
 #, python-format
@@ -211,8 +209,8 @@ msgstr ""
 
 #, python-format
 msgid ""
-"Sync %(app1_title)s contacts easily & securely\n"
-"            with %(app2_title)s and countless apps and devices."
+"Sync %(app1_title)s contacts easily & securely with %(app2_title)s and "
+"countless apps and devices."
 msgstr ""
 
 #, python-format
@@ -258,16 +256,6 @@ msgid "What our customers say"
 msgstr ""
 
 msgid "No reviews available yet."
-msgstr ""
-
-#, python-format
-msgid "Sync %(app1_title)s contacts with %(app2_title)s easily & securely"
-msgstr ""
-
-#, python-format
-msgid ""
-"Sync %(app1_title)s contacts easily & securely with %(app2_title)s and "
-"countless apps and devices."
 msgstr ""
 
 #, python-format

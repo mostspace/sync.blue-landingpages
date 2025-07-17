@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-17 14:18+0000\n"
+"POT-Creation-Date: 2025-07-17 14:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -229,19 +229,18 @@ msgid "Help"
 msgstr "Hilfe"
 
 #, python-format
-msgid ""
-"Sync %(app1_title)s contacts with\n"
-"            %(app2_title)s easily & securely"
-msgstr "Synchronisiere %(app1_title)s Kontakte sicher mit %(app2_title)s"
+msgid "Sync %(app1_title)s contacts with %(app2_title)s easily & securely"
+msgstr "Synchronisiere %(app1_title)s Kontakte nahtlos mit %(app2_title)s"
 
 #, python-format
 msgid "Sync %(app1_title)s contacts easily & securely"
 msgstr "%(app_title)s Kontakte einfach & sicher synchronisieren"
 
+#  python-format
 #, python-format
 msgid ""
-"Sync %(app1_title)s contacts easily & securely\n"
-"            with %(app2_title)s and countless apps and devices."
+"Sync %(app1_title)s contacts easily & securely with %(app2_title)s and "
+"countless apps and devices."
 msgstr ""
 "%(app1_title)s Kontakte einfach & sicher mit %(app2_title)s und unzähligen "
 "anderen Apps und Geräten synchronisieren."
@@ -302,19 +301,6 @@ msgstr "Was unsere Kunden sagen"
 
 msgid "No reviews available yet."
 msgstr "Noch keine Bewertungen verfügbar."
-
-#, python-format
-msgid "Sync %(app1_title)s contacts with %(app2_title)s easily & securely"
-msgstr "Synchronisiere %(app1_title)s Kontakte nahtlos mit %(app2_title)s"
-
-#  python-format
-#, python-format
-msgid ""
-"Sync %(app1_title)s contacts easily & securely with %(app2_title)s and "
-"countless apps and devices."
-msgstr ""
-"%(app1_title)s Kontakte einfach & sicher mit %(app2_title)s und unzähligen "
-"anderen Apps und Geräten synchronisieren."
 
 # python-format
 #, python-format
