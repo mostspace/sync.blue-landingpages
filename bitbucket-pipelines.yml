@@ -3,28 +3,33 @@ image: python:3.9
 pipelines:
   pull-requests:
     "**":
-      - step:
-          name: Lint code
-          script:
-            - pip install flake8
-            - flake8 . --show-source
-      - step:
-          name: Translations
-          script:
-            - apt-get update && apt-get install -y --no-install-recommends gettext
-            - pip install django
-            - django-admin makemessages -l de -l en
-            - django-admin compilemessages
-      - step:
-          name: Tests
-          # caches:
-          #   - pip
-          script:
-            - export DEBUG=True  # to switch to SQLite for tests
-            - apt-get update && apt-get install -y --no-install-recommends gettext
-            - pip install --upgrade pip
-            - pip install -r requirements.txt
-            - python manage.py test -v3 --settings=webapp.settings
+      - parallel:
+          - step:
+              name: Lint code
+              caches:
+                - pip
+              script:
+                - pip install flake8
+                - flake8 . --show-source
+          - step:
+              name: Translations
+              caches:
+                - pip
+              script:
+                - apt-get update && apt-get install -y --no-install-recommends gettext
+                - pip install django
+                - django-admin makemessages -l de -l en
+                - django-admin compilemessages
+          - step:
+              name: Tests
+              caches:
+                - pip
+              script:
+                - export DEBUG=True  # to switch to SQLite for tests
+                - apt-get update && apt-get install -y --no-install-recommends gettext
+                - pip install --upgrade pip
+                - pip install -r requirements.txt
+                - python manage.py test -v3 --settings=webapp.settings
   branches:
     main:
     - step:
@@ -47,17 +52,27 @@ pipelines:
           - staticfiles/**
         services:
           - docker
-    - step:
-        name: Build and push Docker image (Static files)
-        script:
-          - export DOCKER_BUILDKIT=1
-          - echo "Building Docker image..."
-          - docker build -f Dockerfile_static -t phonebridge/sb-landingpages-2023-static:$BITBUCKET_BUILD_NUMBER .
-          - echo "Pushing to Docker Hub..."
-          - docker login --username $DOCKER_USERNAME --password $DOCKER_PASSWORD
-          - docker push phonebridge/sb-landingpages-2023-static:$BITBUCKET_BUILD_NUMBER
-        services:
-          - docker
+    - parallel:
+        - step:
+            name: Build and push Docker image (Static files)
+            caches:
+              - docker
+            script:
+              - export DOCKER_BUILDKIT=1
+              - echo "Building Docker image..."
+              - docker build -f Dockerfile_static -t phonebridge/sb-landingpages-2023-static:$BITBUCKET_BUILD_NUMBER .
+              - echo "Pushing to Docker Hub..."
+              - docker login --username $DOCKER_USERNAME --password $DOCKER_PASSWORD
+              - docker push phonebridge/sb-landingpages-2023-static:$BITBUCKET_BUILD_NUMBER
+            services:
+              - docker
+        - step:
+            name: Prepare Kubernetes deployment
+            script:
+              - echo "Preparing Kubernetes configuration..."
+              - sed -i 's|{{BITBUCKET_BUILD_NUMBER}}|'"$BITBUCKET_BUILD_NUMBER"'|g' kubernetes.yaml
+            artifacts:
+              - kubernetes.yaml
     - step:
         name: Deploy to Kubernetes
         runs-on:
@@ -67,7 +82,6 @@ pipelines:
         deployment: production
         script:
           - echo "Deploying to Kubernetes..."
-          - sed -i 's|{{BITBUCKET_BUILD_NUMBER}}|'"$BITBUCKET_BUILD_NUMBER"'|g' kubernetes.yaml
           - pipe: atlassian/kubectl-run:1.1.0
             variables:
               KUBE_CONFIG: $KUBE_CONFIG
