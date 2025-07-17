@@ -72,7 +72,7 @@ class Command(BaseCommand):
                         if combination.app2 is not None:
                             app_prompt_part = f" for first app {combination.app1.title} with second app {combination.app2.title}"
 
-                        prompt_content = f"Write a paragraph for {app_prompt_part}, especially highlight {combination.feature.title}. The secondary headline (h2) is {paragraph.title}. Write a maximum of 500 characters. The paragraph should be concise and informative and not include line breaks. Do not include headline into generated paragraph."
+                        prompt_content = f"Write a paragraph {app_prompt_part}, especially highlight {combination.feature.title}. The secondary headline (h2) is {paragraph.title}. Write a maximum of 500 characters. The paragraph should be concise and informative and not include line breaks. Do not include headline into generated paragraph."
                         generated_text = generate_content(prompt_content, language="en")
                         setattr(paragraph, "paragraph_en", generated_text)
                         paragraph.save()
