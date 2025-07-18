@@ -81,6 +81,19 @@ class LinkedDataGenerator(ABC):
 
         return self._generate_linked_data(language, requirements)
 
+    def _translate_existing_faq_answer(self, language: str, existing_answer: str):
+        requirements = f"""
+        Translate FAQ answer below to {language} language for the FAQPage type in linked/structured data (application/ld+json):
+        """
+
+        requirements += existing_answer
+
+        requirements += """
+        Just translate it and do not wrap result into markdown or any other format.
+        """
+
+        return self._generate_linked_data(language, requirements)
+
     @abstractmethod
     def _get_product_specific_prompt_part(self, language: str) -> str:
         """
@@ -142,10 +155,8 @@ class LinkedDataGenerator(ABC):
     def _check_existing_questions_for_translations(self, language: str, existing_faqs: list[FAQ]):
         questions_to_be_translated = []
         for existing_question in existing_faqs:
-            print(f"Checking existing question: {getattr(existing_question, f'question_{language}', None)}")
             if not getattr(existing_question, f'question_{language}', None):
                 for language_code, language_name in settings.LANGUAGES:
-                    print(f"Checking language: ({language_code} vs {language}): {getattr(existing_question, f'question_{language_code}', None)}")
                     if language_code != language and getattr(existing_question, f'question_{language_code}', None):
                         questions_to_be_translated.append(getattr(existing_question, f'question_{language_code}'))
                         break
@@ -159,6 +170,15 @@ class LinkedDataGenerator(ABC):
                     existing_faqs[i].save()
 
         return existing_faqs
+
+    def _translate_existing_answers(self, language: str, existing_faqs: list[FAQ]):
+        for existing_faq in existing_faqs:
+            if not getattr(existing_faq, f'answer_{language}', None):
+                for language_code, language_name in settings.LANGUAGES:
+                    if language_code != language and getattr(existing_faq, f'answer_{language_code}', None):
+                        setattr(existing_faq, f'answer_{language}', self._translate_existing_faq_answer(language, getattr(existing_faq, f'answer_{language_code}')))
+                        existing_faq.save()
+                        break
 
     def update_linked_data_faq(self, language: str, existing_faqs: list[FAQ] = [], amount: int = 5):
         """
@@ -181,7 +201,11 @@ class LinkedDataGenerator(ABC):
                 setattr(faq_entity, f'question_{language}', question.strip())
                 faq_entity.save()
 
-        # Step 3 - generate answers for existing questions
+        # Step 3 - translate existing answers if needed
+        if existing_faqs:
+            self._translate_existing_answers(language, existing_faqs)
+
+        # Step 4 - generate answers for existing questions
         for faq in entity.faqs.filter(
             Q(**{f'answer_{language}': ""}) | Q(**{f'answer_{language}__isnull': True})
         ).exclude(
