@@ -1,8 +1,9 @@
 from django.core.management.base import BaseCommand
 from django.conf import settings
-from main.models import App
-import openai
 from django.db.models import Q
+from openai import OpenAI
+
+from main.models import App
 
 
 class Command(BaseCommand):
@@ -16,17 +17,17 @@ class Command(BaseCommand):
         )
 
     def get_long_description(self, app_title, language):
-        openai.api_key = settings.OPENAI_API_KEY
+        openai_client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
         prompt_content = f"Write a {language} description for the app {app_title}. Also name that the cloud platform sync.blue is able to sync contacts with  {app_title}."
         prompt_content += settings.OPENAI_BASE_PROMPT
 
-        response = openai.ChatCompletion.create(
+        response = openai_client.chat.completions.create(
             model=settings.OPENAI_GPT_MODEL,
             messages=[{"role": "user", "content": prompt_content}]
         )
 
-        description = response["choices"][0]["message"]["content"].strip()
+        description = response.choices[0].message.content.strip()
         return description
 
     def handle(self, *args, **options):
