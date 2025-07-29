@@ -400,7 +400,7 @@ class UpdateLinkedDataCommand(BaseCommand):
                 for entity in entities:
                     print(f"Processing entity: {entity}")
                     if force_update:
-                        entity.faqs.all().delete()  # clear existing FAQs if force update is enabled
+                        entity.faqs.all().update(**{f'answer_{language_code}': None, f'question_{language_code}': None})  # clear existing FAQs if force update is enabled
 
                     generator = self._get_generator(entity)
                     generator.update_linked_data_faq(language_code, list(entity.faqs.all()))
