@@ -1,11 +1,12 @@
 from abc import ABC, abstractmethod
+import re
 
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db.models import Model, Q
 from django.utils import translation
 from django.utils.translation import gettext as _
-import openai
+from openai import OpenAI
 
 from main.models import App, FAQ, SyncDescription, SyncGeneralAdvantage, Combination
 
@@ -63,10 +64,10 @@ class LinkedDataGenerator(ABC):
 
         Question: "{question}"
 
-        Provide answer only, do not wrap it into markdown or any other format.
+        Provide answer only, do not wrap it into markdown or any other format. Keep it on one line, do not use new lines or bullet points.
         """
 
-        return self._generate_linked_data(language, requirements)
+        return self._generate_linked_data(language, requirements, use_web_search=True)
 
     def _translate_existing_faq_questions(self, language: str, existing_questions: list):
         requirements = f"""
@@ -110,8 +111,8 @@ class LinkedDataGenerator(ABC):
         """
         pass
 
-    def _generate_linked_data(self, language: str, requirements: str):
-        openai.api_key = settings.OPENAI_API_KEY
+    def _generate_linked_data(self, language: str, requirements: str, use_web_search: bool = False):
+        openai_client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
         prompt_content = f"""
         {requirements}
@@ -124,15 +125,26 @@ class LinkedDataGenerator(ABC):
         prompt_content += "Use information from reliable sources, such as sync.blue® help center (https://help.sync.blue), do not hallucinate information.\n"
         prompt_content += settings.OPENAI_BASE_PROMPT
 
+        openai_params = {
+            "model": settings.OPENAI_GPT_MODEL,
+        }
+        if use_web_search:
+            openai_params["tools"] = [{"type": "web_search_preview"}]
+            openai_params["tool_choice"] = {"type": "web_search_preview"}
+            prompt_content += "\nDo not include links to web sources in the result in markdown, html or any other format, respond with plain text only."
+
+        openai_params["input"] = prompt_content
+
         print(prompt_content)
 
-        response = openai.ChatCompletion.create(
-            model=settings.OPENAI_GPT_MODEL,
-            messages=[{"role": "user", "content": prompt_content}]
-        )
+        response = openai_client.responses.create(**openai_params)
 
-        result = response["choices"][0]["message"]["content"].strip()
+        result = response.output_text.strip()
         print("Generated linked data content: " + result)
+        if use_web_search:
+            #  with websearch LLM puts source links at the end of the response in parenthesis, ignoring prompt instructions, so we need to remove them
+            result = re.sub(r'\.\s*\(.*\)\s*$', '.', result).strip()
+
         return result
 
     @abstractmethod

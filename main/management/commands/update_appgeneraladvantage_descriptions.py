@@ -1,8 +1,9 @@
-import openai
 from django.core.management.base import BaseCommand
 from django.conf import settings
-from main.models import App, GeneralAdvantage, AppGeneralAdvantage
 from django.db.models import Q
+from openai import OpenAI
+
+from main.models import App, GeneralAdvantage, AppGeneralAdvantage
 
 
 class Command(BaseCommand):
@@ -30,17 +31,17 @@ class Command(BaseCommand):
                         f'Successfully linked App "{app.title}" with GeneralAdvantage "{advantage.title}"'))
 
     def get_description(self, app_title, general_advantage_title, language):
-        openai.api_key = settings.OPENAI_API_KEY
+        openai_client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
         prompt_content = f"Provide a text what sync.blue® can achieve regarding '{general_advantage_title}' for {app_title} regarding contact syncing. Just weak general marketing focussed-information, no steps, no tutorial. Maximum 2 sentences. All text results in In {language} language. "
         prompt_content += settings.OPENAI_BASE_PROMPT
 
-        response = openai.ChatCompletion.create(
+        response = openai_client.chat.completions.create(
             model=settings.OPENAI_GPT_MODEL,
             messages=[{"role": "user", "content": prompt_content}]
         )
 
-        description = response["choices"][0]["message"]["content"].strip()
+        description = response.choices[0].message.content.strip()
         return description
 
     def handle(self, *args, **options):
