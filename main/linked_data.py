@@ -60,6 +60,7 @@ class LinkedDataGenerator(ABC):
         * Content Basis: answer must be specific to the sync.blue® app integration.
         * Language Style: Use clear, active, and precise wording. Be specific and user-focused.
         * Content Value: Answer should provide concrete, useful information.
+        * Do not make statements, claims or assumptions related to security or encryption.
         * SEO Focus: Optimize for Google's AI Overview by being concise, informative, and directly answering common queries.
 
         Question: "{question}"
