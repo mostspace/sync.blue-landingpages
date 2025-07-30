@@ -61,6 +61,7 @@ class LinkedDataGenerator(ABC):
         * Language Style: Use clear, active, and precise wording. Be specific and user-focused.
         * Content Value: Answer should provide concrete, useful information.
         * Do not make statements, claims or assumptions related to security or encryption.
+        * Validate answers, do not hallucinate information.
         * SEO Focus: Optimize for Google's AI Overview by being concise, informative, and directly answering common queries.
 
         Question: "{question}"
