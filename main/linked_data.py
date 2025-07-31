@@ -342,6 +342,12 @@ class UpdateLinkedDataCommand(BaseCommand):
             default=False,
             help='Generate FAQs for linked data',
         )
+        parser.add_argument(
+            '--entity-id',
+            type=int,
+            help='ID of the entity to update',
+            required=False
+        )
 
     def _get_generator(self, entity: Model) -> LinkedDataGenerator:
         """
@@ -368,6 +374,7 @@ class UpdateLinkedDataCommand(BaseCommand):
         everything = options.get('everything', True)
         update_descriptions = options.get('descriptions', False)
         update_faqs = options.get('faqs', False)
+        entity_id = options.get('entity_id', None)
         if update_descriptions or update_faqs:
             everything = False
 
@@ -384,6 +391,9 @@ class UpdateLinkedDataCommand(BaseCommand):
                         Q(**{f"linked_data_description_{language_code}": ""}) | Q(**{f"linked_data_description_{language_code}__isnull": True})
                     )
 
+                if entity_id is not None:
+                    entities = entities.filter(id=entity_id)
+
                 for entity in entities:
                     generator = self._get_generator(entity)
                     generator.update_linked_data_description(language_code)
@@ -398,6 +408,9 @@ class UpdateLinkedDataCommand(BaseCommand):
                     entities = self._get_model_class().objects.filter(
                         Q(faqs__isnull=True) | Q(**{f'faqs__answer_{language_code}': ""}) | Q(**{f'faqs__answer_{language_code}__isnull': True})
                     ).distinct()
+
+                if entity_id is not None:
+                    entities = entities.filter(id=entity_id)
 
                 for entity in entities:
                     print(f"Processing entity: {entity}")
