@@ -1,11 +1,12 @@
 from abc import ABC, abstractmethod
+import re
 
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db.models import Model, Q
 from django.utils import translation
 from django.utils.translation import gettext as _
-import openai
+from openai import OpenAI
 
 from main.models import App, FAQ, SyncDescription, SyncGeneralAdvantage, Combination
 
@@ -59,14 +60,16 @@ class LinkedDataGenerator(ABC):
         * Content Basis: answer must be specific to the sync.blue® app integration.
         * Language Style: Use clear, active, and precise wording. Be specific and user-focused.
         * Content Value: Answer should provide concrete, useful information.
+        * Do not make statements, claims or assumptions related to security or encryption.
+        * Validate answers, do not hallucinate information.
         * SEO Focus: Optimize for Google's AI Overview by being concise, informative, and directly answering common queries.
 
         Question: "{question}"
 
-        Provide answer only, do not wrap it into markdown or any other format.
+        Provide answer only, do not wrap it into markdown or any other format. Keep it on one line, do not use new lines or bullet points.
         """
 
-        return self._generate_linked_data(language, requirements)
+        return self._generate_linked_data(language, requirements, use_web_search=True)
 
     def _translate_existing_faq_questions(self, language: str, existing_questions: list):
         requirements = f"""
@@ -110,8 +113,8 @@ class LinkedDataGenerator(ABC):
         """
         pass
 
-    def _generate_linked_data(self, language: str, requirements: str):
-        openai.api_key = settings.OPENAI_API_KEY
+    def _generate_linked_data(self, language: str, requirements: str, use_web_search: bool = False):
+        openai_client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
         prompt_content = f"""
         {requirements}
@@ -124,15 +127,26 @@ class LinkedDataGenerator(ABC):
         prompt_content += "Use information from reliable sources, such as sync.blue® help center (https://help.sync.blue), do not hallucinate information.\n"
         prompt_content += settings.OPENAI_BASE_PROMPT
 
+        openai_params = {
+            "model": settings.OPENAI_GPT_MODEL,
+        }
+        if use_web_search:
+            openai_params["tools"] = [{"type": "web_search_preview"}]
+            openai_params["tool_choice"] = {"type": "web_search_preview"}
+            prompt_content += "\nDo not include links to web sources in the result in markdown, html or any other format, respond with plain text only."
+
+        openai_params["input"] = prompt_content
+
         print(prompt_content)
 
-        response = openai.ChatCompletion.create(
-            model=settings.OPENAI_GPT_MODEL,
-            messages=[{"role": "user", "content": prompt_content}]
-        )
+        response = openai_client.responses.create(**openai_params)
 
-        result = response["choices"][0]["message"]["content"].strip()
+        result = response.output_text.strip()
         print("Generated linked data content: " + result)
+        if use_web_search:
+            #  with websearch LLM puts source links at the end of the response in parenthesis, ignoring prompt instructions, so we need to remove them
+            result = re.sub(r'\.\s*\(.*\)\s*$', '.', result).strip()
+
         return result
 
     @abstractmethod
@@ -328,6 +342,12 @@ class UpdateLinkedDataCommand(BaseCommand):
             default=False,
             help='Generate FAQs for linked data',
         )
+        parser.add_argument(
+            '--entity-id',
+            type=int,
+            help='ID of the entity to update',
+            required=False
+        )
 
     def _get_generator(self, entity: Model) -> LinkedDataGenerator:
         """
@@ -354,6 +374,7 @@ class UpdateLinkedDataCommand(BaseCommand):
         everything = options.get('everything', True)
         update_descriptions = options.get('descriptions', False)
         update_faqs = options.get('faqs', False)
+        entity_id = options.get('entity_id', None)
         if update_descriptions or update_faqs:
             everything = False
 
@@ -370,6 +391,9 @@ class UpdateLinkedDataCommand(BaseCommand):
                         Q(**{f"linked_data_description_{language_code}": ""}) | Q(**{f"linked_data_description_{language_code}__isnull": True})
                     )
 
+                if entity_id is not None:
+                    entities = entities.filter(id=entity_id)
+
                 for entity in entities:
                     generator = self._get_generator(entity)
                     generator.update_linked_data_description(language_code)
@@ -385,10 +409,13 @@ class UpdateLinkedDataCommand(BaseCommand):
                         Q(faqs__isnull=True) | Q(**{f'faqs__answer_{language_code}': ""}) | Q(**{f'faqs__answer_{language_code}__isnull': True})
                     ).distinct()
 
+                if entity_id is not None:
+                    entities = entities.filter(id=entity_id)
+
                 for entity in entities:
                     print(f"Processing entity: {entity}")
                     if force_update:
-                        entity.faqs.all().delete()  # clear existing FAQs if force update is enabled
+                        entity.faqs.all().update(**{f'answer_{language_code}': None, f'question_{language_code}': None})  # clear existing FAQs if force update is enabled
 
                     generator = self._get_generator(entity)
                     generator.update_linked_data_faq(language_code, list(entity.faqs.all()))

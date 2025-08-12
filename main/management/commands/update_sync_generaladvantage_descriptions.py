@@ -1,11 +1,12 @@
-import openai
 from concurrent.futures import ThreadPoolExecutor
 from django.core.management.base import BaseCommand
 from django.db.models import Q
 from django.conf import settings
-from main.models import App, GeneralAdvantage, SyncGeneralAdvantage
 from django.db.utils import IntegrityError
 from langdetect import detect
+from openai import OpenAI
+
+from main.models import App, GeneralAdvantage, SyncGeneralAdvantage
 
 
 class Command(BaseCommand):
@@ -68,19 +69,19 @@ class Command(BaseCommand):
 
         print(f"Generating sync advantage description for {app1_title} and {app2_title} in {language}...")
 
-        openai.api_key = settings.OPENAI_API_KEY
+        openai_client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
         prompt_content = f"Describe the advantages (in {language} language) of syncing contacts between {app1_title} and {app2_title} considering the advantage: {advantage_title}. Focus on user benefits and functionality. Maximum 3 short sentences."
         prompt_content += settings.OPENAI_BASE_PROMPT
 
         print("Firing prompt: " + prompt_content)
 
-        response = openai.ChatCompletion.create(
+        response = openai_client.chat.completions.create(
             model=settings.OPENAI_GPT_MODEL,
             messages=[{"role": "user", "content": prompt_content}]
         )
 
-        description = response["choices"][0]["message"]["content"].strip()
+        description = response.choices[0].message.content.strip()
         return description
 
     def generate_description(self, data):

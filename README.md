@@ -110,3 +110,29 @@ alter role sblandingpages2023 with password 'XXX';
             - Contact sync
             - Full sync
             - Incrmental sync
+
+# How to add new app to landingpages
+
+Add new app via Admin: https://www.sync.blue/de/sblpadmin/main/app/add.
+
+Connect to LP server and provide new logo asset:
+
+/opt/sb-landingpages-2023
+source venv/bin/activate
+python3.11 manage.py collectstatic
+Generate new texts for /app/x landingpage:
+
+python3.11 manage.py update_app_short_descriptions
+python3.11 manage.py update_app_long_descriptions
+python3.11 manage.py update_appgeneraladvantage_descriptions
+python3.11 manage.py update_appusecase_descriptions
+Check results: Sync Microsoft Entra ID contacts easily & securely 
+
+Generate new texts for /sync/x/y landingpages:
+
+python3.11 manage.py update_sync_descriptions
+python3.11 manage.py update_sync_generaladvantage_descriptions -c
+python3.11 manage.py update_sync_usecase_descriptions -c
+Check results: Sync AGFEOtel contacts easily & securely 
+
+Submit new sitemap to Google Search Console.
