@@ -280,24 +280,24 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: run-all-daily
+  name:  sb-landingpages-2023-run-all-daily
   labels:
-    app: sb-landingpages-2023-cronjob
+    app: sb-landingpages-2023
 spec:
   schedule: "0 3 * * *"  # Run every day at 3 AM UTC (different time from backup)
   jobTemplate:
     metadata:
       labels:
-        app: sb-landingpages-2023-cronjob
+        app: sb-landingpages-2023
     spec:
       template:
         metadata:
           labels:
-            app: sb-landingpages-2023-cronjob
+            app: sb-landingpages-2023
         spec:
           restartPolicy: OnFailure
           containers:
-          - name: django-management-command
+          - name:  sb-landingpages-2023-run-all
             image: phonebridge/sb-landingpages-2023:{{BITBUCKET_BUILD_NUMBER}}
             command: ["python", "manage.py", "run_all"]
             imagePullPolicy: Always
