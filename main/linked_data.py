@@ -4,6 +4,7 @@ import re
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db.models import Model, Q
+from django.db.models.query import QuerySet
 from django.utils import translation
 from django.utils.translation import gettext as _
 from openai import OpenAI
@@ -369,6 +370,12 @@ class UpdateLinkedDataCommand(BaseCommand):
         """
         raise NotImplementedError("Subclasses must implement _get_model_class().")
 
+    def _filter_entities(self, entities: QuerySet) -> QuerySet:
+        """
+        Apply additional filtering to the queryset
+        """
+        return entities
+
     def handle(self, *args, **options):
         force_update = options.get('force', False)
         everything = options.get('everything', True)
@@ -394,6 +401,8 @@ class UpdateLinkedDataCommand(BaseCommand):
                 if entity_id is not None:
                     entities = entities.filter(id=entity_id)
 
+                entities = self._filter_entities(entities)
+
                 for entity in entities:
                     generator = self._get_generator(entity)
                     generator.update_linked_data_description(language_code)
@@ -411,6 +420,8 @@ class UpdateLinkedDataCommand(BaseCommand):
 
                 if entity_id is not None:
                     entities = entities.filter(id=entity_id)
+
+                entities = self._filter_entities(entities)
 
                 for entity in entities:
                     print(f"Processing entity: {entity}")
