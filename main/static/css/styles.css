@@ -101,3 +101,28 @@ h6 {
 .container-fluid {
     padding: 0px;
 }
+.btn.btn-primary.radius {
+    width: 173px;
+    height: 41px;
+    border-radius: 25px;
+    font-size: 1.4 rem;
+    font-weight: 700;
+    border-width: 2px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn.btn-primary.radius:hover {
+    background-color: #1a1a4a;
+    border-color: #1a1a4a;
+    color: #ffffff;
+}
+
+.trust-text {
+    font-weight: 400;
+    color: #00026a;
+    white-space: nowrap;
+    font-size: 12px;
+    line-height: 1.1;
+    vertical-align: middle;
+}

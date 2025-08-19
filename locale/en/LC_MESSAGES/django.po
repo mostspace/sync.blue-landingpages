@@ -291,3 +291,12 @@ msgstr ""
 
 msgid "German"
 msgstr ""
+
+msgid "Simple, secure and quick to set up."
+msgstr ""
+
+msgid "CONNECT synchronizes contacts from over 80 systems – for up-to-date, consistent contact information across all corporate applications."
+msgstr ""
+
+msgid "Book demo"
+msgstr ""
