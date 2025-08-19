@@ -285,6 +285,7 @@ metadata:
     app: sb-landingpages-2023
 spec:
   schedule: "0 3 * * *"  # Run every day at 3 AM UTC (different time from backup)
+  concurrencyPolicy: Forbid
   jobTemplate:
     metadata:
       labels:
