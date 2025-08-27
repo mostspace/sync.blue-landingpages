@@ -58,3 +58,6 @@ venv
 staticfiles
 .gitconfig
 kubernetes_secrets.env
+.venv
+.env
+*.png
