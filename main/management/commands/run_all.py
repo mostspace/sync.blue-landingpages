@@ -15,6 +15,9 @@ class Command(BaseCommand):
             'update_sync_descriptions',
             'update_sync_generaladvantage_descriptions',
             'update_sync_usecase_descriptions',
+            'update_linked_data_apps',
+            'update_linked_data_combinations',
+            'update_linked_data_syncs',
         ]
 
         for cmd in commands:
