@@ -19,6 +19,7 @@ class SeoMarkupMixin(models.Model):
     def get_seo_markup(self):
         return self.seo_markup if self.seo_markup else getattr(settings, 'GLOBAL_SEO_MARKUP', '')
 
+
 class CustomHtmlMixin(models.Model):
     """
     Abstract model to add a custom HTML field.

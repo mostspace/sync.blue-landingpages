@@ -216,6 +216,7 @@ def reviews(request):
         }
     )
 
+
 def compatible_apps(request):
     """
     Displays a table overview of all apps with status AVAILABLE.
