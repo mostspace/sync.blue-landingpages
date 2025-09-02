@@ -9,7 +9,7 @@ class LinkedDataDescriptionMixinTranslationOptions(TranslationOptions):
 
 @register(App)
 class AppTranslationOptions(LinkedDataDescriptionMixinTranslationOptions):
-    fields = ('short_description', 'long_description',)
+    fields = ('short_description', 'long_description', 'custom_html_after_trusted_by', 'public_notes', 'requirements_contact')
 
 
 @register(UseCase)
@@ -39,7 +39,7 @@ class SyncGeneralAdvantageTranslationOptions(TranslationOptions):
 
 @register(SyncDescription)
 class SyncDescriptionTranslationOptions(LinkedDataDescriptionMixinTranslationOptions):
-    fields = ('description',)
+    fields = ('description', 'custom_html_after_trusted_by')
 
 
 @register(SyncUseCase)
@@ -54,7 +54,7 @@ class ReviewTranslationOptions(TranslationOptions):
 
 @register(Combination)
 class CombinationTranslationOptions(LinkedDataDescriptionMixinTranslationOptions):
-    fields = ('description', 'title')
+    fields = ('description', 'title', 'custom_html_after_trusted_by')
 
 
 @register(CombinationParagraph)

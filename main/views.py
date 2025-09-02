@@ -89,7 +89,8 @@ def app_detail(request, slug):
             'linked_data_description': current_app.linked_data_description,
             'linked_data_faqs': current_app.faqs.all(),
             'linked_data_reviews': active_reviews,
-            'linked_data_average_rating': average_rating
+            'linked_data_average_rating': average_rating,
+            'custom_html_after_trusted_by': current_app.custom_html_after_trusted_by,
         }
     )
 
@@ -146,7 +147,8 @@ def sync_apps_detail(request, slug1, slug2):
             'linked_data_description': sync_description.linked_data_description,
             'linked_data_faqs': sync_description.faqs.all(),
             'linked_data_reviews': active_reviews,
-            'linked_data_average_rating': average_rating
+            'linked_data_average_rating': average_rating,
+            'custom_html_after_trusted_by': sync_description.custom_html_after_trusted_by if sync_description else "",
         }
     )
 
@@ -188,7 +190,8 @@ def combination_detail(request, slug1, slug2, slug3=None):
             'linked_data_description': combination.linked_data_description,
             'linked_data_faqs': combination.faqs.all(),
             'linked_data_reviews': active_reviews,
-            'linked_data_average_rating': average_rating
+            'linked_data_average_rating': average_rating,
+            'custom_html_after_trusted_by': combination.custom_html_after_trusted_by,
             # 'sync_use_cases': sync_use_cases,
         }
     )
@@ -209,6 +212,20 @@ def reviews(request):
         'reviews_page_simple.html',
         {
             'reviews': active_reviews,
+            'seo_markup': settings.GLOBAL_SEO_MARKUP
+        }
+    )
+
+def compatible_apps(request):
+    """
+    Displays a table overview of all apps with status AVAILABLE.
+    """
+    available_apps = App.objects.filter(status=App.AVAILABLE).order_by('title')
+    return render(
+        request,
+        'apps_compatible.html',
+        {
+            'apps': available_apps,
             'seo_markup': settings.GLOBAL_SEO_MARKUP
         }
     )
