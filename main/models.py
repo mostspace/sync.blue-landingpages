@@ -20,6 +20,22 @@ class SeoMarkupMixin(models.Model):
         return self.seo_markup if self.seo_markup else getattr(settings, 'GLOBAL_SEO_MARKUP', '')
 
 
+class CustomHtmlMixin(models.Model):
+    """
+    Abstract model to add a custom HTML field.
+    """
+    custom_html_after_trusted_by = models.TextField(
+        _("Custom HTML after 'trusted by' section"),
+        null=True,
+        blank=True,
+        default='',
+        help_text=_("This HTML will be rendered after the 'trusted by' section. Use with caution.")
+    )
+
+    class Meta:
+        abstract = True
+
+
 class LinkedDataDescriptionMixin(models.Model):
     linked_data_description = models.TextField(null=True, blank=True, default='')
 
@@ -27,7 +43,7 @@ class LinkedDataDescriptionMixin(models.Model):
         abstract = True
 
 
-class App(TimeStampedModel, SeoMarkupMixin, LinkedDataDescriptionMixin):
+class App(TimeStampedModel, SeoMarkupMixin, LinkedDataDescriptionMixin, CustomHtmlMixin):
     created = CreationDateTimeField()
     slug = models.CharField(max_length=255, null=False,
                             blank=False, default='')
@@ -42,6 +58,13 @@ class App(TimeStampedModel, SeoMarkupMixin, LinkedDataDescriptionMixin):
     long_description = models.TextField(null=True, blank=True, default='')
     is_sync_source = models.BooleanField(null=False, default=False)
     is_sync_target = models.BooleanField(null=False, default=False)
+
+    sync_mode_contact = models.BooleanField(default=False)
+    sync_mode_company = models.BooleanField(default=False)
+    sync_mode_company_individual_fields = models.BooleanField(default=False)
+    public_notes = models.TextField(null=True, blank=True, default='')
+    requirements_contact = models.TextField(null=True, blank=True, default='')
+    delete_strategy_supported = models.BooleanField(default=False)
 
     faqs = GenericRelation('FAQ')
 
@@ -117,7 +140,7 @@ class AppGeneralAdvantage(models.Model):
         return f"{self.app.title} - {self.general_advantage.title}"
 
 
-class SyncDescription(SeoMarkupMixin, LinkedDataDescriptionMixin):
+class SyncDescription(SeoMarkupMixin, LinkedDataDescriptionMixin, CustomHtmlMixin):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='sync_descriptions_as_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,
@@ -219,7 +242,7 @@ class RevisionableModel(models.Model):
         ordering = ['-version']
 
 
-class Combination(RevisionableModel, SeoMarkupMixin, LinkedDataDescriptionMixin):
+class Combination(RevisionableModel, SeoMarkupMixin, LinkedDataDescriptionMixin, CustomHtmlMixin):
     app1 = models.ForeignKey('App', on_delete=models.CASCADE,
                              related_name='combinations_app1')
     app2 = models.ForeignKey('App', on_delete=models.CASCADE,

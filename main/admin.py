@@ -25,7 +25,7 @@ class SeoMarkupAdmin(admin.ModelAdmin):
         fields = list(super().get_fields(request, obj))
         read_only_fields = self.get_readonly_fields(request, obj)
 
-        all_fields = self._get_translated_field_names(('seo_markup', 'linked_data_description'))
+        all_fields = self._get_translated_field_names(('seo_markup', 'linked_data_description', 'custom_html_after_trusted_by'))
         for field in all_fields:
             if field in fields:
                 fields.remove(field)
@@ -43,7 +43,24 @@ class FAQInline(TranslationGenericStackedInline):
 
 @admin.register(App)
 class AppAdmin(SeoMarkupAdmin):
-    list_display = ['title', 'is_sync_source', 'is_sync_target', 'status', 'logo']
+    list_display = [
+        'title',
+        'status',
+        'sync_mode_contact',
+        'sync_mode_company',
+        'delete_strategy_supported',
+        'is_sync_source',
+        'is_sync_target',
+        'logo',
+    ]
+    list_filter = [
+        'status',
+        'sync_mode_contact',
+        'sync_mode_company',
+        'delete_strategy_supported',
+        'is_sync_source',
+        'is_sync_target'
+    ]
     exclude = ['short_description', 'long_description']
     ordering = ['title']
     inlines = [FAQInline]
