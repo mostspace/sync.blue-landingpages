@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Compatible Apps" %} - sync.blue®{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4">{% trans "Compatible apps" %}</h1>
+    <p class="lead text-muted" style="max-width: 800px;">
+        {% blocktrans %}
+        Here is a detailed overview of all officially supported apps and their specific synchronization capabilities with sync.blue®.
+        {% endblocktrans %}
+    </p>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col" style="width: 5%;">{% trans "Logo" %}</th>
+                    <th scope="col" style="width: 20%;">{% trans "App" %}</th>
+                    <th scope="col" class="text-center">{% trans "Sync contact" %}</th>
+                    <th scope="col" class="text-center">{% trans "Sync company" %}</th>
+                    <th scope="col" class="text-center">{% trans "Company individual fields" %}</th>
+                    <th scope="col" class="text-center">{% trans "Delete strategy" %}</th>
+                    <th scope="col">{% trans "Notes" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in apps %}
+                <tr>
+                    <td>
+                        {% if app.logo %}
+                        <a href="{% url 'app_detail' slug=app.slug %}">
+                            <img src="{{ app.logo.url }}" alt="{{ app.title }} Logo" style="max-height: 40px; max-width: 50px; object-fit: contain;" />
+                        </a>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'app_detail' slug=app.slug %}"><strong>{{ app.title }}</strong></a>
+                    </td>
+                    <td class="text-center">
+                        {% if app.sync_mode_contact %}✅{% else %}—{% endif %}
+                    </td>
+                    <td class="text-center">
+                        {% if app.sync_mode_company %}✅{% else %}—{% endif %}
+                    </td>
+                    <td class="text-center">
+                        {% if app.sync_mode_company_individual_fields %}✅{% else %}—{% endif %}
+                    </td>
+                    <td class="text-center">
+                        {% if app.delete_strategy_supported %}✅{% else %}—{% endif %}
+                    </td>
+                    <td class="small text-muted">
+                        {{ app.public_notes|default_if_none:""|linebreaksbr }}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                        {% trans "No compatible apps available yet." %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

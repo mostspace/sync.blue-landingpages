@@ -75,6 +75,14 @@
 
         {% include "reference.html" %}
 
+        {% if custom_html_after_trusted_by %}
+            <section class="custom-html-section mt-5">
+                <div class="container">
+                    {{ custom_html_after_trusted_by|safe }}
+                </div>
+            </section>
+        {% endif %}
+
         {% for paragraph in paragraphs %}
             <h2 class="mt-5 text-center">{{ paragraph.title|safe }}</h2>
             <div class="text-center mx-auto" style="max-width: 750px;">

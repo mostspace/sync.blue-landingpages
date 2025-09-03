@@ -125,6 +125,14 @@
         </div>
     </div>
 
+    {% if custom_html_after_trusted_by %}
+        <section class="custom-html-section mt-5">
+            <div class="container">
+                {{ custom_html_after_trusted_by|safe }}
+            </div>
+        </section>
+    {% endif %}
+
     <h2 class="mt-5 text-center">
         {% blocktrans with app1_title=app1.title %}About {{ app1_title }}{% endblocktrans %}
     </h2>
