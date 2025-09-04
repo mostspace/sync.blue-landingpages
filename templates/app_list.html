@@ -3,11 +3,37 @@
 {% load i18n %}
 
 {% block content %}
-<h1 class="mt-5 text-center">{% trans "Synchronize contacts easily & securely" %}</h1>
-<div class="text-center mx-auto" style="max-width: 600px;">
-    <p>
-    {% trans "Sync all your contacts across countless apps and devices. The secure sync.blue® cloud platform helps you to get this done with just a few clicks. No software installation required." %}
-    </p>
+<div class="container app-list">
+    <div class="row d-flex">
+        <h1 class="mt-5">
+            <span class="sync-blue-brand">sync.blue® </span>{% trans "CONNECT" %}
+        </h1>
+        <div class="col-lg-7 col-md-7 col-12 mt-2">
+            <p class="fw-bold">
+                <span class="sync-blue-brand">sync.blue® </span>{% trans "CONNECT synchronizes contacts from over 80 systems – for up-to-date, consistent contact information across all corporate applications." %}
+            </p>
+            <p>
+                {% trans "Simple, secure and quick to set up." %}
+            </p>
+            <a href="https://www.sync.blue/en/demo-vereinbaren?mid=www-sb-lp-sync-employee-contacts-devices-hero-1" class="btn btn-primary radius px-3" target="_self" rel="noopener" aria-disabled="false" aria-label="Book demo ">
+                {% trans "Book demo" %}
+            </a>
+            <div class="mt-4 d-flex">
+                <div class="d-flex">
+                    <img srcset="https://static.wixstatic.com/media/ad137d_0941b8c252d1499ab05e1a1d5db96f01~mv2.png/v1/fill/w_18,h_15,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ad137d_0941b8c252d1499ab05e1a1d5db96f01~mv2.png 1x, https://static.wixstatic.com/media/ad137d_0941b8c252d1499ab05e1a1d5db96f01~mv2.png/v1/fill/w_36,h_30,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ad137d_0941b8c252d1499ab05e1a1d5db96f01~mv2.png 2x" id="img_comp-md469nk85" src="https://static.wixstatic.com/media/ad137d_0941b8c252d1499ab05e1a1d5db96f01~mv2.png/v1/fill/w_18,h_15,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ad137d_0941b8c252d1499ab05e1a1d5db96f01~mv2.png" alt="sync-blue-made-in-germany" height="15">
+                    <span class="trust-text ms-1">Made in Germany</span>
+                </div>
+
+                <div class="d-flex ms-3">
+                    <img srcset="https://static.wixstatic.com/media/bf83a4_e7fc124e267d4ebc99e5b0601a538764~mv2.png/v1/fill/w_18,h_15,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/security.png" alt="sync-blue-gdpr-compliant" height="15">
+                    <span class="trust-text ms-1">GDPR-compliant</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5 col-md-5 col-12">
+            <img class="" src="/static/img/sync-blue-connect.png" style="width: 100%;" />
+        </div>
+    </div>
 </div>
 
 <div class="container mt-5">

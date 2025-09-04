@@ -101,3 +101,35 @@ h6 {
 .container-fluid {
     padding: 0px;
 }
+
+.btn.btn-primary.radius {
+    width: auto;
+    height: auto;
+    border-radius: 25px;
+    font-size: 1.4 rem;
+    font-weight: 700;
+    border-width: 2px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    line-height: 1.3;
+}
+
+.btn.btn-primary.radius:hover {
+    background-color: #1a1a4a;
+    border-color: #1a1a4a;
+    color: #ffffff;
+}
+
+.trust-text {
+    font-weight: 400;
+    color: #00026a;
+    white-space: nowrap;
+    font-size: 12px;
+    line-height: 1.1;
+    vertical-align: middle;
+}
+
+.app-list.container, footer .container {
+    padding-left: 60px;
+    padding-right: 60px;
+}
