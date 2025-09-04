@@ -350,3 +350,12 @@ msgstr "Englisch"
 
 msgid "German"
 msgstr "Deutsch"
+
+msgid "Simple, secure and quick to set up."
+msgstr "Einfach, sicher und schnell eingerichtet."
+
+msgid "CONNECT synchronizes contacts from over 80 systems – for up-to-date, consistent contact information across all corporate applications."
+msgstr "CONNECT synchronisiert Kontakte aus über 80 Systemen - für aktuelle, einheitliche Kontaktdaten in allen Unternehmensanwendungen."
+
+msgid "Book demo"
+msgstr "Demo vereinbaren"

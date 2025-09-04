@@ -98,6 +98,24 @@ h6 {
     margin-left: auto;
 }
 
+.main-container {
+    padding-left: 60px;
+    padding-right: 60px;
+}
+
 .container-fluid {
     padding: 0px;
+}
+
+.btn.btn-primary {
+    font-size: 14px;
+    background-color: #1a8cf9 !important;
+    border-color: #1a8cf9 !important;
+    color: #ffffff !important;
+}
+
+.btn.btn-primary:hover {
+    background-color: #1a1a4a !important;
+    border-color: #1a1a4a !important;
+    color: #ffffff !important;
 }

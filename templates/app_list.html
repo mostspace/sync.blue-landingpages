@@ -1,16 +1,34 @@
 {% extends "base.html" %}
 
 {% load i18n %}
+{% load static %}
 
 {% block content %}
-<h1 class="mt-5 text-center">{% trans "Synchronize contacts easily & securely" %}</h1>
-<div class="text-center mx-auto" style="max-width: 600px;">
-    <p>
-    {% trans "Sync all your contacts across countless apps and devices. The secure sync.blue® cloud platform helps you to get this done with just a few clicks. No software installation required." %}
-    </p>
+<div class="main-container">
+    <div class="row d-flex">
+        <h1 class="mt-5">
+            <span class="sync-blue-brand">sync.blue® </span>{% trans "CONNECT" %}
+        </h1>
+        <div class="col-lg-7 col-md-7 col-12 mt-2">
+            <p class="fw-bold">
+                <span class="sync-blue-brand">sync.blue® </span>{% trans "CONNECT synchronizes contacts from over 80 systems – for up-to-date, consistent contact information across all corporate applications." %}
+            </p>
+            <p class="mb-3">{% trans "Simple, secure and quick to set up." %}</p>
+            <a href="https://www.sync.blue/en/demo-vereinbaren?mid=www-sb-lp-sync-employee-contacts-devices-hero-1" class="btn btn-primary rounded-pill px-3" target="_self" rel="noopener" aria-disabled="false" aria-label="Book demo ">
+                {% trans "Book demo" %}
+            </a>
+            <div class="d-flex mt-2">
+                {% include "trust_signals.html" %}              
+            </div>
+            
+        </div>
+        <div class="col-lg-5 col-md-5 col-12">
+            <img class="" src="/static/img/sync-blue-connect.png" style="width: 100%;" />
+        </div>
+    </div>
 </div>
 
-<div class="container mt-5">
+<div class="main-container mt-5">
     <div class="row d-flex justify-content-center">
         {% for app in apps %}
         <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex justify-content-center">
@@ -30,6 +48,4 @@
     </div>
 </div>
 
-
 {% endblock %}
-
