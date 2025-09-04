@@ -282,75 +282,75 @@
     </nav>
     {% block content %}{% endblock %}
     <footer class="mt-5 pt-4 pb-3 footer-text">
-    <div class="container">
-        <div class="row">
-            <div class="col-md">
-                <h6>{% trans "About sync.blue®" %}</h6>
-                <p>{% trans "Synchronize your contacts seamlessly across multiple platforms and devices with sync.blue®." %}</p>
+        <div class="main-container">
+            <div class="row">
+                <div class="col-md">
+                    <h6>{% trans "About sync.blue®" %}</h6>
+                    <p>{% trans "Synchronize your contacts seamlessly across multiple platforms and devices with sync.blue®." %}</p>
 
-                <h6>{% trans "Advantages" %}</h6>
-                <ul>
-                    {% for general_advantage in general_advantages %}
+                    <h6>{% trans "Advantages" %}</h6>
+                    <ul>
+                        {% for general_advantage in general_advantages %}
+                            <li>
+                                {{ general_advantage.title }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="col-md">
+                    <h6>{% trans "Benefits" %}</h6>
+                    <ul>
+                        {% for use_case in use_cases %}
+                            <li>
+                                {{ use_case.title }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="col-md">
+                    <h6>{% trans "Compatible apps and devices" %}</h6>
+                    <ul>
+                        {% for app in apps %}
+                            <li>
+                                <a href="/{{ LANGUAGE_CODE }}/app/{{ app.slug }}/">{{ app.title }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="col-md">
+                    <h6>{% trans "Use cases" %}</h6>
+                    <ul>
+                        {% for combination in combinations %}
+                            <li>
+                                {% if combination.app2 %}
+                                    <a href="{% url 'lp_view' combination.app1.slug combination.app2.slug combination.feature.slug %}">{{ combination.title }}</a>
+                                {% else %}
+                                    <a href="{% url 'lp_view_app1_feature' combination.app1.slug combination.feature.slug %}">{{ combination.title }}</a>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="col-md">
+                    <h6>{% trans "Useful links" %}</h6>
+                    <ul class="list-unstyled">
                         <li>
-                            {{ general_advantage.title }}
+                            <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023"><b>{% trans "Try for free" %}</b></a>
                         </li>
-                    {% endfor %}
-                </ul>
-            </div>
-
-            <div class="col-md">
-                <h6>{% trans "Benefits" %}</h6>
-                <ul>
-                    {% for use_case in use_cases %}
-                        <li>
-                            {{ use_case.title }}
-                        </li>
-                    {% endfor %}
-                </ul>
-            </div>
-
-            <div class="col-md">
-                <h6>{% trans "Compatible apps and devices" %}</h6>
-                <ul>
-                    {% for app in apps %}
-                        <li>
-                            <a href="/{{ LANGUAGE_CODE }}/app/{{ app.slug }}/">{{ app.title }}</a>
-                        </li>
-                    {% endfor %}
-                </ul>
-            </div>
-
-            <div class="col-md">
-                <h6>{% trans "Use cases" %}</h6>
-                <ul>
-                    {% for combination in combinations %}
-                        <li>
-                            {% if combination.app2 %}
-                                <a href="{% url 'lp_view' combination.app1.slug combination.app2.slug combination.feature.slug %}">{{ combination.title }}</a>
-                            {% else %}
-                                <a href="{% url 'lp_view_app1_feature' combination.app1.slug combination.feature.slug %}">{{ combination.title }}</a>
-                            {% endif %}
-                        </li>
-                    {% endfor %}
-                </ul>
-            </div>
-
-            <div class="col-md">
-                <h6>{% trans "Useful links" %}</h6>
-                <ul class="list-unstyled">
-                    <li>
-                        <a href="https://app.sync.blue/auth/signup/?mid=sb-landingpages-2023"><b>{% trans "Try for free" %}</b></a>
-                    </li>
-                    <li><a href="{% url 'reviews' %}">{% trans "Customer Reviews" %}</a></li>
-                    <li><a href="https://www.sync.blue/impressum/">{% trans "Imprint" %}</a></li>
-                    <li><a href="https://www.sync.blue/avb/">{% trans "Terms of Service" %}</a></li>
-                    <li><a href="https://www.sync.blue/datenschutz/">{% trans "Privacy Policy" %}</a></li>
-                    <li><a href="https://help.sync.blue/hc/">{% trans "Help" %}</a></li>
-                </ul>
+                        <li><a href="{% url 'reviews' %}">{% trans "Customer Reviews" %}</a></li>
+                        <li><a href="https://www.sync.blue/impressum/">{% trans "Imprint" %}</a></li>
+                        <li><a href="https://www.sync.blue/avb/">{% trans "Terms of Service" %}</a></li>
+                        <li><a href="https://www.sync.blue/datenschutz/">{% trans "Privacy Policy" %}</a></li>
+                        <li><a href="https://help.sync.blue/hc/">{% trans "Help" %}</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
-    </div>
-</footer>
+    </footer>
 </div>
 <script src="/static/js/bootstrap_5.1.0.bundle.min.js"></script>
 <script src="https://sb-webapp-2021-static1.sync.blue/static/js/sbpui.js"></script>
